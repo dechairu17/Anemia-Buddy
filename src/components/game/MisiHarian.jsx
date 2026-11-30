@@ -132,7 +132,7 @@ function MisiHarian({ level = 1, onBack, onSelectMisi, onGoToLevel2, onGoToLevel
       B: { type: 'game', id: 'misi_h2_b', name: 'Misi B (Catcher Makanan Anti Anemia)' },
       C: { type: 'game', id: 'misi_h2_c', name: 'Misi C (Isi Piringku Sehari)' },
       D: { type: 'game', id: 'misi_h2_d', name: 'Misi D (Benteng Pertahanan Anemia)' },
-      E: { type: 'placeholder', id: 'misi_h2_e', name: 'Misi E (Segera Hadir)', isComingSoon: true },
+      E: { type: 'game', id: 'misi_h2_e', name: 'Misi E (Desa Kabayan: Edukasi Sikap)' },
     }
   }
 

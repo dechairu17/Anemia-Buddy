@@ -19,6 +19,7 @@ import Day2LevelA from './components/game/Day2LevelA' // Komponen Game Day 2 Lev
 import Day2LevelB from './components/game/Day2LevelB' // Komponen Game Day 2 Level B
 import Day2LevelC from './components/game/Day2LevelC' // Komponen Game Day 2 Level C
 import Day2LevelD from './components/game/Day2LevelD' // Komponen Game Day 2 Level D
+import Day2LevelE from './components/game/Day2LevelE' // Komponen Game Day 2 Level E (Desa Kabayan)
 
 function App() {
   const [currentPage, setCurrentPage] = useState('login')
@@ -292,6 +293,17 @@ function App() {
           onBack={() => setCurrentPage('game_level_2')}
           onComplete={(result) => {
             console.log('Day 2 Level D Selesai:', result)
+            setCurrentPage('game_level_2')
+          }}
+        />
+      )}
+
+      {/* MODUL GAMEPLAY DAY 2 LEVEL E (DESA KABAYAN) */}
+      {currentPage === 'day2_level_e' && (
+        <Day2LevelE 
+          onBack={() => setCurrentPage('game_level_2')}
+          onComplete={(result) => {
+            console.log('Day 2 Level E Selesai:', result)
             setCurrentPage('game_level_2')
           }}
         />
