@@ -155,6 +155,18 @@ export default function Day2LevelB({ misiId = 'misi_h2_b', onBack, onComplete })
   const startTimeRef = useRef(Date.now())
   const spawnedCountRef = useRef(0)
   const isVictoryTriggeredRef = useRef(false)
+  const fallingItemsRef = useRef([])
+
+  // PRELOAD & PRE-DECODE SEMUA ASET MAKANAN AGAR TIDAK ADA DELAY / STUTTER SAAT SPAWN
+  useEffect(() => {
+    ALL_FOODS.forEach((item) => {
+      const img = new Image()
+      img.src = item.image
+      if (img.decode) {
+        img.decode().catch(() => {})
+      }
+    })
+  }, [])
 
   // TOTAL MAKANAN YANG DIKELUARKAN (25 MAKANAN)
   const TOTAL_SPAWN_FOODS = 25
@@ -272,18 +284,20 @@ export default function Day2LevelB({ misiId = 'misi_h2_b', onBack, onComplete })
       speed: speed,
     }
 
-    setFallingItems((prev) => [...prev, newItem])
+    fallingItemsRef.current.push(newItem)
   }
 
   // GAME LOOP (stage === 5)
   useEffect(() => {
     if (stage !== 5) {
       isPlayingRef.current = false
+      fallingItemsRef.current = []
       if (animationFrameRef.current) cancelAnimationFrame(animationFrameRef.current)
       if (spawnTimerRef.current) clearTimeout(spawnTimerRef.current)
       return
     }
 
+    fallingItemsRef.current = []
     isPlayingRef.current = true
     isVictoryTriggeredRef.current = false
     spawnedCountRef.current = 0
@@ -306,38 +320,37 @@ export default function Day2LevelB({ misiId = 'misi_h2_b', onBack, onComplete })
 
       if (!isPlayingRef.current) return
 
-      setFallingItems((prevItems) => {
-        const nextItems = []
-        const currentPlateX = plateXRef.current
-        const plateWidth = 22
+      const currentPlateX = plateXRef.current
+      const plateWidth = 22
+      const nextItems = []
 
-        prevItems.forEach((item) => {
-          const nextY = item.y + item.speed * (deltaTime / 16) * 1.5
-          // Makanan langsung tertangkap saat menyentuh bagian atas piring (Y: 66% s/d 84%)
-          const hitY = nextY >= 66 && nextY <= 84
-          const hitX = Math.abs(item.x - currentPlateX) <= plateWidth / 2
+      fallingItemsRef.current.forEach((item) => {
+        const nextY = item.y + item.speed * (deltaTime / 16) * 1.5
+        // Makanan langsung tertangkap saat menyentuh bagian atas piring (Y: 66% s/d 84%)
+        const hitY = nextY >= 66 && nextY <= 84
+        const hitX = Math.abs(item.x - currentPlateX) <= plateWidth / 2
 
-          if (hitY && hitX) {
-            handleItemCatch(item.food, item.x)
-          } else if (nextY > 105) {
-            // Lolos ke bawah
-          } else {
-            nextItems.push({ ...item, y: nextY })
-          }
-        })
-
-        // KONDISI SELESAI: SEMUA MAKANAN TELAH KELUAR DAN SEMUA SUDAH JATUH/TERTANGKAP, ATAU HB PENUH
-        if (
-          !isVictoryTriggeredRef.current &&
-          ((spawnedCountRef.current >= TOTAL_SPAWN_FOODS && nextItems.length === 0) || hemoglobinRef.current >= targetHb)
-        ) {
-          setTimeout(() => {
-            triggerVictory()
-          }, 400)
+        if (hitY && hitX) {
+          handleItemCatch(item.food, item.x)
+        } else if (nextY > 105) {
+          // Lolos ke bawah
+        } else {
+          nextItems.push({ ...item, y: nextY })
         }
-
-        return nextItems
       })
+
+      fallingItemsRef.current = nextItems
+      setFallingItems(nextItems)
+
+      // KONDISI SELESAI: SEMUA MAKANAN TELAH KELUAR DAN SEMUA SUDAH JATUH/TERTANGKAP, ATAU HB PENUH
+      if (
+        !isVictoryTriggeredRef.current &&
+        ((spawnedCountRef.current >= TOTAL_SPAWN_FOODS && nextItems.length === 0) || hemoglobinRef.current >= targetHb)
+      ) {
+        setTimeout(() => {
+          triggerVictory()
+        }, 400)
+      }
 
       animationFrameRef.current = requestAnimationFrame(loop)
     }
@@ -346,6 +359,7 @@ export default function Day2LevelB({ misiId = 'misi_h2_b', onBack, onComplete })
 
     return () => {
       isPlayingRef.current = false
+      fallingItemsRef.current = []
       if (animationFrameRef.current) cancelAnimationFrame(animationFrameRef.current)
       if (spawnTimerRef.current) clearTimeout(spawnTimerRef.current)
     }
@@ -697,6 +711,8 @@ export default function Day2LevelB({ misiId = 'misi_h2_b', onBack, onComplete })
                 <img
                   src={item.food.image}
                   alt={item.food.name}
+                  decoding="async"
+                  loading="eager"
                   className="w-full h-full object-contain drop-shadow-lg"
                 />
                 <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-black/75 text-white whitespace-nowrap -mt-1 shadow">

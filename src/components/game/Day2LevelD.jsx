@@ -101,6 +101,11 @@ export default function Day2LevelD({ misiId = 'misi_h2_d', onBack, onComplete })
   // MODAL AKHIR PERMAINAN: null | 'tuntas' | 'koin_kurang'
   const [endGameModal, setEndGameModal] = useState(null)
 
+  // DRAG & DROP STATE
+  const [draggedSpotId, setDraggedSpotId] = useState(null)
+  const [hoveredDropSpotId, setHoveredDropSpotId] = useState(null)
+  const [touchDrag, setTouchDrag] = useState(null) // { spot, x, y }
+
   // TOAST NOTIFIKASI
   const [toastMsg, setToastMsg] = useState('')
 
@@ -163,21 +168,89 @@ export default function Day2LevelD({ misiId = 'misi_h2_d', onBack, onComplete })
     setActiveInfoModal(null)
   }
 
-  // HANDLER TOLAK INFORMASI (-10 COIN)
+  // HANDLER TOLAK INFORMASI (+10 COIN)
   const handleRejectInfo = () => {
     if (!activeInfoModal) return
-    playSound('wrong')
+    playSound('celebration')
     const spotId = activeInfoModal.id
 
-    setCoins((prev) => Math.max(0, prev - 10))
+    setCoins((prev) => prev + 10)
     setDefeatedMonsters((prev) => {
       const updated = [...prev, spotId]
       checkAllMonstersDefeated(updated)
       return updated
     })
 
-    showToast('⚠️ -10 Coin! Kamu melewatkan informasi penting.')
+    showToast('🪙 +10 Coin! Kamu menolak informasi.')
     setActiveInfoModal(null)
+  }
+
+  // DRAG AND DROP HANDLERS (MOUSE / DESKTOP)
+  const handleDragStart = (spot, e) => {
+    e.dataTransfer.setData('spot_id', spot.id.toString())
+    setDraggedSpotId(spot.id)
+  }
+
+  const handleDragEnd = () => {
+    setDraggedSpotId(null)
+    setHoveredDropSpotId(null)
+  }
+
+  const handleDropOnSpot = (spot, e) => {
+    e.preventDefault()
+    setHoveredDropSpotId(null)
+    const draggedId = Number(e.dataTransfer.getData('spot_id') || draggedSpotId)
+    if (draggedId === spot.id) {
+      handleBuyBenteng(spot)
+    } else {
+      playSound('wrong')
+      showToast(`⚠️ Tarik benteng ke Spot ${draggedId}!`)
+    }
+    setDraggedSpotId(null)
+  }
+
+  // TOUCH DRAG AND DROP HANDLERS (TOUCH / MOBILE)
+  const handleTouchStart = (spot, e) => {
+    if (purchasedBenteng.includes(spot.bentengKey) || coins < 25) return
+    const touch = e.touches[0]
+    setTouchDrag({
+      spot,
+      x: touch.clientX,
+      y: touch.clientY
+    })
+  }
+
+  const handleTouchMove = (e) => {
+    if (!touchDrag) return
+    const touch = e.touches[0]
+    setTouchDrag((prev) => (prev ? { ...prev, x: touch.clientX, y: touch.clientY } : null))
+
+    const el = document.elementFromPoint(touch.clientX, touch.clientY)
+    const dropTarget = el?.closest('[data-spot-id]')
+    if (dropTarget) {
+      const targetId = Number(dropTarget.getAttribute('data-spot-id'))
+      setHoveredDropSpotId(targetId)
+    } else {
+      setHoveredDropSpotId(null)
+    }
+  }
+
+  const handleTouchEnd = (e) => {
+    if (!touchDrag) return
+    const touch = e.changedTouches[0]
+    const el = document.elementFromPoint(touch.clientX, touch.clientY)
+    const dropTarget = el?.closest('[data-spot-id]')
+    if (dropTarget) {
+      const targetId = Number(dropTarget.getAttribute('data-spot-id'))
+      if (targetId === touchDrag.spot.id) {
+        handleBuyBenteng(touchDrag.spot)
+      } else {
+        playSound('wrong')
+        showToast(`⚠️ Tarik benteng ke Spot ${touchDrag.spot.id}!`)
+      }
+    }
+    setTouchDrag(null)
+    setHoveredDropSpotId(null)
   }
 
   // CEK APAKAH KE-4 MONSTER TELAH DIKLIK & DIJAWAB
@@ -276,7 +349,11 @@ export default function Day2LevelD({ misiId = 'misi_h2_d', onBack, onComplete })
   }
 
   return (
-    <div className="relative w-screen h-screen overflow-hidden flex flex-col justify-between select-none font-sans bg-[#F9D2D2]">
+    <div
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
+      className="relative w-screen h-screen overflow-hidden flex flex-col justify-between select-none font-sans bg-[#F9D2D2]"
+    >
       
       {/* LATAR BELAKANG JALUR PEMBULUH DARAH (PERSIS BACKGROUND.PNG) */}
       <div
@@ -406,7 +483,24 @@ export default function Day2LevelD({ misiId = 'misi_h2_d', onBack, onComplete })
 
                 {/* 2. TAMPILAN BENTENG (FASE BUILD) - TRANSPARAN MURNI PERSIS ALUR */}
                 {fase === 'build' && (
-                  <div className="relative flex flex-col items-center">
+                  <div
+                    data-spot-id={spot.id}
+                    onDragOver={(e) => {
+                      e.preventDefault()
+                      e.dataTransfer.dropEffect = 'copy'
+                      if (hoveredDropSpotId !== spot.id) setHoveredDropSpotId(spot.id)
+                    }}
+                    onDragLeave={() => {
+                      if (hoveredDropSpotId === spot.id) setHoveredDropSpotId(null)
+                    }}
+                    onDrop={(e) => handleDropOnSpot(spot, e)}
+                    onClick={() => {
+                      if (!isBuilt) handleBuyBenteng(spot)
+                    }}
+                    className={`relative flex flex-col items-center cursor-pointer transition-all duration-200 ${
+                      hoveredDropSpotId === spot.id ? 'scale-120' : ''
+                    }`}
+                  >
                     {isBuilt ? (
                       <div className="relative flex flex-col items-center animate-scale-up">
                         <img
@@ -420,9 +514,19 @@ export default function Day2LevelD({ misiId = 'misi_h2_d', onBack, onComplete })
                         </span>
                       </div>
                     ) : (
-                      // Titik benteng yang belum dibangun
-                      <div className="w-14 h-14 sm:w-18 sm:h-18 md:w-22 md:h-22 rounded-full border-2 border-dashed border-amber-400/60 bg-black/30 flex items-center justify-center text-amber-300 animate-pulse">
+                      // Titik benteng yang belum dibangun - DROP TARGET
+                      <div
+                        className={`w-14 h-14 sm:w-18 sm:h-18 md:w-22 md:h-22 rounded-full border-2 border-dashed flex flex-col items-center justify-center transition-all ${
+                          hoveredDropSpotId === spot.id
+                            ? 'border-amber-300 bg-amber-400/40 ring-4 ring-amber-400 scale-110 text-amber-200 shadow-lg shadow-amber-400/50'
+                            : 'border-amber-400/60 bg-black/35 text-amber-300 animate-pulse hover:bg-black/55'
+                        }`}
+                        title={`Tarik benteng ke Spot ${spot.id} atau ketuk untuk pasang`}
+                      >
                         <span className="text-xs sm:text-sm font-black">Spot {spot.id}</span>
+                        <span className="text-[8px] sm:text-[9px] text-amber-200 font-bold opacity-80 mt-0.5">
+                          {hoveredDropSpotId === spot.id ? 'Lepas Sini!' : 'Taruh Sini'}
+                        </span>
                       </div>
                     )}
                   </div>
@@ -442,74 +546,81 @@ export default function Day2LevelD({ misiId = 'misi_h2_d', onBack, onComplete })
         )}
 
         {/* =====================================================================
-            PANEL KONTROL BAWAH (HANYA AKTIF PADA FASE BUILD)
+            PANEL KONTROL BAWAH KOMPAK (HANYA AKTIF PADA FASE BUILD)
             ===================================================================== */}
         {fase === 'build' && (
-          <div className="relative z-30 w-full max-w-4xl px-3 sm:px-6 pb-2 sm:pb-3 animate-fade-in">
-            <div className="bg-[#1C0A0E]/95 border-2 border-amber-500/70 rounded-2xl sm:rounded-3xl p-2.5 sm:p-4 shadow-2xl backdrop-blur-md">
-              <div className="flex items-center justify-between mb-2 pb-1.5 border-b border-amber-500/30">
-                <span className="text-xs sm:text-sm font-black text-amber-300 flex items-center gap-1.5">
+          <div className="relative z-30 w-full max-w-4xl px-2 sm:px-4 pb-1.5 sm:pb-2.5 animate-fade-in">
+            <div className="bg-[#1C0A0E]/95 border border-amber-500/70 rounded-xl sm:rounded-2xl px-2.5 py-1.5 sm:px-3.5 sm:py-2 shadow-2xl backdrop-blur-md">
+              <div className="flex items-center justify-between mb-1 pb-1 border-b border-amber-500/30 text-[10px] sm:text-xs">
+                <span className="font-extrabold text-amber-300 flex items-center gap-1">
                   <span>🏰</span>
-                  <span>Toko Benteng Pencegahan Anemia (25 Coin / Benteng)</span>
+                  <span>Toko Benteng (25 🪙): Tarik atau ketuk benteng ke spot!</span>
                 </span>
-                <span className="text-xs font-bold text-amber-200">
+                <span className="font-bold text-amber-200">
                   Sisa: <strong className="text-amber-400 font-black">{coins}</strong> Coin
                 </span>
               </div>
 
-              {/* GRID 4 TOMBOL PEMBELIAN BENTENG */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2.5">
+              {/* GRID 4 ITEM SATU BARIS (RAMPING & TIDAK MENUTUPI LAYAR) */}
+              <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
                 {TRACK_SPOTS.map((spot) => {
                   const isBuilt = purchasedBenteng.includes(spot.bentengKey)
                   const canAfford = coins >= 25
+                  const shortNames = {
+                    1: '1. Zat Besi',
+                    2: '2. Vitamin C',
+                    3: '3. Tablet TTD',
+                    4: '4. Hindari Tanin'
+                  }
 
                   return (
-                    <button
+                    <div
                       key={spot.bentengKey}
-                      onClick={() => handleBuyBenteng(spot)}
-                      disabled={isBuilt || !canAfford}
-                      className={`flex items-center justify-between p-2 sm:p-2.5 rounded-xl border text-left transition-all duration-200 ${
+                      draggable={!isBuilt && canAfford}
+                      onDragStart={(e) => handleDragStart(spot, e)}
+                      onDragEnd={handleDragEnd}
+                      onTouchStart={(e) => handleTouchStart(spot, e)}
+                      onClick={() => {
+                        if (!isBuilt && canAfford) {
+                          handleBuyBenteng(spot)
+                        }
+                      }}
+                      className={`relative flex items-center gap-1.5 p-1 sm:p-1.5 rounded-lg border text-left transition-all select-none ${
                         isBuilt
-                          ? 'bg-emerald-950/70 border-emerald-500/60 text-emerald-200 cursor-default opacity-90'
+                          ? 'bg-emerald-950/80 border-emerald-500/60 opacity-85 cursor-default'
                           : canAfford
-                          ? 'bg-white/10 hover:bg-white/20 active:scale-98 border-amber-400/60 text-white cursor-pointer shadow-md'
-                          : 'bg-black/30 border-white/10 text-slate-400 cursor-not-allowed opacity-60'
+                          ? 'bg-white/10 hover:bg-white/20 active:scale-95 border-amber-400/60 cursor-grab active:cursor-grabbing shadow-sm'
+                          : 'bg-black/40 border-white/10 opacity-50 cursor-not-allowed'
                       }`}
+                      title={
+                        isBuilt
+                          ? `${spot.bentengName} (Terpasang)`
+                          : `Tarik atau ketuk untuk memasang ${spot.bentengName}`
+                      }
                     >
-                      <div className="flex items-center gap-2">
-                        <img
-                          src={spot.bentengImg}
-                          alt=""
-                          className="w-7 h-7 sm:w-9 sm:h-9 object-contain flex-shrink-0"
-                        />
-                        <div>
-                          <div className="text-[11px] sm:text-xs font-bold leading-tight line-clamp-1">
-                            {spot.bentengName}
-                          </div>
-                          <div className="text-[9px] sm:text-[10px] text-amber-300 font-semibold mt-0.5">
-                            {isBuilt ? 'Terpasang di Titik ' + spot.id + ' ✓' : 'Biaya: 25 Coin'}
-                          </div>
+                      <img
+                        src={spot.bentengImg}
+                        alt=""
+                        className="w-7 h-7 sm:w-8 sm:h-8 object-contain flex-shrink-0"
+                        draggable={false}
+                      />
+                      <div className="min-w-0 flex-1">
+                        <div className="text-[10px] sm:text-[11px] font-black text-white truncate leading-tight">
+                          {shortNames[spot.id]}
+                        </div>
+                        <div className="text-[8px] sm:text-[9px] font-bold mt-0.5">
+                          {isBuilt ? (
+                            <span className="text-emerald-300">✓ Terpasang</span>
+                          ) : canAfford ? (
+                            <span className="text-amber-300 bg-amber-400/20 px-1 py-0.2 rounded font-black">
+                              25 🪙 Beli
+                            </span>
+                          ) : (
+                            <span className="text-slate-400">Koin Kurang</span>
+                          )}
                         </div>
                       </div>
-
-                      <div className="flex-shrink-0 ml-2">
-                        {isBuilt ? (
-                          <span className="bg-emerald-500 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-full">
-                            Aktif ✓
-                          </span>
-                        ) : (
-                          <span
-                            className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                              canAfford
-                                ? 'bg-amber-500 hover:bg-amber-400 text-slate-950'
-                                : 'bg-slate-700 text-slate-400'
-                            }`}
-                          >
-                            {canAfford ? 'Beli' : 'Koin Kurang'}
-                          </span>
-                        )}
-                      </div>
-                    </button>
+                    </div>
                   )
                 })}
               </div>
@@ -518,6 +629,27 @@ export default function Day2LevelD({ misiId = 'misi_h2_d', onBack, onComplete })
         )}
 
       </main>
+
+      {/* FLOATING GHOST UNTUK TOUCH DRAG (MOBILE / TABLET) */}
+      {touchDrag && (
+        <div
+          style={{
+            position: 'fixed',
+            left: touchDrag.x,
+            top: touchDrag.y,
+            transform: 'translate(-50%, -50%)',
+            pointerEvents: 'none',
+            zIndex: 9999
+          }}
+          className="w-14 h-14 rounded-full bg-amber-400/40 border-2 border-amber-300 flex items-center justify-center p-1 drop-shadow-2xl animate-pulse"
+        >
+          <img
+            src={touchDrag.spot.bentengImg}
+            alt=""
+            className="w-10 h-10 object-contain"
+          />
+        </div>
+      )}
 
       {/* =====================================================================
           MODAL POPUP INFORMASI (263, 264, 265, 266)
@@ -545,7 +677,7 @@ export default function Day2LevelD({ misiId = 'misi_h2_d', onBack, onComplete })
               title="Terima Informasi (+25 coin)"
             />
 
-            {/* TOMBOL OVERLAY INTERAKTIF: TOLAK INFORMASI (-10 COIN) */}
+            {/* TOMBOL OVERLAY INTERAKTIF: TOLAK INFORMASI (+10 COIN) */}
             <button
               onClick={handleRejectInfo}
               style={{
@@ -555,7 +687,7 @@ export default function Day2LevelD({ misiId = 'misi_h2_d', onBack, onComplete })
                 height: '11%'
               }}
               className="absolute rounded-xl cursor-pointer hover:bg-white/15 active:scale-95 transition-all focus:outline-none"
-              title="Tolak Informasi (-10 coin)"
+              title="Tolak Informasi (+10 coin)"
             />
           </div>
         </div>
