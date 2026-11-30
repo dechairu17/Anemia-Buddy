@@ -344,17 +344,12 @@ export default function Day2LevelD({ misiId = 'misi_h2_d', onBack, onComplete })
           ===================================================================== */}
       <main className="relative z-10 flex-1 w-full h-full flex flex-col items-center justify-between overflow-hidden">
         
-        {/* INSTRUKSI TEKS DI ATAS */}
-        <div className="w-full text-center mt-2 sm:mt-3 px-4 z-20 pointer-events-none">
+        {/* INSTRUKSI TEKS DI ATAS (PERSIS ALUR/1.PNG) */}
+        <div className="w-full text-center mt-3 sm:mt-5 px-4 z-20 pointer-events-none">
           {fase === 'hunt' ? (
-            <div className="inline-block bg-black/40 backdrop-blur-xs border border-white/20 rounded-full px-4 sm:px-6 py-1 drop-shadow-md">
-              <h2 className="text-amber-300 font-black text-sm sm:text-base md:text-lg drop-shadow-sm">
-                Klik Monster!
-              </h2>
-              <p className="text-[11px] sm:text-xs text-white font-medium">
-                Tubuhmu sedang diserang oleh monster anemia. Pecahkan monster untuk menyelamatkan tubuhmu!
-              </p>
-            </div>
+            <h2 className="text-amber-400 font-black text-xl sm:text-2xl md:text-3xl drop-shadow-[0_3px_6px_rgba(0,0,0,0.9)] tracking-wider">
+              Klik Monster!
+            </h2>
           ) : (
             <div className="inline-block bg-black/50 backdrop-blur-xs border border-amber-400/30 rounded-full px-4 sm:px-6 py-1 drop-shadow-md">
               <h2 className="text-amber-300 font-black text-sm sm:text-base md:text-lg drop-shadow-sm">
@@ -384,24 +379,21 @@ export default function Day2LevelD({ misiId = 'misi_h2_d', onBack, onComplete })
                 }}
                 className="z-20 flex flex-col items-center justify-center select-none"
               >
-                {/* 1. TAMPILAN MONSTER (FASE HUNT) */}
+                {/* 1. TAMPILAN MONSTER (FASE HUNT) - TRANSPARAN MURNI PERSIS ALUR */}
                 {fase === 'hunt' && (
                   <div className="relative group flex flex-col items-center">
                     {!isDefeated ? (
                       <button
                         onClick={() => handleMonsterClick(spot)}
-                        className="relative cursor-pointer transition-transform duration-200 hover:scale-115 active:scale-95 animate-pulse focus:outline-none"
+                        className="relative cursor-pointer transition-transform duration-300 hover:scale-120 active:scale-95 animate-pulse focus:outline-none"
                         title={`Pecahkan monster titik ${spot.id}`}
                       >
                         <img
                           src={spot.monsterImg}
                           alt={`Monster ${spot.id}`}
-                          className="w-18 h-18 sm:w-24 sm:h-24 md:w-30 md:h-30 lg:w-36 lg:h-36 object-contain drop-shadow-xl"
+                          className="w-20 h-20 sm:w-28 sm:h-28 md:w-36 md:h-36 lg:w-44 lg:h-44 object-contain filter drop-shadow-[0_6px_12px_rgba(0,0,0,0.4)]"
                           draggable={false}
                         />
-                        <span className="absolute -top-2 left-1/2 -translate-x-1/2 bg-amber-400 text-slate-950 font-black text-[9px] sm:text-[10px] px-2 py-0.5 rounded-full shadow-md animate-bounce whitespace-nowrap">
-                          Pecahkan!
-                        </span>
                       </button>
                     ) : (
                       // Monster sudah terpecahkan
@@ -412,7 +404,7 @@ export default function Day2LevelD({ misiId = 'misi_h2_d', onBack, onComplete })
                   </div>
                 )}
 
-                {/* 2. TAMPILAN BENTENG (FASE BUILD) */}
+                {/* 2. TAMPILAN BENTENG (FASE BUILD) - TRANSPARAN MURNI PERSIS ALUR */}
                 {fase === 'build' && (
                   <div className="relative flex flex-col items-center">
                     {isBuilt ? (
@@ -420,7 +412,7 @@ export default function Day2LevelD({ misiId = 'misi_h2_d', onBack, onComplete })
                         <img
                           src={spot.bentengImg}
                           alt={spot.bentengName}
-                          className="w-18 h-18 sm:w-24 sm:h-24 md:w-30 md:h-30 lg:w-36 lg:h-36 object-contain drop-shadow-2xl"
+                          className="w-20 h-20 sm:w-28 sm:h-28 md:w-36 md:h-36 lg:w-44 lg:h-44 object-contain filter drop-shadow-[0_8px_16px_rgba(0,0,0,0.5)]"
                           draggable={false}
                         />
                         <span className="text-[9px] sm:text-[10px] font-black text-amber-300 bg-black/70 px-2 py-0.5 rounded-full shadow mt-1 whitespace-nowrap border border-amber-400/40">
@@ -439,6 +431,15 @@ export default function Day2LevelD({ misiId = 'misi_h2_d', onBack, onComplete })
             )
           })}
         </div>
+
+        {/* SUBTITLE TEKS BAWAH PADA FASE HUNT (PERSIS ALUR/1.PNG) */}
+        {fase === 'hunt' && (
+          <div className="w-full text-center pb-4 sm:pb-6 px-4 z-20 pointer-events-none">
+            <p className="text-xs sm:text-sm md:text-base text-white font-extrabold drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] max-w-2xl mx-auto leading-relaxed">
+              Tubuhmu sedang diserang oleh monster anemia. Pecahkan monster untuk menyelamatkan tubuhmu dari anemia
+            </p>
+          </div>
+        )}
 
         {/* =====================================================================
             PANEL KONTROL BAWAH (HANYA AKTIF PADA FASE BUILD)
