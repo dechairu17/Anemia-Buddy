@@ -406,10 +406,10 @@ export default function Day2LevelE({ misiId = 'misi_h2_e', onBack, onComplete })
   const currentQ = activeChar ? activeChar.questions[questionIndex] : null
 
   return (
-    <div className="relative w-screen h-screen overflow-hidden flex flex-col justify-between select-none font-sans bg-[#F4EBD9]">
+    <div className="relative w-screen h-screen overflow-hidden flex flex-col justify-between select-none font-sans bg-[#1A0A0E]">
       
       {/* HEADER NAVIGASI & STATISTIK */}
-      <header className="relative z-30 w-full h-11 sm:h-12 bg-[#2D1B11]/90 backdrop-blur-md flex items-center justify-between px-3 sm:px-6 border-b border-amber-900/40 shadow-md">
+      <header className="relative z-30 w-full h-11 sm:h-12 bg-[#2D1B11]/90 backdrop-blur-md flex items-center justify-between px-3 sm:px-6 border-b border-amber-900/40 shadow-md flex-shrink-0">
         <div className="flex items-center gap-2 sm:gap-3">
           <button
             onClick={() => {
@@ -464,20 +464,20 @@ export default function Day2LevelE({ misiId = 'misi_h2_e', onBack, onComplete })
       )}
 
       {/* =====================================================================
-          ARENA UTAMA (DESA KABAYAN ATAU DIALOG TOKOH)
+          ARENA UTAMA FULL SCREEN (EDGE-TO-EDGE TANPA MARGIN / BORDER KOTAK)
           ===================================================================== */}
-      <main className="relative z-10 flex-1 w-full h-full flex flex-col items-center justify-center p-2 sm:p-4 overflow-hidden">
+      <main className="relative z-10 flex-1 w-full h-full overflow-hidden">
         
         {/* ===================================================================
             1. TAMPILAN HUB DESA KABAYAN (1. BACKSTORY.JPG)
             =================================================================== */}
         {currentView === 'hub' && (
-          <div className="relative w-full max-w-5xl aspect-[16/9] max-h-[86vh] flex items-center justify-center rounded-2xl overflow-hidden shadow-2xl border-2 border-emerald-800/40 animate-fade-in">
-            {/* GAMBAR BACKGROUND HUB ASLI */}
+          <div className="relative w-full h-full animate-fade-in">
+            {/* GAMBAR BACKGROUND HUB ASLI FULLSCREEN */}
             <img
               src={imgBackstory}
               alt="Desa Kabayan"
-              className="w-full h-full object-contain pointer-events-none select-none"
+              className="w-full h-full object-fill pointer-events-none select-none"
               draggable={false}
             />
 
@@ -490,7 +490,7 @@ export default function Day2LevelE({ misiId = 'misi_h2_e', onBack, onComplete })
                 height: '46%'
               }}
               onClick={() => handleSelectCharacter('pak_joko')}
-              className={`absolute rounded-2xl cursor-pointer transition-all duration-300 hover:scale-105 active:scale-95 group flex flex-col items-center justify-end pb-2 ${
+              className={`absolute rounded-2xl cursor-pointer transition-all duration-300 hover:scale-102 active:scale-95 group flex flex-col items-center justify-end pb-3 ${
                 solvedCharacters.includes('pak_joko')
                   ? 'ring-4 ring-emerald-500 bg-emerald-500/10'
                   : 'hover:ring-4 hover:ring-amber-400 hover:bg-amber-400/10'
@@ -498,13 +498,13 @@ export default function Day2LevelE({ misiId = 'misi_h2_e', onBack, onComplete })
               title="Bantu Pak Joko memahami bahwa laki-laki juga bisa mengalami anemia"
             >
               {solvedCharacters.includes('pak_joko') ? (
-                <div className="bg-emerald-600 text-white font-black text-[9px] sm:text-xs px-2.5 py-1 rounded-full shadow-lg border border-emerald-300 animate-pulse flex items-center gap-1">
+                <div className="bg-emerald-600 text-white font-black text-[10px] sm:text-xs px-3 py-1 rounded-full shadow-lg border border-emerald-300 animate-pulse flex items-center gap-1">
                   <span>✓</span>
                   <span>Teratasi</span>
                   <span>(+{characterScores.pak_joko} PTS)</span>
                 </div>
               ) : (
-                <div className="opacity-0 group-hover:opacity-100 transition-opacity bg-amber-500 text-slate-950 font-black text-[9px] sm:text-xs px-2.5 py-1 rounded-full shadow-lg">
+                <div className="opacity-0 group-hover:opacity-100 transition-opacity bg-amber-500 text-slate-950 font-black text-[10px] sm:text-xs px-3 py-1 rounded-full shadow-lg">
                   Bantu Pak Joko ➔
                 </div>
               )}
@@ -519,7 +519,7 @@ export default function Day2LevelE({ misiId = 'misi_h2_e', onBack, onComplete })
                 height: '46%'
               }}
               onClick={() => handleSelectCharacter('tina')}
-              className={`absolute rounded-2xl cursor-pointer transition-all duration-300 hover:scale-105 active:scale-95 group flex flex-col items-center justify-end pb-2 ${
+              className={`absolute rounded-2xl cursor-pointer transition-all duration-300 hover:scale-102 active:scale-95 group flex flex-col items-center justify-end pb-3 ${
                 solvedCharacters.includes('tina')
                   ? 'ring-4 ring-emerald-500 bg-emerald-500/10'
                   : 'hover:ring-4 hover:ring-amber-400 hover:bg-amber-400/10'
@@ -527,13 +527,13 @@ export default function Day2LevelE({ misiId = 'misi_h2_e', onBack, onComplete })
               title="Bantu Tina mengatasi mual saat minum TTD"
             >
               {solvedCharacters.includes('tina') ? (
-                <div className="bg-emerald-600 text-white font-black text-[9px] sm:text-xs px-2.5 py-1 rounded-full shadow-lg border border-emerald-300 animate-pulse flex items-center gap-1">
+                <div className="bg-emerald-600 text-white font-black text-[10px] sm:text-xs px-3 py-1 rounded-full shadow-lg border border-emerald-300 animate-pulse flex items-center gap-1">
                   <span>✓</span>
                   <span>Teratasi</span>
                   <span>(+{characterScores.tina} PTS)</span>
                 </div>
               ) : (
-                <div className="opacity-0 group-hover:opacity-100 transition-opacity bg-amber-500 text-slate-950 font-black text-[9px] sm:text-xs px-2.5 py-1 rounded-full shadow-lg">
+                <div className="opacity-0 group-hover:opacity-100 transition-opacity bg-amber-500 text-slate-950 font-black text-[10px] sm:text-xs px-3 py-1 rounded-full shadow-lg">
                   Bantu Tina ➔
                 </div>
               )}
@@ -548,7 +548,7 @@ export default function Day2LevelE({ misiId = 'misi_h2_e', onBack, onComplete })
                 height: '46%'
               }}
               onClick={() => handleSelectCharacter('bu_sekar')}
-              className={`absolute rounded-2xl cursor-pointer transition-all duration-300 hover:scale-105 active:scale-95 group flex flex-col items-center justify-end pb-2 ${
+              className={`absolute rounded-2xl cursor-pointer transition-all duration-300 hover:scale-102 active:scale-95 group flex flex-col items-center justify-end pb-3 ${
                 solvedCharacters.includes('bu_sekar')
                   ? 'ring-4 ring-emerald-500 bg-emerald-500/10'
                   : 'hover:ring-4 hover:ring-amber-400 hover:bg-amber-400/10'
@@ -556,13 +556,13 @@ export default function Day2LevelE({ misiId = 'misi_h2_e', onBack, onComplete })
               title="Bantu Bu Sekar mengetahui asupan makanan pencegah anemia"
             >
               {solvedCharacters.includes('bu_sekar') ? (
-                <div className="bg-emerald-600 text-white font-black text-[9px] sm:text-xs px-2.5 py-1 rounded-full shadow-lg border border-emerald-300 animate-pulse flex items-center gap-1">
+                <div className="bg-emerald-600 text-white font-black text-[10px] sm:text-xs px-3 py-1 rounded-full shadow-lg border border-emerald-300 animate-pulse flex items-center gap-1">
                   <span>✓</span>
                   <span>Teratasi</span>
                   <span>(+{characterScores.bu_sekar} PTS)</span>
                 </div>
               ) : (
-                <div className="opacity-0 group-hover:opacity-100 transition-opacity bg-amber-500 text-slate-950 font-black text-[9px] sm:text-xs px-2.5 py-1 rounded-full shadow-lg">
+                <div className="opacity-0 group-hover:opacity-100 transition-opacity bg-amber-500 text-slate-950 font-black text-[10px] sm:text-xs px-3 py-1 rounded-full shadow-lg">
                   Bantu Bu Sekar ➔
                 </div>
               )}
@@ -571,15 +571,15 @@ export default function Day2LevelE({ misiId = 'misi_h2_e', onBack, onComplete })
         )}
 
         {/* ===================================================================
-            2. TAMPILAN DIALOG TOKOH (2 s/d 8 DENGAN TOMBOL INTERAKTIF)
+            2. TAMPILAN DIALOG TOKOH FULLSCREEN (DENGAN TOMBOL INTERAKTIF)
             =================================================================== */}
         {currentView !== 'hub' && currentQ && (
-          <div className="relative w-full max-w-5xl aspect-[16/9] max-h-[86vh] flex items-center justify-center rounded-2xl overflow-hidden shadow-2xl border-2 border-emerald-800/40 animate-fade-in">
-            {/* GAMBAR SCENE PERTANYAAN */}
+          <div className="relative w-full h-full animate-fade-in">
+            {/* GAMBAR SCENE PERTANYAAN FULLSCREEN */}
             <img
               src={currentQ.sceneImg}
               alt={activeChar.name}
-              className="w-full h-full object-contain pointer-events-none select-none"
+              className="w-full h-full object-fill pointer-events-none select-none"
               draggable={false}
             />
 
