@@ -35,6 +35,9 @@ const TRACK_SPOTS = [
     bentengImg: bentengMerahImg,
     bentengKey: 'zat_besi',
     bentengName: 'Benteng Konsumsi Makanan Kaya Zat Besi',
+    shortName: '1. Zat Besi',
+    infoDesc: 'Konsumsi makanan kaya zat besi',
+    spotBadge: 'Kaya Zat Besi',
     bentengColor: 'from-rose-600 to-red-700',
     bentengBorder: 'border-red-400',
     popupImg: popup263Img,
@@ -48,6 +51,9 @@ const TRACK_SPOTS = [
     bentengImg: bentengKuningImg,
     bentengKey: 'vitamin_c',
     bentengName: 'Benteng Konsumsi Vitamin C Pendukung Zat Besi',
+    shortName: '2. Vitamin C',
+    infoDesc: 'Pendukung penyerapan zat besi',
+    spotBadge: 'Vit C (Serap Zat Besi)',
     bentengColor: 'from-amber-500 to-yellow-600',
     bentengBorder: 'border-amber-300',
     popupImg: popup264Img,
@@ -61,6 +67,9 @@ const TRACK_SPOTS = [
     bentengImg: bentengBiruImg,
     bentengKey: 'ttd',
     bentengName: 'Benteng Konsumsi Tablet Tambah Darah (TTD)',
+    shortName: '3. Tablet TTD',
+    infoDesc: 'Konsumsi tablet tambah darah',
+    spotBadge: 'Tablet Tambah Darah',
     bentengColor: 'from-cyan-600 to-blue-700',
     bentengBorder: 'border-cyan-300',
     popupImg: popup265Img,
@@ -74,6 +83,9 @@ const TRACK_SPOTS = [
     bentengImg: bentengUnguImg,
     bentengKey: 'hindari_tanin',
     bentengName: 'Benteng Menghindari Zat Tanin Setelah Makan',
+    shortName: '4. Hindari Tanin',
+    infoDesc: 'Menghindari zat tanin',
+    spotBadge: 'Hindari Zat Tanin',
     bentengColor: 'from-purple-600 to-indigo-700',
     bentengBorder: 'border-purple-300',
     popupImg: popup266Img,
@@ -113,6 +125,14 @@ export default function Day2LevelD({ misiId = 'misi_h2_d', onBack, onComplete })
   const [currentUser, setCurrentUser] = useState(null)
   const [isSaving, setIsSaving] = useState(false)
   const startTimeRef = useRef(Date.now())
+  const completionTimerRef = useRef(null)
+
+  // CLEANUP TIMER
+  useEffect(() => {
+    return () => {
+      if (completionTimerRef.current) clearTimeout(completionTimerRef.current)
+    }
+  }, [])
 
   // TOAST HANDLER
   const showToast = (msg) => {
@@ -282,16 +302,19 @@ export default function Day2LevelD({ misiId = 'misi_h2_d', onBack, onComplete })
     showToast(`🏰 Berhasil memasang ${spot.bentengName}!`)
 
     // Cek apakah seluruh 4 benteng sudah tuntas terpasang
+    // Sebelum modal muncul, beri delay 10 detik tanpa countdown visual
     if (newPurchased.length === TRACK_SPOTS.length) {
-      setTimeout(() => {
+      if (completionTimerRef.current) clearTimeout(completionTimerRef.current)
+      completionTimerRef.current = setTimeout(() => {
         handleGameCompletion(100, 'tuntas')
-      }, 800)
+      }, 10000)
     } else if (newCoins < 25) {
       // Jika koin sisa tidak cukup lagi untuk benteng yang tersisa
-      setTimeout(() => {
+      if (completionTimerRef.current) clearTimeout(completionTimerRef.current)
+      completionTimerRef.current = setTimeout(() => {
         const finalScore = Math.min(100, Math.round(newPurchased.length * 25))
         handleGameCompletion(finalScore, 'koin_kurang')
-      }, 1000)
+      }, 10000)
     }
   }
 
@@ -371,6 +394,7 @@ export default function Day2LevelD({ misiId = 'misi_h2_d', onBack, onComplete })
         <div className="flex items-center gap-2 sm:gap-3">
           <button
             onClick={() => {
+              if (completionTimerRef.current) clearTimeout(completionTimerRef.current)
               playSound('click')
               onBack && onBack()
             }}
@@ -428,13 +452,10 @@ export default function Day2LevelD({ misiId = 'misi_h2_d', onBack, onComplete })
               Klik Monster!
             </h2>
           ) : (
-            <div className="inline-block bg-black/50 backdrop-blur-xs border border-amber-400/30 rounded-full px-4 sm:px-6 py-1 drop-shadow-md">
-              <h2 className="text-amber-300 font-black text-sm sm:text-base md:text-lg drop-shadow-sm">
-                Beli Benteng-Benteng Pencegahan Anemia
+            <div className="inline-block bg-black/40 backdrop-blur-xs border border-amber-400/25 rounded-full px-3.5 py-0.5 shadow-sm">
+              <h2 className="text-amber-300 font-bold text-xs sm:text-sm drop-shadow-sm">
+                Beli benteng-benteng pencegahan anemia
               </h2>
-              <p className="text-[11px] sm:text-xs text-slate-200 font-medium">
-                Pasang benteng pertahanan di pembuluh darahmu menggunakan koin yang telah terkumpul!
-              </p>
             </div>
           )}
         </div>
@@ -509,8 +530,8 @@ export default function Day2LevelD({ misiId = 'misi_h2_d', onBack, onComplete })
                           className="w-20 h-20 sm:w-28 sm:h-28 md:w-36 md:h-36 lg:w-44 lg:h-44 object-contain filter drop-shadow-[0_8px_16px_rgba(0,0,0,0.5)]"
                           draggable={false}
                         />
-                        <span className="text-[9px] sm:text-[10px] font-black text-amber-300 bg-black/70 px-2 py-0.5 rounded-full shadow mt-1 whitespace-nowrap border border-amber-400/40">
-                          🛡️ Benteng Aktif
+                        <span className="text-[8px] sm:text-[9px] font-black text-amber-300 bg-black/75 px-2 py-0.5 rounded-full shadow mt-1 whitespace-nowrap border border-amber-400/40">
+                          🛡️ {spot.spotBadge}
                         </span>
                       </div>
                     ) : (
@@ -524,7 +545,10 @@ export default function Day2LevelD({ misiId = 'misi_h2_d', onBack, onComplete })
                         title={`Tarik benteng ke Spot ${spot.id} atau ketuk untuk pasang`}
                       >
                         <span className="text-xs sm:text-sm font-black">Spot {spot.id}</span>
-                        <span className="text-[8px] sm:text-[9px] text-amber-200 font-bold opacity-80 mt-0.5">
+                        <span className="text-[7.5px] sm:text-[8.5px] text-amber-200 font-bold opacity-90 leading-tight text-center px-0.5">
+                          {spot.spotBadge}
+                        </span>
+                        <span className="text-[7.5px] sm:text-[8px] text-amber-300 font-bold opacity-80">
                           {hoveredDropSpotId === spot.id ? 'Lepas Sini!' : 'Taruh Sini'}
                         </span>
                       </div>
@@ -561,17 +585,11 @@ export default function Day2LevelD({ misiId = 'misi_h2_d', onBack, onComplete })
                 </span>
               </div>
 
-              {/* GRID 4 ITEM SATU BARIS (RAMPING & TIDAK MENUTUPI LAYAR) */}
+              {/* GRID 4 ITEM SATU BARIS DENGAN INFORMASI TAMBAHAN DARI GAMBAR 3 */}
               <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
                 {TRACK_SPOTS.map((spot) => {
                   const isBuilt = purchasedBenteng.includes(spot.bentengKey)
                   const canAfford = coins >= 25
-                  const shortNames = {
-                    1: '1. Zat Besi',
-                    2: '2. Vitamin C',
-                    3: '3. Tablet TTD',
-                    4: '4. Hindari Tanin'
-                  }
 
                   return (
                     <div
@@ -605,19 +623,25 @@ export default function Day2LevelD({ misiId = 'misi_h2_d', onBack, onComplete })
                         draggable={false}
                       />
                       <div className="min-w-0 flex-1">
-                        <div className="text-[10px] sm:text-[11px] font-black text-white truncate leading-tight">
-                          {shortNames[spot.id]}
+                        <div className="flex items-center justify-between gap-1">
+                          <span className="text-[10px] sm:text-[11px] font-black text-white truncate leading-tight">
+                            {spot.shortName}
+                          </span>
+                          <span className="flex-shrink-0">
+                            {isBuilt ? (
+                              <span className="text-[8px] sm:text-[9px] text-emerald-300 font-bold">✓ Aktif</span>
+                            ) : canAfford ? (
+                              <span className="text-[8px] sm:text-[9px] text-amber-300 bg-amber-400/20 px-1 rounded font-black">
+                                25 🪙
+                              </span>
+                            ) : (
+                              <span className="text-[8px] text-slate-400">Kurang</span>
+                            )}
+                          </span>
                         </div>
-                        <div className="text-[8px] sm:text-[9px] font-bold mt-0.5">
-                          {isBuilt ? (
-                            <span className="text-emerald-300">✓ Terpasang</span>
-                          ) : canAfford ? (
-                            <span className="text-amber-300 bg-amber-400/20 px-1 py-0.2 rounded font-black">
-                              25 🪙 Beli
-                            </span>
-                          ) : (
-                            <span className="text-slate-400">Koin Kurang</span>
-                          )}
+                        {/* INFORMASI TAMBAHAN DARI GAMBAR 3 (UKURAN KECIL) */}
+                        <div className="text-[7.5px] sm:text-[8.5px] text-amber-100/80 font-medium leading-tight truncate mt-0.5">
+                          {spot.infoDesc}
                         </div>
                       </div>
                     </div>
