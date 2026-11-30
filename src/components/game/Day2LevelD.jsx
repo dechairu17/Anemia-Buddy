@@ -356,15 +356,15 @@ export default function Day2LevelD({ misiId = 'misi_h2_d', onBack, onComplete })
     }
   }
 
-  // KEMBALI KE HOME SETELAH SELESAI
+  // KEMBALI KE HOME SETELAH SELESAI (MENGARAH KE MENU GAME DAY 2)
   const handleExitToHome = () => {
     playSound('click')
+    if (completionTimerRef.current) clearTimeout(completionTimerRef.current)
     if (onComplete) {
       const calculatedScore = Math.min(100, Math.round(purchasedBenteng.length * 25))
       onComplete({
         misiId,
-        score: calculatedScore,
-        nextMission: 'E'
+        score: calculatedScore
       })
     } else if (onBack) {
       onBack()

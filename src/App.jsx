@@ -292,11 +292,7 @@ function App() {
           onBack={() => setCurrentPage('game_level_2')}
           onComplete={(result) => {
             console.log('Day 2 Level D Selesai:', result)
-            if (result?.nextMission) {
-              setCurrentPage(`day2_level_${result.nextMission.toLowerCase()}`)
-            } else {
-              setCurrentPage('game_level_2')
-            }
+            setCurrentPage('game_level_2')
           }}
         />
       )}
