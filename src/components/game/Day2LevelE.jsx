@@ -3,22 +3,28 @@ import { supabase } from '../../lib/supabase'
 import { playSound } from '../../utils/audio'
 import ScoreRaceLeaderboardModal from './ScoreRaceLeaderboardModal'
 
-// IMPORT ASET ALUR STORYBOARD (DESA KABAYAN)
-import imgBackstory from '../../assets/17. day 2e/alur/1. backstory.jpg'
-import imgPakJoko1 from '../../assets/17. day 2e/alur/2. pak joko.jpg'
-import imgPakJoko2 from '../../assets/17. day 2e/alur/3. pak joko.jpg'
-import imgPakJoko3 from '../../assets/17. day 2e/alur/4. pak joko.jpg'
-import imgTina1 from '../../assets/17. day 2e/alur/5 tina.jpg'
-import imgTina2 from '../../assets/17. day 2e/alur/6 tina.jpg'
-import imgBuSekar1 from '../../assets/17. day 2e/alur/7 bu sekar.jpg'
-import imgBuSekar2 from '../../assets/17. day 2e/alur/8 bu sekar.jpg'
+// IMPORT ASET BACKGROUND & SPRITE TRANSPARAN (DESA KABAYAN)
+import bgImg from '../../assets/17. day 2e/background.png'
+import avatarPakJokoImg from '../../assets/17. day 2e/ASET/avatar pak joko.png'
+import avatarTinaImg from '../../assets/17. day 2e/ASET/avatar tina.png'
+import avatarBuSekarImg from '../../assets/17. day 2e/ASET/avatar bu sekar.png'
+import imgPakJoko1 from '../../assets/17. day 2e/ASET/pak joko 1.png'
+import imgPakJoko2 from '../../assets/17. day 2e/ASET/pak joko 2.png'
+import imgPakJoko3 from '../../assets/17. day 2e/ASET/pak joko 3.png'
+import imgTina1 from '../../assets/17. day 2e/ASET/tina 1.png'
+import imgTina2 from '../../assets/17. day 2e/ASET/tina 2.png'
+import imgBuSekar1 from '../../assets/17. day 2e/ASET/bu sekar 1.png'
+import imgBuSekar2 from '../../assets/17. day 2e/ASET/bu sekar 2.png'
 
 // KONFIGURASI 3 TOKOH & SOAL DI DESA KABAYAN
 const CHARACTERS_CONFIG = {
   pak_joko: {
     id: 'pak_joko',
     name: 'Pak Joko',
+    label: 'PAK JOKO',
     role: 'Petani Desa Kabayan',
+    avatarImg: avatarPakJokoImg,
+    panelBg: 'bg-[#7BB364]/95',
     problem: 'Tidak percaya bahwa anemia dapat dialami oleh laki-laki',
     maxScore: 44, // 15 + 15 + 14 = 44 pts
     questions: [
@@ -87,7 +93,10 @@ const CHARACTERS_CONFIG = {
   tina: {
     id: 'tina',
     name: 'Tina',
+    label: 'TINA',
     role: 'Remaja Putri Desa Kabayan',
+    avatarImg: avatarTinaImg,
+    panelBg: 'bg-[#778F43]/95',
     problem: 'Mengalami anemia, namun tidak rutin mengonsumsi TTD karena mual',
     maxScore: 28, // 14 + 14 = 28 pts
     questions: [
@@ -136,7 +145,10 @@ const CHARACTERS_CONFIG = {
   bu_sekar: {
     id: 'bu_sekar',
     name: 'Bu Sekar',
+    label: 'BU SEKAR',
     role: 'Ibu Hamil Desa Kabayan',
+    avatarImg: avatarBuSekarImg,
+    panelBg: 'bg-[#FCE366]/95',
     problem: 'Mengalami anemia, namun tidak tahu harus bagaimana',
     maxScore: 28, // 14 + 14 = 28 pts
     questions: [
@@ -236,6 +248,28 @@ export default function Day2LevelE({ misiId = 'misi_h2_e', onBack, onComplete })
     setToastMsg(msg)
     setTimeout(() => setToastMsg(''), 3000)
   }
+
+  // PRELOAD SEMUA GAMBAR ASET AGAR TRANSISI TOKOH & PERTANYAAN INSTAN
+  useEffect(() => {
+    const imgs = [
+      bgImg,
+      avatarPakJokoImg,
+      avatarTinaImg,
+      avatarBuSekarImg,
+      imgPakJoko1,
+      imgPakJoko2,
+      imgPakJoko3,
+      imgTina1,
+      imgTina2,
+      imgBuSekar1,
+      imgBuSekar2
+    ]
+    imgs.forEach((src) => {
+      const img = new Image()
+      img.src = src
+      if (img.decode) img.decode().catch(() => {})
+    })
+  }, [])
 
   // LOAD USER PROFILE
   useEffect(() => {
@@ -406,8 +440,19 @@ export default function Day2LevelE({ misiId = 'misi_h2_e', onBack, onComplete })
   const currentQ = activeChar ? activeChar.questions[questionIndex] : null
 
   return (
-    <div className="relative w-screen h-screen overflow-hidden flex flex-col justify-between select-none font-sans bg-[#1A0A0E]">
+    <div className="relative w-screen h-screen overflow-hidden flex flex-col justify-between select-none font-sans bg-[#8AB86E]">
       
+      {/* LATAR BELAKANG DESA KABAYAN FULL SCREEN EDGE-TO-EDGE */}
+      <div
+        className="absolute inset-0 z-0 pointer-events-none"
+        style={{
+          backgroundImage: `url("${bgImg}")`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat'
+        }}
+      />
+
       {/* HEADER NAVIGASI & STATISTIK */}
       <header className="relative z-30 w-full h-11 sm:h-12 bg-[#2D1B11]/90 backdrop-blur-md flex items-center justify-between px-3 sm:px-6 border-b border-amber-900/40 shadow-md flex-shrink-0">
         <div className="flex items-center gap-2 sm:gap-3">
@@ -464,168 +509,135 @@ export default function Day2LevelE({ misiId = 'misi_h2_e', onBack, onComplete })
       )}
 
       {/* =====================================================================
-          ARENA UTAMA FULL SCREEN (EDGE-TO-EDGE TANPA MARGIN / BORDER KOTAK)
+          ARENA UTAMA FULL SCREEN DI ATAS BACKGROUND DESA KABAYAN
           ===================================================================== */}
-      <main className="relative z-10 flex-1 w-full h-full overflow-hidden">
+      <main className="relative z-10 flex-1 w-full h-full flex flex-col items-center justify-center overflow-hidden px-3 sm:px-6 py-2 sm:py-3">
         
         {/* ===================================================================
-            1. TAMPILAN HUB DESA KABAYAN (1. BACKSTORY.JPG)
+            1. TAMPILAN HUB DESA KABAYAN (SESUAI ALUR/1. BACKSTORY.JPG)
             =================================================================== */}
         {currentView === 'hub' && (
-          <div className="relative w-full h-full animate-fade-in">
-            {/* GAMBAR BACKGROUND HUB ASLI FULLSCREEN */}
-            <img
-              src={imgBackstory}
-              alt="Desa Kabayan"
-              className="w-full h-full object-fill pointer-events-none select-none"
-              draggable={false}
-            />
+          <div className="w-full max-w-4xl bg-[#7BB363]/90 backdrop-blur-[2px] border-2 border-white/90 rounded-2xl sm:rounded-3xl px-4 sm:px-8 py-3 sm:py-5 shadow-2xl flex flex-col items-center text-center animate-fade-in">
+            
+            <h1 className="text-white font-black text-sm sm:text-xl md:text-2xl tracking-wide drop-shadow-sm">
+              SELAMAT DATANG DI{' '}
+              <span className="underline decoration-2 underline-offset-4">
+                “DESA KABAYAN”
+              </span>
+            </h1>
 
-            {/* KARTU INTERAKTIF: 1. PAK JOKO (KIRI) */}
-            <div
-              style={{
-                left: '15.5%',
-                top: '42.5%',
-                width: '19.5%',
-                height: '46%'
-              }}
-              onClick={() => handleSelectCharacter('pak_joko')}
-              className={`absolute rounded-2xl cursor-pointer transition-all duration-300 hover:scale-102 active:scale-95 group flex flex-col items-center justify-end pb-3 ${
-                solvedCharacters.includes('pak_joko')
-                  ? 'ring-4 ring-emerald-500 bg-emerald-500/10'
-                  : 'hover:ring-4 hover:ring-amber-400 hover:bg-amber-400/10'
-              }`}
-              title="Bantu Pak Joko memahami bahwa laki-laki juga bisa mengalami anemia"
-            >
-              {solvedCharacters.includes('pak_joko') ? (
-                <div className="bg-emerald-600 text-white font-black text-[10px] sm:text-xs px-3 py-1 rounded-full shadow-lg border border-emerald-300 animate-pulse flex items-center gap-1">
-                  <span>✓</span>
-                  <span>Teratasi</span>
-                  <span>(+{characterScores.pak_joko} PTS)</span>
-                </div>
-              ) : (
-                <div className="opacity-0 group-hover:opacity-100 transition-opacity bg-amber-500 text-slate-950 font-black text-[10px] sm:text-xs px-3 py-1 rounded-full shadow-lg">
-                  Bantu Pak Joko ➔
-                </div>
-              )}
-            </div>
+            <p className="text-[#0B2D18] font-bold text-[10px] sm:text-xs md:text-sm mt-1 sm:mt-1.5 max-w-xl leading-snug">
+              Hari ini kamu harus menyelesaikan masalah yang dihadapi oleh masyarakat desa ini.
+              <br className="hidden sm:inline" /> Pilih salah satu untuk mulai menyelesaikan masalah!
+            </p>
 
-            {/* KARTU INTERAKTIF: 2. TINA (TENGAH) */}
-            <div
-              style={{
-                left: '38.5%',
-                top: '42.5%',
-                width: '19.5%',
-                height: '46%'
-              }}
-              onClick={() => handleSelectCharacter('tina')}
-              className={`absolute rounded-2xl cursor-pointer transition-all duration-300 hover:scale-102 active:scale-95 group flex flex-col items-center justify-end pb-3 ${
-                solvedCharacters.includes('tina')
-                  ? 'ring-4 ring-emerald-500 bg-emerald-500/10'
-                  : 'hover:ring-4 hover:ring-amber-400 hover:bg-amber-400/10'
-              }`}
-              title="Bantu Tina mengatasi mual saat minum TTD"
-            >
-              {solvedCharacters.includes('tina') ? (
-                <div className="bg-emerald-600 text-white font-black text-[10px] sm:text-xs px-3 py-1 rounded-full shadow-lg border border-emerald-300 animate-pulse flex items-center gap-1">
-                  <span>✓</span>
-                  <span>Teratasi</span>
-                  <span>(+{characterScores.tina} PTS)</span>
-                </div>
-              ) : (
-                <div className="opacity-0 group-hover:opacity-100 transition-opacity bg-amber-500 text-slate-950 font-black text-[10px] sm:text-xs px-3 py-1 rounded-full shadow-lg">
-                  Bantu Tina ➔
-                </div>
-              )}
-            </div>
+            {/* GRID 3 KARTU TOKOH DESA KABAYAN */}
+            <div className="grid grid-cols-3 gap-2.5 sm:gap-5 w-full max-w-2xl mt-2.5 sm:mt-4">
+              {Object.values(CHARACTERS_CONFIG).map((char) => {
+                const isSolved = solvedCharacters.includes(char.id)
+                const charPts = characterScores[char.id] || 0
 
-            {/* KARTU INTERAKTIF: 3. BU SEKAR (KANAN) */}
-            <div
-              style={{
-                left: '62.5%',
-                top: '42.5%',
-                width: '19.5%',
-                height: '46%'
-              }}
-              onClick={() => handleSelectCharacter('bu_sekar')}
-              className={`absolute rounded-2xl cursor-pointer transition-all duration-300 hover:scale-102 active:scale-95 group flex flex-col items-center justify-end pb-3 ${
-                solvedCharacters.includes('bu_sekar')
-                  ? 'ring-4 ring-emerald-500 bg-emerald-500/10'
-                  : 'hover:ring-4 hover:ring-amber-400 hover:bg-amber-400/10'
-              }`}
-              title="Bantu Bu Sekar mengetahui asupan makanan pencegah anemia"
-            >
-              {solvedCharacters.includes('bu_sekar') ? (
-                <div className="bg-emerald-600 text-white font-black text-[10px] sm:text-xs px-3 py-1 rounded-full shadow-lg border border-emerald-300 animate-pulse flex items-center gap-1">
-                  <span>✓</span>
-                  <span>Teratasi</span>
-                  <span>(+{characterScores.bu_sekar} PTS)</span>
-                </div>
-              ) : (
-                <div className="opacity-0 group-hover:opacity-100 transition-opacity bg-amber-500 text-slate-950 font-black text-[10px] sm:text-xs px-3 py-1 rounded-full shadow-lg">
-                  Bantu Bu Sekar ➔
-                </div>
-              )}
+                return (
+                  <button
+                    key={char.id}
+                    onClick={() => handleSelectCharacter(char.id)}
+                    className="group relative flex flex-col items-center cursor-pointer transition-transform duration-200 hover:scale-105 active:scale-95 focus:outline-none"
+                    title={char.problem}
+                  >
+                    {/* KOTAK POTRET KARAKTER KREM */}
+                    <div
+                      className={`relative w-full aspect-[4/4.3] max-h-[38vh] bg-[#FFF4B8] border-2 rounded-xl sm:rounded-2xl overflow-hidden flex items-end justify-center pt-1.5 px-1 shadow-lg transition-all ${
+                        isSolved
+                          ? 'border-emerald-400 ring-4 ring-emerald-400/60'
+                          : 'border-white group-hover:border-amber-300 group-hover:ring-4 group-hover:ring-amber-300/50'
+                      }`}
+                    >
+                      <img
+                        src={char.avatarImg}
+                        alt={char.name}
+                        className="h-[94%] w-auto object-contain object-bottom drop-shadow-md transition-transform duration-300 group-hover:scale-105"
+                        draggable={false}
+                      />
+
+                      {/* BADGE TERATASI */}
+                      {isSolved && (
+                        <div className="absolute top-1 right-1 sm:top-2 sm:right-2 bg-emerald-600 text-white font-black text-[8px] sm:text-[10px] px-1.5 sm:px-2 py-0.5 rounded-full shadow-md border border-white flex items-center gap-0.5">
+                          <span>✓</span>
+                          <span>+{charPts}</span>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* PILL LABEL MAROON NAMA TOKOH */}
+                    <div
+                      className={`relative z-10 -mt-3 w-[92%] py-1 sm:py-1.5 rounded-full border-2 border-white font-black text-[10px] sm:text-xs md:text-sm text-white tracking-wider shadow-md transition-colors ${
+                        isSolved
+                          ? 'bg-emerald-700'
+                          : 'bg-[#730C0C] group-hover:bg-[#931414]'
+                      }`}
+                    >
+                      {char.label}
+                    </div>
+                  </button>
+                )
+              })}
             </div>
           </div>
         )}
 
         {/* ===================================================================
-            2. TAMPILAN DIALOG TOKOH FULLSCREEN (DENGAN TOMBOL INTERAKTIF)
+            2. TAMPILAN DIALOG TOKOH (SESUAI ALUR/2..8 DENGAN ASET TRANSPARAN)
             =================================================================== */}
         {currentView !== 'hub' && currentQ && (
-          <div className="relative w-full h-full animate-fade-in">
-            {/* GAMBAR SCENE PERTANYAAN FULLSCREEN */}
-            <img
-              src={currentQ.sceneImg}
-              alt={activeChar.name}
-              className="w-full h-full object-fill pointer-events-none select-none"
-              draggable={false}
-            />
+          <div className="relative w-full max-w-5xl h-full flex flex-col justify-end pb-1 sm:pb-2.5 animate-fade-in">
+            
+            {/* SPRITE KARAKTER + GELEMBUNG DIALOG TRANSPARAN */}
+            <div className="absolute inset-y-0 left-0 sm:left-2 right-0 z-20 pointer-events-none flex items-end justify-start">
+              <img
+                src={currentQ.sceneImg}
+                alt={activeChar.name}
+                className="h-[96%] sm:h-[98%] w-auto max-w-full object-contain object-left-bottom drop-shadow-xl"
+                draggable={false}
+              />
+            </div>
 
-            {/* TOMBOL INTERAKTIF SEBELAH KIRI */}
-            <button
-              onClick={() => handleAnswerClick('left')}
-              disabled={isProcessing}
-              style={{
-                left: '30.5%',
-                top: '73%',
-                width: '29.5%',
-                height: '15.5%'
-              }}
-              className={`absolute rounded-2xl cursor-pointer transition-all duration-200 focus:outline-none ${
-                selectedSide === 'left' && currentQ.correctOption === 'left'
-                  ? 'ring-4 ring-emerald-500 bg-emerald-500/30 scale-102'
-                  : selectedSide === 'left' && currentQ.correctOption !== 'left'
-                  ? 'ring-4 ring-rose-500 bg-rose-500/30 animate-shake'
-                  : guidanceModal && currentQ.correctOption === 'left'
-                  ? 'ring-4 ring-amber-400 bg-amber-400/25 animate-pulse'
-                  : 'hover:bg-black/10 active:scale-98'
-              }`}
-              title="Pilih Opsi Kiri"
-            />
+            {/* PANEL PILIH JAWABANMU DI BAGIAN BAWAH (PERSIS ALUR) */}
+            <div
+              className={`relative z-10 w-full ${activeChar.panelBg} border-2 border-white rounded-2xl sm:rounded-3xl py-2 sm:py-3 pr-3 sm:pr-5 pl-[33%] sm:pl-[31%] md:pl-[29%] shadow-2xl flex flex-col items-center`}
+            >
+              <div className="text-[10px] sm:text-xs md:text-sm font-black text-slate-950 mb-1.5 sm:mb-2 tracking-wide">
+                Pilih Jawabanmu!
+              </div>
 
-            {/* TOMBOL INTERAKTIF SEBELAH KANAN */}
-            <button
-              onClick={() => handleAnswerClick('right')}
-              disabled={isProcessing}
-              style={{
-                left: '61.5%',
-                top: '73%',
-                width: '29.5%',
-                height: '15.5%'
-              }}
-              className={`absolute rounded-2xl cursor-pointer transition-all duration-200 focus:outline-none ${
-                selectedSide === 'right' && currentQ.correctOption === 'right'
-                  ? 'ring-4 ring-emerald-500 bg-emerald-500/30 scale-102'
-                  : selectedSide === 'right' && currentQ.correctOption !== 'right'
-                  ? 'ring-4 ring-rose-500 bg-rose-500/30 animate-shake'
-                  : guidanceModal && currentQ.correctOption === 'right'
-                  ? 'ring-4 ring-amber-400 bg-amber-400/25 animate-pulse'
-                  : 'hover:bg-black/10 active:scale-98'
-              }`}
-              title="Pilih Opsi Kanan"
-            />
+              {/* 2 TOMBOL PILIHAN JAWABAN PUTIH */}
+              <div className="w-full grid grid-cols-2 gap-2 sm:gap-3.5 relative z-30">
+                {(['left', 'right']).map((side) => {
+                  const opt = currentQ.options[side]
+                  const isCorrectOpt = side === currentQ.correctOption
+                  const isSelected = selectedSide === side
+
+                  return (
+                    <button
+                      key={side}
+                      onClick={() => handleAnswerClick(side)}
+                      disabled={isProcessing}
+                      className={`w-full min-h-[46px] sm:min-h-[58px] px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-2xl sm:rounded-full font-bold text-[10px] sm:text-xs md:text-sm leading-tight text-center flex items-center justify-center shadow-md transition-all duration-200 cursor-pointer focus:outline-none ${
+                        isSelected && isCorrectOpt
+                          ? 'bg-emerald-500 text-white ring-4 ring-emerald-200 scale-102'
+                          : isSelected && !isCorrectOpt
+                          ? 'bg-rose-500 text-white ring-4 ring-rose-200 animate-shake'
+                          : guidanceModal && isCorrectOpt
+                          ? 'bg-amber-200 text-slate-950 ring-4 ring-amber-400 animate-pulse'
+                          : 'bg-white hover:bg-amber-50 active:scale-97 text-slate-900'
+                      }`}
+                    >
+                      {opt.text}
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+
           </div>
         )}
 
