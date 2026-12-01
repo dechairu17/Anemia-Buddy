@@ -647,25 +647,25 @@ export default function Day2LevelE({ misiId = 'misi_h2_e', onBack, onComplete })
           MODAL PENGARAHAN SIKAP (PERATURAN B: SAAT MEMILIH SALAH)
           ===================================================================== */}
       {guidanceModal && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 select-none animate-fade-in font-sans">
-          <div className="relative w-full max-w-lg bg-[#1C0B10] border-2 border-amber-500/80 rounded-3xl p-5 sm:p-6 shadow-2xl text-center flex flex-col items-center">
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 select-none animate-fade-in font-sans">
+          <div className="relative w-full max-w-lg max-h-[94vh] overflow-y-auto bg-[#1C0B10] border-2 border-amber-500/80 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-2xl text-center flex flex-col items-center">
             
             {/* BADGE PENGARAHAN SIKAP */}
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-[10px] sm:text-xs font-black text-amber-300 tracking-wider uppercase mb-2.5">
+            <div className="inline-flex items-center gap-1.5 px-3 py-0.5 sm:py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-[10px] sm:text-xs font-black text-amber-300 tracking-wider uppercase mb-1.5 sm:mb-2">
               <span>💡</span>
               <span>PENGARAHAN SIKAP BERTANGGUNG JAWAB</span>
             </div>
 
-            <h3 className="text-base sm:text-lg font-black text-white leading-tight mb-2">
+            <h3 className="text-sm sm:text-lg font-black text-white leading-tight mb-1.5 sm:mb-2">
               Mari Luruskan Pemahaman Bersama!
             </h3>
 
             {/* TEKS EDUKASI */}
-            <div className="w-full bg-black/40 border border-white/10 rounded-2xl p-3.5 mb-4 text-slate-200 text-xs sm:text-sm leading-relaxed text-left">
+            <div className="w-full bg-black/40 border border-white/10 rounded-xl sm:rounded-2xl p-2.5 sm:p-3.5 mb-2.5 sm:mb-3 text-slate-200 text-xs sm:text-sm leading-relaxed text-left">
               {guidanceModal}
             </div>
 
-            <p className="text-[11px] sm:text-xs text-amber-200/90 font-medium mb-4 italic">
+            <p className="text-[10px] sm:text-xs text-amber-200/90 font-medium mb-2.5 sm:mb-3.5 italic">
               "Pilihlah jawaban yang tepat untuk membimbing warga desa dengan sikap peduli dan penuh tanggung jawab."
             </p>
 
@@ -675,7 +675,7 @@ export default function Day2LevelE({ misiId = 'misi_h2_e', onBack, onComplete })
                 playSound('click')
                 setGuidanceModal(null)
               }}
-              className="w-full py-2.5 rounded-full bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-black text-xs sm:text-sm shadow-xl active:scale-95 transition-all cursor-pointer border border-amber-300"
+              className="w-full py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-black text-xs sm:text-sm shadow-xl active:scale-95 transition-all cursor-pointer border border-amber-300"
             >
               Paham, Saya Akan Pilih Jawaban yang Tepat ➔
             </button>
@@ -684,87 +684,88 @@ export default function Day2LevelE({ misiId = 'misi_h2_e', onBack, onComplete })
       )}
 
       {/* =====================================================================
-          MODAL POPUP HASIL AKHIR & SKOR (PERSIS GAME LAINNYA)
+          MODAL POPUP HASIL AKHIR & SKOR (RAMPING & MUAT DI LAYAR LANDSCAPE)
           ===================================================================== */}
       {showEndGameModal && (
-        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 select-none animate-fade-in font-sans">
-          <div className="relative w-full max-w-md bg-[#1C0A0E] border-2 border-amber-400/80 rounded-3xl p-4 sm:p-6 shadow-[0_0_50px_rgba(251,191,36,0.25)] text-center flex flex-col items-center">
+        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 select-none animate-fade-in font-sans">
+          <div className="relative w-full max-w-xl max-h-[94vh] overflow-y-auto bg-[#1C0A0E] border-2 border-amber-400/80 rounded-2xl sm:rounded-3xl p-3 sm:p-5 shadow-[0_0_50px_rgba(251,191,36,0.25)] text-center flex flex-col items-center">
             
             {/* BADGE ATAS */}
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-[10px] sm:text-xs font-black text-amber-300 tracking-wider uppercase mb-2">
+            <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-[9px] sm:text-xs font-black text-amber-300 tracking-wider uppercase mb-1.5">
               <span>🌾</span>
               <span>HARI 2 - MISI E SELESAI</span>
             </div>
 
             {/* JUDUL HASIL */}
-            <h2 className="text-base sm:text-lg font-black text-white leading-tight">
+            <h2 className="text-sm sm:text-base md:text-lg font-black text-white leading-tight">
               🎉 Selamat! Seluruh Masalah Warga Desa Kabayan Telah Teratasi!
             </h2>
 
             {/* DESKRIPSI HASIL EVALUASI SIKAP */}
-            <p className="text-[11px] sm:text-xs text-slate-300 mt-1 mb-3 leading-relaxed max-w-sm">
-              Luar biasa! Kamu telah menunjukkan sikap peduli, menghargai, dan bertanggung jawab dalam membimbing warga Desa Kabayan mengenai pencegahan anemia.
+            <p className="text-[10px] sm:text-xs text-slate-300 mt-1 mb-2 leading-snug max-w-md">
+              Kamu telah menunjukkan sikap peduli, menghargai, dan bertanggung jawab dalam membimbing warga Desa Kabayan mengenai pencegahan anemia.
             </p>
 
             {/* KOTAK SKOR & STATUS PENYIMPANAN */}
-            <div className="w-full flex items-center justify-around py-2 px-3 rounded-2xl bg-amber-500/15 border border-amber-400/40 mb-3 shadow-inner">
+            <div className="w-full flex items-center justify-around py-1.5 sm:py-2 px-3 rounded-xl sm:rounded-2xl bg-amber-500/15 border border-amber-400/40 mb-2 shadow-inner">
               <div className="text-center">
-                <div className="text-[9px] text-amber-200 font-bold uppercase tracking-wider">Skor Misi E</div>
-                <div className="text-lg sm:text-2xl font-black text-amber-400">
-                  +{totalScore} <span className="text-[10px] text-slate-400">PTS</span>
+                <div className="text-[8.5px] sm:text-[9px] text-amber-200 font-bold uppercase tracking-wider">Skor Misi E</div>
+                <div className="text-base sm:text-xl font-black text-amber-400 leading-tight">
+                  +{totalScore} <span className="text-[9px] sm:text-[10px] text-slate-400">PTS</span>
                 </div>
               </div>
-              <div className="h-8 w-px bg-white/20" />
+              <div className="h-7 w-px bg-white/20" />
               <div className="text-center">
-                <div className="text-[9px] text-slate-300 font-bold uppercase tracking-wider">Status</div>
-                <div className="text-xs font-bold text-emerald-400 mt-0.5">
+                <div className="text-[8.5px] sm:text-[9px] text-slate-300 font-bold uppercase tracking-wider">Status</div>
+                <div className="text-[11px] sm:text-xs font-bold text-emerald-400 mt-0.5">
                   {isSaving ? 'Menyimpan...' : 'Tersimpan ✓'}
                 </div>
               </div>
-              <div className="h-8 w-px bg-white/20" />
+              <div className="h-7 w-px bg-white/20" />
               <div className="text-center">
-                <div className="text-[9px] text-slate-300 font-bold uppercase tracking-wider">Warga</div>
-                <div className="text-base sm:text-lg font-black text-emerald-400">
+                <div className="text-[8.5px] sm:text-[9px] text-slate-300 font-bold uppercase tracking-wider">Warga</div>
+                <div className="text-sm sm:text-base font-black text-emerald-400 leading-tight">
                   3/3 Teratasi
                 </div>
               </div>
             </div>
 
-            {/* RINCIAN PEROLEHAN TIAP TOKOH */}
-            <div className="w-full flex flex-col gap-1.5 p-2 rounded-xl bg-white/5 border border-white/10 mb-3.5 text-left text-[10px] sm:text-[11px]">
-              <div className="flex items-center justify-between px-2 py-1 rounded bg-black/35 border border-white/5">
-                <span className="text-slate-300 font-semibold">🌾 Pak Joko (Mitos Laki-laki)</span>
-                <span className="font-black text-emerald-400">+{characterScores.pak_joko} PTS ✓</span>
+            {/* RINCIAN PEROLEHAN TIAP TOKOH (3 KOLOM HORIZONTAL AGAR TIDAK KEPOTONG) */}
+            <div className="w-full grid grid-cols-3 gap-1.5 p-1.5 sm:p-2 rounded-xl bg-white/5 border border-white/10 mb-2.5 text-center">
+              <div className="flex flex-col items-center justify-center px-1.5 py-1 rounded-lg bg-black/40 border border-white/5">
+                <span className="text-[9.5px] sm:text-[11px] text-slate-200 font-bold truncate w-full">🌾 Pak Joko</span>
+                <span className="text-[8px] sm:text-[9px] text-slate-400 truncate w-full">Mitos Laki-laki</span>
+                <span className="text-[10px] sm:text-xs font-black text-emerald-400 mt-0.5">+{characterScores.pak_joko} PTS ✓</span>
               </div>
-              <div className="flex items-center justify-between px-2 py-1 rounded bg-black/35 border border-white/5">
-                <span className="text-slate-300 font-semibold">👧 Tina (Kepatuhan TTD)</span>
-                <span className="font-black text-emerald-400">+{characterScores.tina} PTS ✓</span>
+              <div className="flex flex-col items-center justify-center px-1.5 py-1 rounded-lg bg-black/40 border border-white/5">
+                <span className="text-[9.5px] sm:text-[11px] text-slate-200 font-bold truncate w-full">👧 Tina</span>
+                <span className="text-[8px] sm:text-[9px] text-slate-400 truncate w-full">Kepatuhan TTD</span>
+                <span className="text-[10px] sm:text-xs font-black text-emerald-400 mt-0.5">+{characterScores.tina} PTS ✓</span>
               </div>
-              <div className="flex items-center justify-between px-2 py-1 rounded bg-black/35 border border-white/5">
-                <span className="text-slate-300 font-semibold">🤰 Bu Sekar (Gizi Ibu Hamil)</span>
-                <span className="font-black text-emerald-400">+{characterScores.bu_sekar} PTS ✓</span>
+              <div className="flex flex-col items-center justify-center px-1.5 py-1 rounded-lg bg-black/40 border border-white/5">
+                <span className="text-[9.5px] sm:text-[11px] text-slate-200 font-bold truncate w-full">🤰 Bu Sekar</span>
+                <span className="text-[8px] sm:text-[9px] text-slate-400 truncate w-full">Gizi Ibu Hamil</span>
+                <span className="text-[10px] sm:text-xs font-black text-emerald-400 mt-0.5">+{characterScores.bu_sekar} PTS ✓</span>
               </div>
             </div>
 
-            {/* TOMBOL AKSI */}
-            <div className="w-full flex flex-col gap-2">
+            {/* TOMBOL AKSI BERDAMPINGAN (SEJAJAR DI LANDSCAPE) */}
+            <div className="w-full grid grid-cols-2 gap-2">
               <button
                 onClick={() => {
                   playSound('click')
                   setShowLeaderboard(true)
                 }}
-                className="w-full py-2.5 rounded-full bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-black text-xs sm:text-sm shadow-xl transition-all active:scale-95 cursor-pointer flex items-center justify-center gap-2 border border-amber-300"
+                className="w-full py-2 rounded-full bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-black text-[10px] sm:text-xs shadow-xl transition-all active:scale-95 cursor-pointer flex items-center justify-center gap-1 border border-amber-300"
               >
-                <span>🏁 Lihat Balapan Skor Hari 2</span>
-                <span className="text-base font-black">➔</span>
+                <span>🏁 Balapan Skor Hari 2</span>
               </button>
 
               <button
                 onClick={handleExitToHome}
-                className="w-full py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs sm:text-sm shadow-lg transition-all active:scale-95 cursor-pointer flex items-center justify-center gap-1.5 border border-emerald-400/40"
+                className="w-full py-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-black text-[10px] sm:text-xs shadow-lg transition-all active:scale-95 cursor-pointer flex items-center justify-center gap-1 border border-emerald-400/40"
               >
-                <span>🎉 Selesai Seluruh Misi Hari 2! Kembali ke Menu</span>
-                <span>➔</span>
+                <span>🎉 Kembali ke Menu ➔</span>
               </button>
             </div>
 
