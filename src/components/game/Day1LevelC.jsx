@@ -102,9 +102,9 @@ const MATCHING_OPTIONS = [
   {
     id: 'act_diet',
     icon: '🥩',
-    title: 'Jarang mengonsumsi sumber makanan mengandung zat besi',
+    title: 'Menolak makan protein karena diet',
     isCause: true,
-    bioExplanation: 'Diet Rendah Zat Besi ➔ Sintesis Hemoglobin Menurun ➔ Perfusi Jaringan Perifer Turun ➔ Kuku Pucat'
+    bioExplanation: 'Diet Rendah Zat Besi & Protein ➔ Sintesis Hemoglobin Menurun ➔ Perfusi Jaringan Perifer Turun ➔ Kuku Pucat'
   },
   {
     id: 'act_gula',

@@ -81,29 +81,29 @@ const PUZZLE_PIECES = [
   {
     id: 'step1',
     order: 1,
-    title: 'Asupan protein dan zat besi harian kurang',
-    desc: 'Tubuh tidak mendapat asupan zat besi yg cukup untuk produksi Hb.',
+    title: 'Kurang asupan zat besi',
+    desc: 'Tubuh tidak mendapat asupan zat besi yang cukup untuk produksi Hb.',
     iconType: 'food'
   },
   {
     id: 'step2',
     order: 2,
-    title: 'Kadar hemoglobin (Hb) dalam darah turun di bawah batas normal',
-    desc: 'Sumsum tulang kekurangan bahan baku pembuat sel darah merah (Hb)',
+    title: 'Kadar hemoglobin rendah',
+    desc: 'Kadar hemoglobin (Hb) dalam darah turun di bawah batas normal.',
     iconType: 'body'
   },
   {
     id: 'step3',
     order: 3,
-    title: 'Suplai oksigen ke seluruh jaringan tubuh berkurang',
-    desc: 'Hb tidak dapat mengedarkan oksigen ke seluruh tubuh',
+    title: 'Suplai oksigen ke tubuh menurun',
+    desc: 'Hb tidak mencukupi untuk mengedarkan oksigen ke seluruh jaringan tubuh.',
     iconType: 'blood'
   },
   {
     id: 'step4',
     order: 4,
-    title: 'Muncul keluhan 5L (lemah, lelah, letih, lesu, lunglai) dan konjungtiva mata pucat',
-    desc: 'Oksigen tidak teredarkan secara merata, memicu gejala 5L',
+    title: 'Muncul 5L dan konjungtiva mata pucat',
+    desc: 'Kekurangan oksigen memicu 5L dan konjungtiva mata tampak pucat.',
     iconType: 'tired'
   }
 ]
@@ -139,6 +139,8 @@ export default function Day1LevelD({ onBack, onComplete, misiId = 'misi_h1_d' })
   // --------------------------------------------------------------------------
   const [isDragging, setIsDragging] = useState(false)
   const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 })
+  const isDraggingRef = useRef(false)
+  const dragOverZoneRef = useRef(null)
   const dragStartRef = useRef({ x: 0, y: 0 })
   const tongFaktaRef = useRef(null)
   const tongMitosRef = useRef(null)
@@ -367,87 +369,124 @@ export default function Day1LevelD({ onBack, onComplete, misiId = 'misi_h1_d' })
   }
 
   // --------------------------------------------------------------------------
-  // DRAG & DROP ENGINE (POINTER & TOUCH COMPLIANT)
+  // DRAG & DROP / SWIPE ENGINE (POINTER & TOUCH COMPLIANT)
   // --------------------------------------------------------------------------
-  const handlePointerDown = (e) => {
-    if (currentCardIndex >= deck.length || activeStamp || feedbackModal) return
-    if (e.button !== undefined && e.button !== 0) return // Hanya tombol utama / sentuhan
-
-    e.preventDefault()
-    try {
-      e.currentTarget.setPointerCapture(e.pointerId)
-    } catch (_) {}
-
-    dragStartRef.current = { x: e.clientX, y: e.clientY }
-    setIsDragging(true)
-    setDragOffset({ x: 0, y: 0 })
-    setDragOverZone(null)
-  }
-
-  const handlePointerMove = (e) => {
-    if (!isDragging) return
-    const dx = e.clientX - dragStartRef.current.x
-    const dy = e.clientY - dragStartRef.current.y
-    setDragOffset({ x: dx, y: dy })
-
-    // Hit-testing / deteksi zona Tong Fakta (Kiri) dan Tong Mitos (Kanan)
-    const cardEl = cardRef.current
-    if (!cardEl) return
-    const cardRect = cardEl.getBoundingClientRect()
-    const cardCenter = {
-      x: cardRect.left + cardRect.width / 2,
-      y: cardRect.top + cardRect.height / 2
-    }
-
+  const detectDropZone = (clientX, clientY, dx) => {
     const faktaRect = tongFaktaRef.current?.getBoundingClientRect()
     const mitosRect = tongMitosRef.current?.getBoundingClientRect()
 
-    let zone = null
     if (faktaRect) {
       const inFakta =
-        (cardCenter.x >= faktaRect.left - 40 && cardCenter.x <= faktaRect.right + 40 &&
-         cardCenter.y >= faktaRect.top - 40 && cardCenter.y <= faktaRect.bottom + 40) ||
-        dx < -90
-      if (inFakta) zone = 'fakta'
+        (clientX >= faktaRect.left - 30 && clientX <= faktaRect.right + 30 &&
+         clientY >= faktaRect.top - 40 && clientY <= faktaRect.bottom + 40) ||
+        dx < -55
+      if (inFakta) return 'fakta'
     }
 
-    if (mitosRect && !zone) {
+    if (mitosRect) {
       const inMitos =
-        (cardCenter.x >= mitosRect.left - 40 && cardCenter.x <= mitosRect.right + 40 &&
-         cardCenter.y >= mitosRect.top - 40 && cardCenter.y <= mitosRect.bottom + 40) ||
-        dx > 90
-      if (inMitos) zone = 'mitos'
+        (clientX >= mitosRect.left - 30 && clientX <= mitosRect.right + 30 &&
+         clientY >= mitosRect.top - 40 && clientY <= mitosRect.bottom + 40) ||
+        dx > 55
+      if (inMitos) return 'mitos'
     }
 
-    setDragOverZone(zone)
+    return null
   }
 
-  const handlePointerUp = (e) => {
-    if (!isDragging) return
-    try {
-      e.currentTarget.releasePointerCapture(e.pointerId)
-    } catch (_) {}
+  const startCardDrag = (clientX, clientY, isTouch = false) => {
+    if (currentCardIndex >= deck.length || activeStamp || feedbackModal) return
+    if (isDraggingRef.current) return
 
-    const targetZone = dragOverZone
-    setIsDragging(false)
+    isDraggingRef.current = true
+    dragOverZoneRef.current = null
+    dragStartRef.current = { x: clientX, y: clientY }
+    setIsDragging(true)
     setDragOffset({ x: 0, y: 0 })
     setDragOverZone(null)
 
-    if (targetZone === 'fakta') {
-      handleSortCard('fakta')
-    } else if (targetZone === 'mitos') {
-      handleSortCard('mitos')
+    const updateMove = (mx, my) => {
+      if (!isDraggingRef.current) return
+      const dx = mx - dragStartRef.current.x
+      const dy = my - dragStartRef.current.y
+      setDragOffset({ x: dx, y: dy })
+
+      const zone = detectDropZone(mx, my, dx)
+      dragOverZoneRef.current = zone
+      setDragOverZone(zone)
+    }
+
+    const finishDrag = (ux, uy) => {
+      if (!isDraggingRef.current) return
+      isDraggingRef.current = false
+      window.removeEventListener('pointermove', onWinPointerMove)
+      window.removeEventListener('pointerup', onWinPointerUp)
+      window.removeEventListener('pointercancel', onWinCancel)
+      window.removeEventListener('touchmove', onWinTouchMove)
+      window.removeEventListener('touchend', onWinTouchEnd)
+      window.removeEventListener('touchcancel', onWinCancel)
+
+      const dx = ux - dragStartRef.current.x
+      const targetZone = dragOverZoneRef.current || detectDropZone(ux, uy, dx)
+      dragOverZoneRef.current = null
+      setIsDragging(false)
+      setDragOffset({ x: 0, y: 0 })
+      setDragOverZone(null)
+
+      if (targetZone === 'fakta') {
+        handleSortCard('fakta')
+      } else if (targetZone === 'mitos') {
+        handleSortCard('mitos')
+      }
+    }
+
+    const onWinPointerMove = (ev) => updateMove(ev.clientX, ev.clientY)
+    const onWinPointerUp = (ev) => finishDrag(ev.clientX, ev.clientY)
+    const onWinTouchMove = (ev) => {
+      if (ev.touches && ev.touches[0]) {
+        ev.preventDefault()
+        updateMove(ev.touches[0].clientX, ev.touches[0].clientY)
+      }
+    }
+    const onWinTouchEnd = (ev) => {
+      const t = ev.changedTouches && ev.changedTouches[0]
+      finishDrag(t ? t.clientX : dragStartRef.current.x, t ? t.clientY : dragStartRef.current.y)
+    }
+    const onWinCancel = () => {
+      isDraggingRef.current = false
+      dragOverZoneRef.current = null
+      window.removeEventListener('pointermove', onWinPointerMove)
+      window.removeEventListener('pointerup', onWinPointerUp)
+      window.removeEventListener('pointercancel', onWinCancel)
+      window.removeEventListener('touchmove', onWinTouchMove)
+      window.removeEventListener('touchend', onWinTouchEnd)
+      window.removeEventListener('touchcancel', onWinCancel)
+      setIsDragging(false)
+      setDragOffset({ x: 0, y: 0 })
+      setDragOverZone(null)
+    }
+
+    if (isTouch) {
+      window.addEventListener('touchmove', onWinTouchMove, { passive: false })
+      window.addEventListener('touchend', onWinTouchEnd)
+      window.addEventListener('touchcancel', onWinCancel)
+    } else {
+      window.addEventListener('pointermove', onWinPointerMove)
+      window.addEventListener('pointerup', onWinPointerUp)
+      window.addEventListener('pointercancel', onWinCancel)
     }
   }
 
-  const handlePointerCancel = (e) => {
-    if (!isDragging) return
-    try {
-      e.currentTarget.releasePointerCapture(e.pointerId)
-    } catch (_) {}
-    setIsDragging(false)
-    setDragOffset({ x: 0, y: 0 })
-    setDragOverZone(null)
+  const handlePointerDown = (e) => {
+    if (e.pointerType === 'touch') return // Ditangani oleh onTouchStart agar mulus di WebView Android
+    if (e.button !== undefined && e.button !== 0) return
+    e.preventDefault()
+    startCardDrag(e.clientX, e.clientY, false)
+  }
+
+  const handleTouchStart = (e) => {
+    if (!e.touches || !e.touches[0]) return
+    startCardDrag(e.touches[0].clientX, e.touches[0].clientY, true)
   }
 
   // --------------------------------------------------------------------------
@@ -788,7 +827,7 @@ export default function Day1LevelD({ onBack, onComplete, misiId = 'misi_h1_d' })
       {/* =========================================================================
           KONTEN UTAMA GAME
          ========================================================================= */}
-      <div className="relative z-10 flex-1 flex flex-col items-center justify-center p-1.5 sm:p-2 min-h-0 w-full max-w-5xl mx-auto overflow-hidden">
+      <div className={`relative z-10 flex-1 flex flex-col items-center justify-center p-1.5 sm:p-2 min-h-0 w-full max-w-5xl mx-auto ${phase === 'level1' ? 'overflow-visible' : 'overflow-hidden'}`}>
         
         {/* -----------------------------------------------------------------------
             FASE 0: INTRO MISSION BRIEF
@@ -839,7 +878,7 @@ export default function Day1LevelD({ onBack, onComplete, misiId = 'misi_h1_d' })
             FASE 1: LEVEL 1 (PEMILAHAN FAKTA VS MITOS DENGAN DRAG & DROP)
            ----------------------------------------------------------------------- */}
         {phase === 'level1' && (
-          <div className={`w-full max-w-4xl h-full flex flex-col justify-between max-h-[calc(100dvh-52px)] overflow-hidden ${isShaking ? 'animate-shake' : ''}`}>
+          <div className={`w-full max-w-4xl h-full flex flex-col justify-between max-h-[calc(100dvh-52px)] overflow-visible ${isShaking ? 'animate-shake' : ''}`}>
             
             {/* SUBHEADER: PROGRESS BAR, TIMER, STREAK */}
             <div className="w-full bg-white/95 backdrop-blur-md rounded-lg py-0.5 px-2.5 shadow-xs border border-teal-600/30 flex items-center justify-between gap-1.5 mb-0.5 flex-shrink-0">
@@ -937,14 +976,12 @@ export default function Day1LevelD({ onBack, onComplete, misiId = 'misi_h1_d' })
               </div>
 
               {/* KARTU DI TENGAH: DRAGGABLE (TOUCH & MOUSE) */}
-              <div className="flex flex-col items-center justify-center p-0.5 relative touch-none select-none">
+              <div className="flex flex-col items-center justify-center p-0.5 relative touch-none select-none overflow-visible">
                 {currentCardIndex < deck.length ? (
                   <div
                     ref={cardRef}
                     onPointerDown={handlePointerDown}
-                    onPointerMove={handlePointerMove}
-                    onPointerUp={handlePointerUp}
-                    onPointerCancel={handlePointerCancel}
+                    onTouchStart={handleTouchStart}
                     style={{
                       transform: isDragging
                         ? `translate3d(${dragOffset.x}px, ${dragOffset.y}px, 0) rotate(${dragOffset.x * 0.05}deg) scale(1.06)`
@@ -1327,8 +1364,8 @@ export default function Day1LevelD({ onBack, onComplete, misiId = 'misi_h1_d' })
           FASE 3: KEMENANGAN AKHIR (SELESAI MISI D) - MODAL OVERLAY TERPUSAT Z-[100]
          ========================================================================= */}
       {phase === 'completed' && (
-        <div className="fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto overscroll-contain py-3 sm:py-6">
-          <div className="relative bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-4.5 max-w-[320px] sm:max-w-xs md:max-w-sm w-full shadow-2xl border-3 sm:border-4 border-amber-400 flex flex-col items-center text-center animate-scaleUp my-auto max-h-[92dvh] overflow-y-auto custom-scrollbar">
+        <div className="fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 overflow-y-auto overscroll-contain">
+          <div className="relative bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 max-w-md sm:max-w-lg w-full shadow-2xl border-3 sm:border-4 border-amber-400 flex flex-col items-center text-center animate-scaleUp my-auto max-h-[94dvh] overflow-y-auto custom-scrollbar">
             {/* TOMBOL TUTUP / KELUAR CEPAT */}
             <button
               onClick={() => {
@@ -1341,27 +1378,44 @@ export default function Day1LevelD({ onBack, onComplete, misiId = 'misi_h1_d' })
               ✕
             </button>
 
-            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-amber-100 border-2 border-amber-400 flex items-center justify-center text-xl sm:text-2xl mb-1 shadow-inner flex-shrink-0">
-              🏆
-            </div>
             <span className="text-[9.5px] font-black uppercase tracking-wider text-amber-800 px-2.5 py-0.5 rounded-full bg-amber-100 mb-1 flex-shrink-0">
-              MISI D SELESAI
+              🏆 MISI D SELESAI
             </span>
             <h2 className="text-[#003049] font-black text-sm sm:text-base mb-0.5 flex-shrink-0">
               Pakar Pemilahan Fakta Anemia!
             </h2>
-            <p className="text-slate-600 text-[10.5px] sm:text-xs mb-2 leading-snug px-1">
-              Kamu berhasil menyingkirkan mitos keliru dan merumuskan alur biologis terjadinya anemia dengan tepat.
+            <p className="text-slate-600 text-[10px] sm:text-xs mb-2 leading-snug px-1">
+              Kamu berhasil menyingkirkan mitos keliru dan merumuskan alur terjadinya anemia dengan tepat.
             </p>
 
-            <div className="w-full bg-amber-50 rounded-xl p-2 border border-amber-200 mb-2.5 flex items-center justify-around flex-shrink-0">
+            {/* ALUR TERVERIFIKASI (SAMA PERSIS ANTARA INPUT & OUTPUT) */}
+            <div className="w-full bg-teal-50/90 border border-teal-200 rounded-xl p-2 mb-2 text-left flex-shrink-0">
+              <div className="text-[9px] font-black uppercase tracking-wider text-teal-800 mb-1 flex items-center gap-1">
+                <span>🔗</span>
+                <span>ALUR TERJADINYA ANEMIA YANG TERVERIFIKASI</span>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                {PUZZLE_PIECES.map((step) => (
+                  <div
+                    key={step.id}
+                    className="bg-white border border-teal-200 rounded-lg p-1.5 text-center flex flex-col items-center justify-center shadow-2xs"
+                  >
+                    <span className="text-[9px] font-extrabold text-teal-900 leading-tight">
+                      {step.order}. {step.title}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="w-full bg-amber-50 rounded-xl p-1.5 sm:p-2 border border-amber-200 mb-2.5 flex items-center justify-around flex-shrink-0">
               <div>
-                <span className="text-[9.5px] text-slate-500 font-bold block">Skor Akhir:</span>
+                <span className="text-[9px] text-slate-500 font-bold block">Skor Akhir:</span>
                 <span className="text-base sm:text-lg font-black text-amber-600">{earnedScore} PTS</span>
               </div>
               <div className="h-6 w-px bg-slate-300" />
               <div>
-                <span className="text-[9.5px] text-slate-500 font-bold block">Status:</span>
+                <span className="text-[9px] text-slate-500 font-bold block">Status:</span>
                 <span className="text-[11px] font-black text-emerald-700">Tersimpan ✔</span>
               </div>
             </div>
