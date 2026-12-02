@@ -85,7 +85,26 @@ function Login({ onLogin }) {
       console.log('Login berhasil untuk user:', cleanUsername)
       setFailedAttempts(0)
       setCooldownTime(0)
-      localStorage.setItem('anemia_username', cleanUsername)
+
+      // Jika berganti akun di perangkat yang sama, bersihkan cache misi milik akun sebelumnya
+      const prevOwner = (localStorage.getItem('anemia_cache_owner') || '').toLowerCase()
+      const nextOwner = (existingUser.username || cleanUsername).trim().toLowerCase()
+      if (prevOwner && prevOwner !== nextOwner) {
+        ;[
+          'misi_h1_a', 'misi_h1_b', 'misi_h1_c', 'misi_h1_d', 'misi_h1_e',
+          'misi_h2_a', 'misi_h2_b', 'misi_h2_c', 'misi_h2_d', 'misi_h2_e'
+        ].forEach((mId) => {
+          localStorage.removeItem(`${mId}_completed`)
+          localStorage.removeItem(`${mId}_score`)
+        })
+        localStorage.removeItem('day2_unlocked')
+      }
+
+      localStorage.setItem('anemia_username', existingUser.username || cleanUsername)
+      localStorage.setItem('anemia_cache_owner', nextOwner)
+      if (existingUser.gender) {
+        localStorage.setItem('anemia_gender', existingUser.gender.toLowerCase())
+      }
 
       if (onLogin) {
         onLogin({

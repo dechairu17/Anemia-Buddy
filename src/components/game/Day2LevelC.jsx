@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { supabase } from '../../lib/supabase'
 import { playSound } from '../../utils/audio'
-import ScoreRaceLeaderboardModal from './ScoreRaceLeaderboardModal'
 
 // ASET GAMBAR UTAMA GAME C DAY 2
 import bgImg from '../../assets/15 day 2C/background 2c.png'
@@ -320,7 +319,6 @@ export default function Day2LevelC({ misiId = 'misi_h2_c', onBack, onComplete })
 
   // MODAL SESI SELESAI (POPUP REVIEW SETELAH KLIK "SELESAI" PADA SESI PAGI & SIANG)
   const [sessionReviewModal, setSessionReviewModal] = useState(null)
-  const [showLeaderboard, setShowLeaderboard] = useState(false)
 
   // TOAST DAN MODAL MATERI BANTUAN
   const [toastMsg, setToastMsg] = useState('')
@@ -1382,19 +1380,8 @@ export default function Day2LevelC({ misiId = 'misi_h2_c', onBack, onComplete })
               </div>
             </div>
 
-            {/* TOMBOL SELESAI MISI HARI 2 & BALAPAN SKOR */}
+            {/* TOMBOL LANJUT KE MISI D & KEMBALI KE MENU (TANPA BALAPAN SKOR) */}
             <div className="w-full flex flex-col gap-2">
-              <button
-                onClick={() => {
-                  playSound('click')
-                  setShowLeaderboard(true)
-                }}
-                className="w-full py-2.5 rounded-full bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 hover:from-amber-400 text-slate-950 font-black text-xs sm:text-sm shadow-xl transition-all active:scale-95 cursor-pointer flex items-center justify-center gap-2 border border-amber-300"
-              >
-                <span>🏁 Lihat Balapan Skor Hari 2</span>
-                <span className="text-base font-black">➔</span>
-              </button>
-
               <button
                 onClick={() => {
                   playSound('click')
@@ -1402,12 +1389,13 @@ export default function Day2LevelC({ misiId = 'misi_h2_c', onBack, onComplete })
                     onComplete({
                       score: currentScore,
                       missionId: misiId,
-                      nextMission: null
+                      nextMission: 'd'
                     })
                 }}
-                className="w-full py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs sm:text-sm shadow-md transition-all active:scale-95 cursor-pointer"
+                className="w-full py-2.5 rounded-full bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 hover:from-amber-400 text-slate-950 font-black text-xs sm:text-sm shadow-xl transition-all active:scale-95 cursor-pointer flex items-center justify-center gap-2 border border-amber-300"
               >
-                🎉 Misi Hari 2 Selesai! Kembali ke Menu Misi ➔
+                <span>Lanjut ke Game Selanjutnya: Misi D</span>
+                <span className="text-base font-black">➔</span>
               </button>
 
               <button
@@ -1415,7 +1403,7 @@ export default function Day2LevelC({ misiId = 'misi_h2_c', onBack, onComplete })
                   playSound('click')
                   onBack && onBack()
                 }}
-                className="w-full py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-slate-200 font-bold text-xs transition-all active:scale-95 cursor-pointer"
+                className="w-full py-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs sm:text-sm shadow-md transition-all active:scale-95 cursor-pointer"
               >
                 Kembali ke Menu Misi
               </button>
@@ -1424,38 +1412,6 @@ export default function Day2LevelC({ misiId = 'misi_h2_c', onBack, onComplete })
           </div>
         </div>
       )}
-
-      {/* MODAL BALAPAN SKOR / LEADERBOARD HARI 2 */}
-      <ScoreRaceLeaderboardModal
-        isOpen={showLeaderboard}
-        currentMissionId="misi_h2_c"
-        currentMissionTitle="Misi C Hari 2: Isi Piringku"
-        currentScore={currentScore}
-        defaultTab="total"
-        dayNumber={2}
-        nextMissionKey={null}
-        nextMissionTitle="Selesai Misi Hari 2"
-        onNext={() => {
-          setShowLeaderboard(false)
-          onComplete &&
-            onComplete({
-              score: currentScore,
-              missionId: misiId,
-              nextMission: null
-            })
-          onBack && onBack()
-        }}
-        onBackToMenu={() => {
-          setShowLeaderboard(false)
-          onComplete &&
-            onComplete({
-              score: currentScore,
-              missionId: misiId,
-              nextMission: null
-            })
-          onBack && onBack()
-        }}
-      />
 
       {/* =====================================================================
           PROTEKSI 1X PERCOBAAN (JIKA SUDAH SELESAI SEBELUMNYA)

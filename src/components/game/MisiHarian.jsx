@@ -13,14 +13,43 @@ import bgProfilPria from '../../assets/6/game home - profil pria_crop.png'
 import bgProfilWanita from '../../assets/6/game home - profil wanita_crop.png'
 import { playSound } from '../../utils/audio'
 
-function MisiHarian({ level = 1, onBack, onSelectMisi, onGoToLevel2, onGoToLevel1 }) {
-  const [gender, setGender] = useState('male')
-  const [totalScore, setTotalScore] = useState(0)
-  const [completedMissionsMap, setCompletedMissionsMap] = useState({})
-  const [isAdminLevel2Unlocked, setIsAdminLevel2Unlocked] = useState(false)
-  const [toastMessage, setToastMessage] = useState('')
+const ALL_MISSION_IDS = [
+  'misi_h1_a', 'misi_h1_b', 'misi_h1_c', 'misi_h1_d', 'misi_h1_e',
+  'misi_h2_a', 'misi_h2_b', 'misi_h2_c', 'misi_h2_d', 'misi_h2_e'
+]
 
+function MisiHarian({ level = 1, onBack, onSelectMisi, onGoToLevel2, onGoToLevel1 }) {
   const username = localStorage.getItem('anemia_username') || 'Siswa'
+  const isSameCacheOwner =
+    (localStorage.getItem('anemia_cache_owner') || '').toLowerCase() === username.trim().toLowerCase()
+
+  // INISIALISASI INSTAN DARI CACHE LOKAL AGAR SKOR & STATUS GEMBOK LANGSUNG TAMPIL TANPA DELAY
+  const [gender, setGender] = useState(() => {
+    return (isSameCacheOwner && localStorage.getItem('anemia_gender')) || 'male'
+  })
+  const [completedMissionsMap, setCompletedMissionsMap] = useState(() => {
+    if (!isSameCacheOwner) return {}
+    const initMap = {}
+    ALL_MISSION_IDS.forEach((mId) => {
+      if (localStorage.getItem(`${mId}_completed`) === 'true') {
+        initMap[mId] = Number(localStorage.getItem(`${mId}_score`) || 0)
+      }
+    })
+    return initMap
+  })
+  const [totalScore, setTotalScore] = useState(() => {
+    if (!isSameCacheOwner) return 0
+    return ALL_MISSION_IDS.reduce((acc, mId) => {
+      if (localStorage.getItem(`${mId}_completed`) === 'true') {
+        return acc + Number(localStorage.getItem(`${mId}_score`) || 0)
+      }
+      return acc
+    }, 0)
+  })
+  const [isAdminLevel2Unlocked, setIsAdminLevel2Unlocked] = useState(() => {
+    return isSameCacheOwner && localStorage.getItem('h2_game_enabled_cache') === 'true'
+  })
+  const [toastMessage, setToastMessage] = useState('')
 
   useEffect(() => {
     loadUserData()
@@ -35,42 +64,32 @@ function MisiHarian({ level = 1, onBack, onSelectMisi, onGoToLevel2, onGoToLevel
 
   const loadUserData = async () => {
     try {
-      // 0. Cek Konfigurasi Sakelar Admin Hari 2
-      const { data: config } = await supabase
-        .from('app_settings')
-        .select('value')
-        .eq('key', 'h2_game_enabled')
-        .maybeSingle()
+      // JALANKAN SEMUA QUERY SUPABASE SECARA PARALEL (CEPAT TANPA MENUNGGU BERURUTAN)
+      const [{ data: config }, { data: userData }, { data: scoreData, error: scoreError }] = await Promise.all([
+        supabase.from('app_settings').select('value').eq('key', 'h2_game_enabled').maybeSingle(),
+        supabase.from('game_users').select('username, gender').ilike('username', username).maybeSingle(),
+        supabase.from('game_scores').select('kategori_game, skor').ilike('username', username)
+      ])
 
       const adminUnlocked = config ? (config.value === true || config.value === 'true') : false
-      setIsAdminLevel2Unlocked(adminUnlocked)
-
-      // 1. Ambil Data Pengguna (case-insensitive)
-      const { data: userData } = await supabase
-        .from('game_users')
-        .select('username, gender')
-        .ilike('username', username)
-        .maybeSingle()
+      if (config) {
+        setIsAdminLevel2Unlocked(adminUnlocked)
+        localStorage.setItem('h2_game_enabled_cache', adminUnlocked ? 'true' : 'false')
+      }
 
       const canonicalUser = userData?.username || username
+      localStorage.setItem('anemia_cache_owner', canonicalUser.trim().toLowerCase())
       if (userData?.username) {
         localStorage.setItem('anemia_username', userData.username)
       }
-      if (userData && userData.gender) {
-        setGender(userData.gender.toLowerCase())
+      if (userData?.gender) {
+        const g = userData.gender.toLowerCase()
+        setGender(g)
+        localStorage.setItem('anemia_gender', g)
       }
 
-      // 2. Ambil Riwayat Skor Game & Misi yang telah diselesaikan
-      const { data: scoreData } = await supabase
-        .from('game_scores')
-        .select('kategori_game, skor')
-        .ilike('username', canonicalUser)
-
-      const map = {}
-      let sumScore = 0
-
-      if (scoreData && scoreData.length > 0) {
-        // Ambil skor unik tertinggi per kategori_game
+      if (!scoreError && scoreData) {
+        const map = {}
         scoreData.forEach((item) => {
           if (item.kategori_game) {
             if (map[item.kategori_game] === undefined || (item.skor || 0) > map[item.kategori_game]) {
@@ -78,36 +97,28 @@ function MisiHarian({ level = 1, onBack, onSelectMisi, onGoToLevel2, onGoToLevel
             }
           }
         })
-        sumScore = Object.values(map).reduce((acc, curr) => acc + curr, 0)
-      }
 
-      // 3. Sumber Kebenaran Data Adalah Database Supabase:
-      // Bersihkan seluruh localStorage palsu/stale jika misi tidak tercatat di database untuk user ini!
-      const allMissions = [
-        'misi_h1_a', 'misi_h1_b', 'misi_h1_c', 'misi_h1_d', 'misi_h1_e',
-        'misi_h2_a', 'misi_h2_b', 'misi_h2_c', 'misi_h2_d', 'misi_h2_e'
-      ]
-      allMissions.forEach((mId) => {
-        if (map[mId] === undefined) {
-          // Tidak ada data di database untuk user ini! Hapus flag localStorage
-          localStorage.removeItem(`${mId}_completed`)
-          localStorage.removeItem(`${mId}_score`)
+        // Sinkronkan localStorage sesuai database
+        ALL_MISSION_IDS.forEach((mId) => {
+          if (map[mId] === undefined) {
+            localStorage.removeItem(`${mId}_completed`)
+            localStorage.removeItem(`${mId}_score`)
+          } else {
+            localStorage.setItem(`${mId}_completed`, 'true')
+            localStorage.setItem(`${mId}_score`, map[mId].toString())
+          }
+        })
+
+        const sumScore = Object.values(map).reduce((acc, curr) => acc + curr, 0)
+        setTotalScore(sumScore)
+        setCompletedMissionsMap(map)
+
+        const hasCompletedDay1 = map['misi_h1_e'] !== undefined || map['day1_level_e'] !== undefined
+        if (hasCompletedDay1 && adminUnlocked) {
+          localStorage.setItem('day2_unlocked', 'true')
         } else {
-          // Pastikan localStorage sinkron dengan data asli database
-          localStorage.setItem(`${mId}_completed`, 'true')
-          localStorage.setItem(`${mId}_score`, map[mId].toString())
+          localStorage.removeItem('day2_unlocked')
         }
-      })
-
-      setTotalScore(sumScore)
-      setCompletedMissionsMap(map)
-
-      // Hari 2 HANYA terbuka jika: misi E hari 1 selesai di database DAN sakelar Hari 2 telah dibuka oleh Admin
-      const hasCompletedDay1 = map['misi_h1_e'] !== undefined || map['day1_level_e'] !== undefined
-      if (hasCompletedDay1 && adminUnlocked) {
-        localStorage.setItem('day2_unlocked', 'true')
-      } else {
-        localStorage.removeItem('day2_unlocked')
       }
     } catch (err) {
       console.error('Error loading profile:', err.message)

@@ -13,13 +13,31 @@ import imgGembok from '../../assets/6/6. game home - gembok.png'
 import bgProfilPria from '../../assets/6/game home - profil pria.png'
 import bgProfilWanita from '../../assets/6/game home - profil wanita.png'
 
-function GameHome({ onBack, onSelectLevel }) {
-  const [isLevel2Unlocked, setIsLevel2Unlocked] = useState(false)
-  const [gender, setGender] = useState('male')
-  const [totalScore, setTotalScore] = useState(0)
-  const [alertMessage, setAlertMessage] = useState('')
+const ALL_MISSION_IDS = [
+  'misi_h1_a', 'misi_h1_b', 'misi_h1_c', 'misi_h1_d', 'misi_h1_e',
+  'misi_h2_a', 'misi_h2_b', 'misi_h2_c', 'misi_h2_d', 'misi_h2_e'
+]
 
+function GameHome({ onBack, onSelectLevel }) {
   const username = localStorage.getItem('anemia_username') || 'Siswa'
+  const isSameCacheOwner =
+    (localStorage.getItem('anemia_cache_owner') || '').toLowerCase() === username.trim().toLowerCase()
+
+  // INISIALISASI INSTAN DARI CACHE LOKAL AGAR SKOR & LEVEL LANGSUNG MUNCUL TANPA RELOADING LAMA
+  const [isLevel2Unlocked, setIsLevel2Unlocked] = useState(() => {
+    return isSameCacheOwner && localStorage.getItem('h2_game_enabled_cache') === 'true'
+  })
+  const [gender, setGender] = useState(() => {
+    return (isSameCacheOwner && localStorage.getItem('anemia_gender')) || 'male'
+  })
+  const [totalScore, setTotalScore] = useState(() => {
+    if (!isSameCacheOwner) return 0
+    return ALL_MISSION_IDS.reduce((acc, mId) => {
+      const s = Number(localStorage.getItem(`${mId}_score`) || 0)
+      return acc + (Number.isFinite(s) ? s : 0)
+    }, 0)
+  })
+  const [alertMessage, setAlertMessage] = useState('')
 
   useEffect(() => {
     loadGameHomeData()
@@ -27,33 +45,44 @@ function GameHome({ onBack, onSelectLevel }) {
 
   const loadGameHomeData = async () => {
     try {
-      const { data: config } = await supabase
-        .from('app_settings')
-        .select('value')
-        .eq('key', 'h2_game_enabled')
-        .maybeSingle()
+      // JALANKAN SEMUA QUERY PARALEL AGAR TIDAK DELAY
+      const [{ data: config }, { data: userData }, { data: scoreData, error: scoreError }] = await Promise.all([
+        supabase.from('app_settings').select('value').eq('key', 'h2_game_enabled').maybeSingle(),
+        supabase.from('game_users').select('username, gender').ilike('username', username).maybeSingle(),
+        supabase.from('game_scores').select('kategori_game, skor').ilike('username', username)
+      ])
+
+      localStorage.setItem('anemia_cache_owner', (userData?.username || username).trim().toLowerCase())
 
       if (config) {
-        setIsLevel2Unlocked(config.value === true || config.value === 'true')
+        const unlocked = config.value === true || config.value === 'true'
+        setIsLevel2Unlocked(unlocked)
+        localStorage.setItem('h2_game_enabled_cache', unlocked ? 'true' : 'false')
       }
 
-      const { data: userData } = await supabase
-        .from('game_users')
-        .select('gender')
-        .eq('username', username)
-        .maybeSingle()
-
-      if (userData && userData.gender) {
-        setGender(userData.gender.toLowerCase())
+      if (userData?.gender) {
+        const g = userData.gender.toLowerCase()
+        setGender(g)
+        localStorage.setItem('anemia_gender', g)
       }
 
-      const { data: scoreData } = await supabase
-        .from('game_scores')
-        .select('skor')
-        .eq('username', username)
-
-      if (scoreData && scoreData.length > 0) {
-        const sumScore = scoreData.reduce((acc, curr) => acc + (curr.skor || 0), 0)
+      if (!scoreError && scoreData) {
+        const map = {}
+        scoreData.forEach((item) => {
+          if (item.kategori_game) {
+            if (map[item.kategori_game] === undefined || (item.skor || 0) > map[item.kategori_game]) {
+              map[item.kategori_game] = item.skor || 0
+            }
+          }
+        })
+        // Gabungkan jika ada skor baru di localStorage yang sedang proses sinkron
+        ALL_MISSION_IDS.forEach((mId) => {
+          if (map[mId] !== undefined) {
+            localStorage.setItem(`${mId}_completed`, 'true')
+            localStorage.setItem(`${mId}_score`, map[mId].toString())
+          }
+        })
+        const sumScore = Object.values(map).reduce((acc, curr) => acc + curr, 0)
         setTotalScore(sumScore)
       }
     } catch (err) {

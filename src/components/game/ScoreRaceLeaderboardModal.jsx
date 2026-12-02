@@ -37,10 +37,11 @@ export default function ScoreRaceLeaderboardModal({
   const fetchLeaderboard = async () => {
     setLoading(true)
     try {
-      // 1. Ambil data users untuk gender & nama tampilan kanonis
-      const { data: usersData } = await supabase
-        .from('game_users')
-        .select('username, gender')
+      // Ambil data users dan skor secara paralel agar cepat
+      const [{ data: usersData }, { data: scoreData, error }] = await Promise.all([
+        supabase.from('game_users').select('username, gender'),
+        supabase.from('game_scores').select('username, kategori_game, skor, durasi_detik, created_at')
+      ])
 
       const gMap = {}
       const displayNameMap = {}
@@ -54,11 +55,6 @@ export default function ScoreRaceLeaderboardModal({
         })
         setUserGenderMap(gMap)
       }
-
-      // 2. Ambil semua data skor
-      const { data: scoreData, error } = await supabase
-        .from('game_scores')
-        .select('*')
 
       if (error) {
         console.error('Error fetching game_scores:', error.message)

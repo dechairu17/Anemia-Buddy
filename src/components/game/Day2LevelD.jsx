@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { supabase } from '../../lib/supabase'
 import { playSound } from '../../utils/audio'
-import ScoreRaceLeaderboardModal from './ScoreRaceLeaderboardModal'
 
 // ASET BACKGROUND
 import bgImg from '../../assets/16 day 2 D/background.png'
@@ -113,7 +112,6 @@ export default function Day2LevelD({ misiId = 'misi_h2_d', onBack, onComplete })
 
   // MODAL AKHIR PERMAINAN: null | 'tuntas' | 'koin_kurang'
   const [endGameModal, setEndGameModal] = useState(null)
-  const [showLeaderboard, setShowLeaderboard] = useState(false)
 
   // DRAG & DROP STATE
   const [draggedSpotId, setDraggedSpotId] = useState(null)
@@ -720,36 +718,36 @@ export default function Day2LevelD({ misiId = 'misi_h2_d', onBack, onComplete })
       )}
 
       {/* =====================================================================
-          MODAL POPUP HASIL AKHIR & SKOR (KOMBINASI DENGAN POP UP NILAI SEPERTI LAINNYA)
+          MODAL POPUP HASIL AKHIR & SKOR (RAMPING & MUAT DI LAYAR LANDSCAPE)
           ===================================================================== */}
       {endGameModal && (
-        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 select-none animate-fade-in font-sans">
-          <div className="relative w-full max-w-md bg-[#1C0A0E] border-2 border-amber-400/80 rounded-3xl p-4 sm:p-6 shadow-[0_0_50px_rgba(251,191,36,0.25)] text-center flex flex-col items-center">
+        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 select-none animate-fade-in font-sans">
+          <div className="relative w-full max-w-lg sm:max-w-xl max-h-[94dvh] overflow-y-auto bg-[#1C0A0E] border-2 border-amber-400/80 rounded-2xl sm:rounded-3xl p-3 sm:p-4.5 shadow-[0_0_50px_rgba(251,191,36,0.25)] text-center flex flex-col items-center">
             
-            {/* BADGE ATAS */}
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-[10px] sm:text-xs font-black text-amber-300 tracking-wider uppercase mb-2">
-              <span>🏰</span>
-              <span>HARI 2 - MISI D SELESAI</span>
-            </div>
+            {/* BADGE ATAS + 4 IKON MINI BENTENG SEJAJAR */}
+            <div className="w-full flex items-center justify-between gap-2 mb-1.5">
+              <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-[9px] sm:text-[11px] font-black text-amber-300 tracking-wider uppercase">
+                <span>🏰</span>
+                <span>HARI 2 - MISI D SELESAI</span>
+              </div>
 
-            {/* PREVIEW 4 BENTENG PERTAHANAN */}
-            <div className="flex items-center justify-center gap-2 mb-2.5">
-              {TRACK_SPOTS.map((s) => {
-                const built = purchasedBenteng.includes(s.bentengKey)
-                return (
-                  <div
-                    key={s.id}
-                    className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl p-1 flex items-center justify-center border transition-all ${
-                      built
-                        ? 'bg-amber-500/20 border-amber-400 shadow-md scale-105'
-                        : 'bg-white/5 border-white/10 opacity-35'
-                    }`}
-                    title={`${s.bentengName} (${built ? 'Aktif' : 'Belum'})`}
-                  >
-                    <img src={s.bentengImg} alt="" className="w-full h-full object-contain" />
-                  </div>
-                )
-              })}
+              <div className="flex items-center gap-1.5">
+                {TRACK_SPOTS.map((s) => {
+                  const built = purchasedBenteng.includes(s.bentengKey)
+                  return (
+                    <div
+                      key={s.id}
+                      className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg p-0.5 flex items-center justify-center border ${
+                        built
+                          ? 'bg-amber-500/20 border-amber-400 shadow-sm'
+                          : 'bg-white/5 border-white/10 opacity-35'
+                      }`}
+                    >
+                      <img src={s.bentengImg} alt="" className="w-full h-full object-contain" />
+                    </div>
+                  )
+                })}
+              </div>
             </div>
 
             {/* JUDUL HASIL */}
@@ -762,46 +760,46 @@ export default function Day2LevelD({ misiId = 'misi_h2_d', onBack, onComplete })
             </h2>
 
             {/* DESKRIPSI HASIL EVALUASI */}
-            <p className="text-[11px] sm:text-xs text-slate-300 mt-1 mb-3 leading-relaxed max-w-sm">
+            <p className="text-[10px] sm:text-xs text-slate-300 mt-0.5 mb-2 leading-snug max-w-md">
               {endGameModal === 'tuntas'
-                ? 'Luar biasa! Seluruh 4 benteng pencegahan anemia telah aktif menjaga sel darah merah dan melindungimu dari serangan monster anemia!'
+                ? 'Seluruh 4 benteng pencegahan anemia telah aktif menjaga sel darah merah dan melindungimu dari monster anemia!'
                 : purchasedBenteng.length > 0
-                ? `Koinmu telah terpakai! Kamu berhasil memasang ${purchasedBenteng.length} dari 4 benteng pertahanan di pembuluh darahmu.`
-                : 'Koin yang terkumpul belum cukup untuk memasang benteng pertahanan. Terus tingkatkan pemahamanmu tentang pencegahan anemia!'}
+                ? `Kamu berhasil memasang ${purchasedBenteng.length} dari 4 benteng pertahanan di pembuluh darahmu.`
+                : 'Koin yang terkumpul belum cukup untuk memasang benteng pertahanan.'}
             </p>
 
-            {/* KOTAK SKOR & STATUS PENYIMPANAN (PERSIS LEVEL LAINNYA) */}
-            <div className="w-full flex items-center justify-around py-2 px-3 rounded-2xl bg-amber-500/15 border border-amber-400/40 mb-3 shadow-inner">
+            {/* KOTAK SKOR & STATUS PENYIMPANAN */}
+            <div className="w-full flex items-center justify-around py-1.5 px-3 rounded-xl sm:rounded-2xl bg-amber-500/15 border border-amber-400/40 mb-2 shadow-inner">
               <div className="text-center">
-                <div className="text-[9px] text-amber-200 font-bold uppercase tracking-wider">Skor Misi D</div>
-                <div className="text-lg sm:text-2xl font-black text-amber-400">
-                  +{Math.min(100, Math.round(purchasedBenteng.length * 25))} <span className="text-[10px] text-slate-400">PTS</span>
+                <div className="text-[8.5px] sm:text-[9px] text-amber-200 font-bold uppercase tracking-wider">Skor Misi D</div>
+                <div className="text-base sm:text-xl font-black text-amber-400 leading-tight">
+                  +{Math.min(100, Math.round(purchasedBenteng.length * 25))} <span className="text-[9px] sm:text-[10px] text-slate-400">PTS</span>
                 </div>
               </div>
-              <div className="h-8 w-px bg-white/20" />
+              <div className="h-7 w-px bg-white/20" />
               <div className="text-center">
-                <div className="text-[9px] text-slate-300 font-bold uppercase tracking-wider">Status</div>
-                <div className="text-xs font-bold text-emerald-400 mt-0.5">
+                <div className="text-[8.5px] sm:text-[9px] text-slate-300 font-bold uppercase tracking-wider">Status</div>
+                <div className="text-[11px] sm:text-xs font-bold text-emerald-400 mt-0.5">
                   {isSaving ? 'Menyimpan...' : 'Tersimpan ✓'}
                 </div>
               </div>
-              <div className="h-8 w-px bg-white/20" />
+              <div className="h-7 w-px bg-white/20" />
               <div className="text-center">
-                <div className="text-[9px] text-slate-300 font-bold uppercase tracking-wider">Benteng</div>
-                <div className="text-base sm:text-lg font-black text-emerald-400">
+                <div className="text-[8.5px] sm:text-[9px] text-slate-300 font-bold uppercase tracking-wider">Benteng</div>
+                <div className="text-sm sm:text-base font-black text-emerald-400 leading-tight">
                   {purchasedBenteng.length}/4
                 </div>
               </div>
             </div>
 
-            {/* RINCIAN STATUS 4 BENTENG */}
-            <div className="w-full grid grid-cols-2 gap-1.5 p-2 rounded-xl bg-white/5 border border-white/10 mb-3.5 text-left text-[10px] sm:text-[11px]">
+            {/* RINCIAN STATUS 4 BENTENG (4 KOLOM SEJAJAR AGAR MUAT DI LANDSCAPE) */}
+            <div className="w-full grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 rounded-xl bg-white/5 border border-white/10 mb-2.5 text-center">
               {TRACK_SPOTS.map((spot) => {
                 const isBuilt = purchasedBenteng.includes(spot.bentengKey)
                 return (
-                  <div key={spot.id} className="flex items-center justify-between px-1.5 py-1 rounded bg-black/35 border border-white/5">
-                    <span className="truncate text-slate-300 font-semibold text-[10px]">{spot.shortName}</span>
-                    <span className={`text-[9px] font-black ml-1 flex-shrink-0 ${isBuilt ? 'text-emerald-400' : 'text-slate-500'}`}>
+                  <div key={spot.id} className="flex flex-col items-center justify-center px-1.5 py-1 rounded-lg bg-black/40 border border-white/5">
+                    <span className="truncate text-slate-200 font-bold text-[9.5px] sm:text-[10px] w-full">{spot.shortName}</span>
+                    <span className={`text-[8.5px] sm:text-[9px] font-black mt-0.5 ${isBuilt ? 'text-emerald-400' : 'text-slate-500'}`}>
                       {isBuilt ? 'Aktif ✓' : 'Belum ✕'}
                     </span>
                   </div>
@@ -809,45 +807,18 @@ export default function Day2LevelD({ misiId = 'misi_h2_d', onBack, onComplete })
               })}
             </div>
 
-            {/* TOMBOL AKSI */}
-            <div className="w-full flex flex-col gap-2">
-              <button
-                onClick={() => {
-                  playSound('click')
-                  setShowLeaderboard(true)
-                }}
-                className="w-full py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-black text-xs sm:text-sm shadow-xl transition-all active:scale-95 cursor-pointer flex items-center justify-center gap-2 border border-amber-300"
-              >
-                <span>🏁 Lihat Balapan Skor Hari 2</span>
-                <span className="text-base font-black">➔</span>
-              </button>
-
-              <button
-                onClick={handleExitToHome}
-                className="w-full py-2 sm:py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs sm:text-sm shadow-lg transition-all active:scale-95 cursor-pointer flex items-center justify-center gap-1.5 border border-emerald-400/40"
-              >
-                <span>Kembali ke Menu Game Hari 2</span>
-                <span>➔</span>
-              </button>
-            </div>
+            {/* TOMBOL KEMBALI KE MENU GAME HARI 2 (TANPA BALAPAN SKOR) */}
+            <button
+              onClick={handleExitToHome}
+              className="w-full py-2 sm:py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs sm:text-sm shadow-lg transition-all active:scale-95 cursor-pointer flex items-center justify-center gap-1.5 border border-emerald-400/40"
+            >
+              <span>Kembali ke Menu Game Hari 2</span>
+              <span>➔</span>
+            </button>
 
           </div>
         </div>
       )}
-
-      {/* MODAL BALAPAN SKOR / LEADERBOARD HARI 2 */}
-      <ScoreRaceLeaderboardModal
-        isOpen={showLeaderboard}
-        currentMissionId="misi_h2_d"
-        currentMissionTitle="Misi D Hari 2: Benteng Anemia"
-        currentScore={Math.min(100, Math.round(purchasedBenteng.length * 25))}
-        defaultTab="total"
-        dayNumber={2}
-        nextMissionKey={null}
-        nextMissionTitle="Menu Game Hari 2"
-        onNext={handleExitToHome}
-        onBackToMenu={handleExitToHome}
-      />
 
     </div>
   )
