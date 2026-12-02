@@ -297,6 +297,11 @@ export default function Day2LevelE({ misiId = 'misi_h2_e', onBack, onComplete })
 
   // HANDLER KLIK TOKOH DI DESA KABAYAN (HUB)
   const handleSelectCharacter = (charKey) => {
+    if (solvedCharacters.includes(charKey)) {
+      playSound('click')
+      showToast(`✓ Masalah ${CHARACTERS_CONFIG[charKey]?.name || 'tokoh'} sudah teratasi!`)
+      return
+    }
     playSound('click')
     setCurrentView(charKey)
     setQuestionIndex(0)
@@ -541,8 +546,13 @@ export default function Day2LevelE({ misiId = 'misi_h2_e', onBack, onComplete })
                   <button
                     key={char.id}
                     onClick={() => handleSelectCharacter(char.id)}
-                    className="group relative flex flex-col items-center cursor-pointer transition-transform duration-200 hover:scale-105 active:scale-95 focus:outline-none"
-                    title={char.problem}
+                    disabled={isSolved}
+                    className={`group relative flex flex-col items-center transition-transform duration-200 focus:outline-none ${
+                      isSolved
+                        ? 'cursor-default opacity-90'
+                        : 'cursor-pointer hover:scale-105 active:scale-95'
+                    }`}
+                    title={isSolved ? `${char.name} sudah teratasi ✓` : char.problem}
                   >
                     {/* KOTAK POTRET KARAKTER KREM */}
                     <div
