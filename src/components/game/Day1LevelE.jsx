@@ -952,7 +952,9 @@ export default function Day1LevelE({ onBack, onComplete, misiId = 'misi_h1_e' })
         currentMissionId="misi_h1_e"
         currentMissionTitle="Misi E: Konsultasi Miskah"
         currentScore={earnedScore}
-        nextMissionKey="home"
+        defaultTab="total"
+        dayNumber={1}
+        nextMissionKey={null}
         nextMissionTitle="Kembali ke Menu Game"
         onNext={() => {
           onComplete && onComplete({ score: earnedScore, missionId: 'misi_h1_e', backToGameHome: true })

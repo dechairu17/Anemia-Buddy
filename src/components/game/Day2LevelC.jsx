@@ -1431,6 +1431,8 @@ export default function Day2LevelC({ misiId = 'misi_h2_c', onBack, onComplete })
         currentMissionId="misi_h2_c"
         currentMissionTitle="Misi C Hari 2: Isi Piringku"
         currentScore={currentScore}
+        defaultTab="total"
+        dayNumber={2}
         nextMissionKey={null}
         nextMissionTitle="Selesai Misi Hari 2"
         onNext={() => {

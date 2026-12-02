@@ -85,7 +85,7 @@ function MisiHarian({ level = 1, onBack, onSelectMisi, onGoToLevel2, onGoToLevel
       // Bersihkan seluruh localStorage palsu/stale jika misi tidak tercatat di database untuk user ini!
       const allMissions = [
         'misi_h1_a', 'misi_h1_b', 'misi_h1_c', 'misi_h1_d', 'misi_h1_e',
-        'misi_h2_a', 'misi_h2_b', 'misi_h2_c'
+        'misi_h2_a', 'misi_h2_b', 'misi_h2_c', 'misi_h2_d', 'misi_h2_e'
       ]
       allMissions.forEach((mId) => {
         if (map[mId] === undefined) {
