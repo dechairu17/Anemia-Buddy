@@ -2,32 +2,13 @@ import React, { useState, useEffect, useRef } from 'react'
 import { supabase } from '../../lib/supabase'
 import { playSound } from '../../utils/audio'
 
-// ASET BUKU, KACA PEMBESAR, KERANJANG & PIRING
-import bukuTertutupImg from '../../assets/13. day 2 A/aset/buku untuk dibuka dgn kaca pembesar.png'
-import kacaPembesarImg from '../../assets/13. day 2 A/aset/kaca pembesar.png'
-import bukuMateriImg from '../../assets/13. day 2 A/aset/buku isi materi.png'
-import keranjangTandaGejalaImg from '../../assets/13. day 2 A/aset/keranjang tanda gejala.png'
-import keranjangDampakImg from '../../assets/13. day 2 A/aset/keranjang dampak.png'
-import piringImg from '../../assets/13. day 2 A/aset/piring.png'
-
-// 13 KARTU KONDISI PILIHAN RESMI
-import card132 from '../../assets/13. day 2 A/aset/isi pilihan/132_20261028_114411_0006.png'
-import card133 from '../../assets/13. day 2 A/aset/isi pilihan/133_20261028_114411_0007.png'
-import card134 from '../../assets/13. day 2 A/aset/isi pilihan/134_20261028_114411_0008.png'
-import card135 from '../../assets/13. day 2 A/aset/isi pilihan/135_20261028_114411_0009.png'
-import card136 from '../../assets/13. day 2 A/aset/isi pilihan/136_20261028_114412_0010.png'
-import card137 from '../../assets/13. day 2 A/aset/isi pilihan/137_20261028_114412_0011.png'
-import card138 from '../../assets/13. day 2 A/aset/isi pilihan/138_20261028_114412_0012.png'
-import card139 from '../../assets/13. day 2 A/aset/isi pilihan/139_20261028_114412_0013.png'
-import card140 from '../../assets/13. day 2 A/aset/isi pilihan/140_20261028_114412_0014.png'
-import card141 from '../../assets/13. day 2 A/aset/isi pilihan/141_20261028_114412_0015.png'
-import card142 from '../../assets/13. day 2 A/aset/isi pilihan/142_20261028_114412_0016.png'
-import card143 from '../../assets/13. day 2 A/aset/isi pilihan/143_20261028_114412_0017.png'
-import card144 from '../../assets/13. day 2 A/aset/isi pilihan/144_20261028_114412_0018.png'
-
-// PROFIL AVATAR
-import bgProfilPria from '../../assets/6/game home - profil pria_crop.png'
-import bgProfilWanita from '../../assets/6/game home - profil wanita_crop.png'
+// ASET BUKU, KACA PEMBESAR, KERANJANG & PIRING (WEBP TERKOMPRESI)
+import bukuTertutupImg from '../../assets/13. day 2 A/aset/buku untuk dibuka dgn kaca pembesar.webp'
+import kacaPembesarImg from '../../assets/13. day 2 A/aset/kaca pembesar.webp'
+import bukuMateriImg from '../../assets/13. day 2 A/aset/buku isi materi.webp'
+import keranjangTandaGejalaImg from '../../assets/13. day 2 A/aset/keranjang tanda gejala.webp'
+import keranjangDampakImg from '../../assets/13. day 2 A/aset/keranjang dampak.webp'
+import piringImg from '../../assets/13. day 2 A/aset/piring.webp'
 
 // KOORDINAT PENATAAN 13 KARTU DI ATAS PIRING (SEIMBANG, TIDAK PADAT DI TENGAH & HANYA DI DALAM PIRING)
 const CARD_LAYOUT = {
@@ -57,19 +38,19 @@ const CARD_LAYOUT = {
 
 // DAFTAR DATA LENGKAP KARTU
 const ALL_CARDS = [
-  { id: '132', image: card132, text: 'Lelah', category: 'gejala', label: 'Tanda & Gejala' },
-  { id: '133', image: card133, text: 'Penurunan Imunitas Tubuh', category: 'dampak', label: 'Dampak' },
-  { id: '134', image: card134, text: 'Pica (suka menyemil es batu)', category: 'gejala', label: 'Tanda & Gejala' },
-  { id: '135', image: card135, text: 'Konjungtiva mata pucat', category: 'gejala', label: 'Tanda & Gejala' },
-  { id: '136', image: card136, text: 'Penurunan kemampuan aktivitas fisik', category: 'dampak', label: 'Dampak' },
-  { id: '137', image: card137, text: 'Berisiko menjadi ibu hamil melahirkan prematur', category: 'dampak', label: 'Dampak' },
-  { id: '138', image: card138, text: 'Lesu', category: 'gejala', label: 'Tanda & Gejala' },
-  { id: '139', image: card139, text: 'Letih', category: 'gejala', label: 'Tanda & Gejala' },
-  { id: '140', image: card140, text: 'Lemah', category: 'gejala', label: 'Tanda & Gejala' },
-  { id: '141', image: card141, text: 'Lunglai', category: 'gejala', label: 'Tanda & Gejala' },
-  { id: '142', image: card142, text: 'Hb : < 12 g/dl', category: 'gejala', label: 'Tanda & Gejala' },
-  { id: '143', image: card143, text: 'Penurunan Konsenterasi', category: 'dampak', label: 'Dampak' },
-  { id: '144', image: card144, text: 'Penurunan Prestasi Belajar', category: 'dampak', label: 'Dampak' },
+  { id: '132', text: 'Lelah', category: 'gejala', label: 'Tanda & Gejala' },
+  { id: '133', text: 'Penurunan Imunitas Tubuh', category: 'dampak', label: 'Dampak' },
+  { id: '134', text: 'Pica (suka menyemil es batu)', category: 'gejala', label: 'Tanda & Gejala' },
+  { id: '135', text: 'Konjungtiva mata pucat', category: 'gejala', label: 'Tanda & Gejala' },
+  { id: '136', text: 'Penurunan kemampuan aktivitas fisik', category: 'dampak', label: 'Dampak' },
+  { id: '137', text: 'Berisiko menjadi ibu hamil melahirkan prematur', category: 'dampak', label: 'Dampak' },
+  { id: '138', text: 'Lesu', category: 'gejala', label: 'Tanda & Gejala' },
+  { id: '139', text: 'Letih', category: 'gejala', label: 'Tanda & Gejala' },
+  { id: '140', text: 'Lemah', category: 'gejala', label: 'Tanda & Gejala' },
+  { id: '141', text: 'Lunglai', category: 'gejala', label: 'Tanda & Gejala' },
+  { id: '142', text: 'Hb : < 12 g/dl', category: 'gejala', label: 'Tanda & Gejala' },
+  { id: '143', text: 'Penurunan Konsenterasi', category: 'dampak', label: 'Dampak' },
+  { id: '144', text: 'Penurunan Prestasi Belajar', category: 'dampak', label: 'Dampak' },
 ]
 
 export default function Day2LevelA({ misiId = 'misi_h2_a', onBack, onComplete }) {
@@ -80,15 +61,23 @@ export default function Day2LevelA({ misiId = 'misi_h2_a', onBack, onComplete })
   // 4: Selesai & Leaderboard
   const [phase, setPhase] = useState(1)
 
-  // USER & SCORE STATE
-  const [username, setUsername] = useState('Siswa')
-  const [gender, setGender] = useState('female')
+  // USER & SCORE STATE (INISIALISASI INSTAN DARI CACHE LOKAL)
+  const [username, setUsername] = useState(() => localStorage.getItem('anemia_username') || 'Siswa')
+  const [gender, setGender] = useState(() => localStorage.getItem('anemia_gender') || 'female')
   const [totalUserScore, setTotalUserScore] = useState(0)
   const [currentScore, setCurrentScore] = useState(100)
   const [isSaving, setIsSaving] = useState(false)
   const [isSaved, setIsSaved] = useState(false)
-  const [alreadyCompleted, setAlreadyCompleted] = useState(false)
-  const [existingScore, setExistingScore] = useState(0)
+  const [alreadyCompleted, setAlreadyCompleted] = useState(() => {
+    const uName = (localStorage.getItem('anemia_username') || 'Siswa').trim().toLowerCase()
+    const owner = (localStorage.getItem('anemia_cache_owner') || '').toLowerCase()
+    return owner === uName && localStorage.getItem(`${misiId}_completed`) === 'true'
+  })
+  const [existingScore, setExistingScore] = useState(() => {
+    const uName = (localStorage.getItem('anemia_username') || 'Siswa').trim().toLowerCase()
+    const owner = (localStorage.getItem('anemia_cache_owner') || '').toLowerCase()
+    return owner === uName ? Number(localStorage.getItem(`${misiId}_score`) || 0) : 0
+  })
   const [toastMsg, setToastMsg] = useState('')
   const [showMateriModal, setShowMateriModal] = useState(false)
 
@@ -124,36 +113,46 @@ export default function Day2LevelA({ misiId = 'misi_h2_a', onBack, onComplete })
   const dragStartPointer = useRef({ x: 0, y: 0 })
   const startTimeRef = useRef(Date.now())
 
-  // INISIALISASI USER & DATA
+  // INISIALISASI USER & DATA + PRELOAD GAMBAR TAHAP 2 & 3 AGAR TRANSISI INSTAN
   useEffect(() => {
     const storedUsername = localStorage.getItem('anemia_username') || 'Siswa'
     setUsername(storedUsername)
     loadUserData(storedUsername)
+
+    const preloadTargets = [bukuMateriImg, piringImg, keranjangTandaGejalaImg, keranjangDampakImg]
+    preloadTargets.forEach((src) => {
+      const img = new Image()
+      img.src = src
+    })
   }, [])
 
   const loadUserData = async (uName) => {
     try {
-      const { data: userData } = await supabase
-        .from('game_users')
-        .select('username, gender')
-        .ilike('username', uName)
-        .maybeSingle()
-      
+      const [{ data: userData }, { data: scoreData }] = await Promise.all([
+        supabase
+          .from('game_users')
+          .select('username, gender')
+          .ilike('username', uName)
+          .maybeSingle(),
+        supabase
+          .from('game_scores')
+          .select('kategori_game, skor')
+          .ilike('username', uName)
+      ])
+
       const canonicalUser = userData?.username || uName
       setUsername(canonicalUser)
+      localStorage.setItem('anemia_cache_owner', canonicalUser.trim().toLowerCase())
       if (userData?.username) {
         localStorage.setItem('anemia_username', userData.username)
       }
       if (userData?.gender) {
-        setGender(userData.gender.toLowerCase())
+        const g = userData.gender.toLowerCase()
+        setGender(g)
+        localStorage.setItem('anemia_gender', g)
       }
 
-      const { data: scoreData } = await supabase
-        .from('game_scores')
-        .select('kategori_game, skor')
-        .ilike('username', canonicalUser)
-
-      if (scoreData && scoreData.length > 0) {
+      if (scoreData) {
         const sum = scoreData.reduce((acc, curr) => acc + (curr.skor || 0), 0)
         setTotalUserScore(sum)
 
@@ -162,6 +161,13 @@ export default function Day2LevelA({ misiId = 'misi_h2_a', onBack, onComplete })
         if (existing) {
           setAlreadyCompleted(true)
           setExistingScore(existing.skor || 0)
+          localStorage.setItem(`${misiId}_completed`, 'true')
+          localStorage.setItem(`${misiId}_score`, String(existing.skor || 0))
+        } else {
+          setAlreadyCompleted(false)
+          setExistingScore(0)
+          localStorage.removeItem(`${misiId}_completed`)
+          localStorage.removeItem(`${misiId}_score`)
         }
       }
     } catch (err) {

@@ -1,25 +1,26 @@
-import { useState } from 'react'
+import { useState, lazy, Suspense } from 'react'
 import Login from './components/auth/Login'
 import Home from './components/home/Home'
-import MateriSection from './components/materi/MateriSection'
-import Kuis from './components/kuis/Kuis'
-import PreTest from './components/kuis/PreTest'
-import PostTest from './components/kuis/PostTest'
-import AdminDashboard from './components/admin/AdminDashboard'
 
-// 1. IMPORT KOMPONEN GAME
-import GameHome from './components/game/GameHome'
-import MisiHarian from './components/game/MisiHarian'
-import Day1LevelA from './components/game/Day1LevelA' // Komponen Game Day 1 Level A
-import Day1LevelB from './components/game/Day1LevelB' // Komponen Game Day 1 Level B
-import Day1LevelC from './components/game/Day1LevelC' // Komponen Game Day 1 Level C / Game 3
-import Day1LevelD from './components/game/Day1LevelD' // Komponen Game Day 1 Level D / Game 4 (Evaluasi Sikap)
-import Day1LevelE from './components/game/Day1LevelE' // Komponen Game Day 1 Level E (Misi E Mandiri)
-import Day2LevelA from './components/game/Day2LevelA' // Komponen Game Day 2 Level A
-import Day2LevelB from './components/game/Day2LevelB' // Komponen Game Day 2 Level B
-import Day2LevelC from './components/game/Day2LevelC' // Komponen Game Day 2 Level C
-import Day2LevelD from './components/game/Day2LevelD' // Komponen Game Day 2 Level D
-import Day2LevelE from './components/game/Day2LevelE' // Komponen Game Day 2 Level E (Desa Kabayan)
+const MateriSection = lazy(() => import('./components/materi/MateriSection'))
+const Kuis = lazy(() => import('./components/kuis/Kuis'))
+const PreTest = lazy(() => import('./components/kuis/PreTest'))
+const PostTest = lazy(() => import('./components/kuis/PostTest'))
+const AdminDashboard = lazy(() => import('./components/admin/AdminDashboard'))
+
+// 1. IMPORT KOMPONEN GAME (LAZY-LOADED AGAR SETIAP LEVEL CEPAT DIMUAT)
+const GameHome = lazy(() => import('./components/game/GameHome'))
+const MisiHarian = lazy(() => import('./components/game/MisiHarian'))
+const Day1LevelA = lazy(() => import('./components/game/Day1LevelA'))
+const Day1LevelB = lazy(() => import('./components/game/Day1LevelB'))
+const Day1LevelC = lazy(() => import('./components/game/Day1LevelC'))
+const Day1LevelD = lazy(() => import('./components/game/Day1LevelD'))
+const Day1LevelE = lazy(() => import('./components/game/Day1LevelE'))
+const Day2LevelA = lazy(() => import('./components/game/Day2LevelA'))
+const Day2LevelB = lazy(() => import('./components/game/Day2LevelB'))
+const Day2LevelC = lazy(() => import('./components/game/Day2LevelC'))
+const Day2LevelD = lazy(() => import('./components/game/Day2LevelD'))
+const Day2LevelE = lazy(() => import('./components/game/Day2LevelE'))
 
 function App() {
   const [currentPage, setCurrentPage] = useState('login')
@@ -32,6 +33,14 @@ function App() {
 
   return (
     <div className="w-dvw h-dvh overflow-hidden">
+      <Suspense
+        fallback={
+          <div className="w-full h-full bg-[#1a0508] flex flex-col items-center justify-center text-amber-300 gap-2">
+            <div className="w-8 h-8 border-4 border-amber-400 border-t-transparent rounded-full animate-spin" />
+            <span className="text-xs font-bold tracking-wide">Memuat halaman...</span>
+          </div>
+        }
+      >
       {currentPage === 'login' && (
         <Login 
           onLogin={(userData) => {
@@ -309,6 +318,7 @@ function App() {
         />
       )}
 
+      </Suspense>
     </div>
   )
 }
