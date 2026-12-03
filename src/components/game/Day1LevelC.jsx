@@ -435,44 +435,49 @@ export default function Day1LevelC({ onBack, onComplete, misiId = 'misi_h1_c' })
               })}
             </div>
 
-            {/* 4. POPUP KANAN SAAT TITIK DIKLIK */}
-            {activePopupSymptom && (
-              <div className="absolute right-[4%] top-[22%] w-[31%] max-w-[340px] aspect-[1446/964] z-30 animate-in zoom-in-95 duration-150">
-                <div className="relative w-full h-full">
-                  <div className="absolute top-[4%] left-[5%] z-40 bg-emerald-600 text-white font-black text-[9px] sm:text-[11px] px-2 py-0.5 rounded-lg border border-emerald-300 shadow-md animate-stamp">
-                    ✓ TERDETEKSI!
+            {/* 4 & 5. KOLOM KANAN: POPUP PENJELASAN & TOMBOL SELANJUTNYA (TIDAK SALING MENUTUPI) */}
+            <div className="absolute right-[3%] top-[20%] bottom-[3%] w-[34%] max-w-[350px] z-30 flex flex-col items-center justify-center gap-2 sm:gap-3 pointer-events-none">
+              {activePopupSymptom && (
+                <div className="w-full flex items-center justify-center pointer-events-auto animate-in zoom-in-95 duration-150">
+                  <div className="relative inline-block max-w-full">
+                    <div className="absolute -top-2.5 left-2 z-40 bg-emerald-600 text-white font-black text-[9px] sm:text-[10px] px-2 py-0.5 rounded-full border border-emerald-300 shadow-md animate-stamp whitespace-nowrap">
+                      ✓ TERDETEKSI!
+                    </div>
+                    <img
+                      src={activePopupSymptom.modalImg}
+                      alt={activePopupSymptom.name}
+                      className={`${
+                        discoveredSymptoms.length === 4
+                          ? 'max-h-[42vh] sm:max-h-[46vh] md:max-h-[48vh]'
+                          : 'max-h-[54vh] sm:max-h-[58vh]'
+                      } w-auto max-w-full object-contain drop-shadow-[0_14px_35px_rgba(0,0,0,0.55)] cursor-pointer`}
+                      onClick={() => setActivePopupSymptom(null)}
+                      title="Klik untuk menutup popup"
+                    />
+                    <button
+                      onClick={() => setActivePopupSymptom(null)}
+                      className="absolute top-[4%] right-[4%] w-[12%] h-[18%] cursor-pointer hover:bg-black/10 rounded-full"
+                      title="Tutup Popup"
+                    />
                   </div>
-                  <img
-                    src={activePopupSymptom.modalImg}
-                    alt={activePopupSymptom.name}
-                    className="w-full h-full object-contain drop-shadow-[0_14px_35px_rgba(0,0,0,0.55)] cursor-pointer"
-                    onClick={() => setActivePopupSymptom(null)}
-                    title="Klik untuk menutup popup"
-                  />
-                  <button
-                    onClick={() => setActivePopupSymptom(null)}
-                    className="absolute top-[4%] right-[4%] w-[12%] h-[18%] cursor-pointer hover:bg-black/10 rounded-full"
-                    title="Tutup Popup"
-                  />
                 </div>
-              </div>
-            )}
+              )}
 
-            {/* 5. TOMBOL SELANJUTNYA */}
-            {discoveredSymptoms.length === 4 && (
-              <div className="absolute right-[6%] bottom-[5%] z-40 animate-bounce">
-                <button
-                  onClick={handleGoToMatchCauses}
-                  className="cursor-pointer transition-transform hover:scale-105 active:scale-95 focus:outline-none"
-                >
-                  <img
-                    src={selanjutnyaCrop}
-                    alt="Selanjutnya"
-                    className="w-36 sm:w-44 md:w-52 h-auto object-contain drop-shadow-[0_8px_20px_rgba(0,0,0,0.5)]"
-                  />
-                </button>
-              </div>
-            )}
+              {discoveredSymptoms.length === 4 && (
+                <div className="flex-shrink-0 pointer-events-auto pt-1">
+                  <button
+                    onClick={handleGoToMatchCauses}
+                    className="cursor-pointer transition-transform hover:scale-105 active:scale-95 focus:outline-none animate-bounce"
+                  >
+                    <img
+                      src={selanjutnyaCrop}
+                      alt="Selanjutnya"
+                      className="h-9 sm:h-11 md:h-12 w-auto object-contain drop-shadow-[0_8px_20px_rgba(0,0,0,0.5)]"
+                    />
+                  </button>
+                </div>
+              )}
+            </div>
 
           </div>
         )}
