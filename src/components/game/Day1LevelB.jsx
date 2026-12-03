@@ -3,14 +3,14 @@ import { supabase } from '../../lib/supabase'
 import { playSound } from '../../utils/audio'
 
 // IMPORT ASET RESMI SCENE 16:9 DARI "9. day 1 level b BARU"
-import scene89 from '../../assets/9. day 1 level b BARU/89.png'
-import scene90 from '../../assets/9. day 1 level b BARU/90.png'
-import scene91 from '../../assets/9. day 1 level b BARU/91.png'
-import scene92 from '../../assets/9. day 1 level b BARU/92.png'
-import scene93 from '../../assets/9. day 1 level b BARU/93.png'
-import scene94 from '../../assets/9. day 1 level b BARU/94.png'
-import scene95 from '../../assets/9. day 1 level b BARU/95.png'
-import scenePujian from '../../assets/9. day 1 level b BARU/8. pujian akhir.png'
+import scene89 from '../../assets/9. day 1 level b BARU/89.webp'
+import scene90 from '../../assets/9. day 1 level b BARU/90.webp'
+import scene91 from '../../assets/9. day 1 level b BARU/91.webp'
+import scene92 from '../../assets/9. day 1 level b BARU/92.webp'
+import scene93 from '../../assets/9. day 1 level b BARU/93.webp'
+import scene94 from '../../assets/9. day 1 level b BARU/94.webp'
+import scene95 from '../../assets/9. day 1 level b BARU/95.webp'
+import scenePujian from '../../assets/9. day 1 level b BARU/8. pujian akhir.webp'
 
 // IMPORT PROFIL
 import bgProfilPria from '../../assets/6/game home - profil pria_crop.png'

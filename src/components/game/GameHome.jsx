@@ -4,10 +4,10 @@ import { supabase } from '../../lib/supabase'
 // IMPORT ASET GAMBAR
 import bgMerah from '../../assets/6/6. game home - background merah.png'
 import jalanLevel from '../../assets/6/6. game home - jalan level.png'
-import titleLevel from '../../assets/6/6. game home - level.png'
-import btnLevel1 from '../../assets/6/6. game home - level 1.png'
-import btnLevel2 from '../../assets/6/6. game home - level 2.png'
-import imgGembok from '../../assets/6/6. game home - gembok.png'
+import titleLevel from '../../assets/6/6. game home - level.webp'
+import btnLevel1 from '../../assets/6/6. game home - level 1.webp'
+import btnLevel2 from '../../assets/6/6. game home - level 2.webp'
+import imgGembok from '../../assets/6/6. game home - gembok.webp'
 
 // Asset Profile Frame Pria & Wanita
 import bgProfilPria from '../../assets/6/game home - profil pria.png'

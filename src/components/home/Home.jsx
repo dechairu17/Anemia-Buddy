@@ -2,8 +2,8 @@ import React from 'react'
 
 // IMPORT ASET GAMBAR
 import bgHomeSvg from '../../assets/2/2. home - background.svg'
-import imgHomeCard from '../../assets/2/2. home - anemia buddy menu.png' 
-import imgBukuTandaTanya from '../../assets/2/2. home - buku.png'
+import imgHomeCard from '../../assets/2/2. home - anemia buddy menu.webp' 
+import imgBukuTandaTanya from '../../assets/2/2. home - buku.webp'
 
 function Home({ onNavigate, onLogout }) {
   

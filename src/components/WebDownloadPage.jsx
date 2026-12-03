@@ -1,4 +1,4 @@
-import logoAnemia from '../assets/00/00. logo anemia buddy.png'
+import logoAnemia from '../assets/00/00. logo anemia buddy.webp'
 
 function WebDownloadPage() {
   return (

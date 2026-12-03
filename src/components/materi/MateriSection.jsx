@@ -5,7 +5,7 @@ import imgPengertian from '../../assets/3/3. materi - pengertian.png'
 import imgPenyebab from '../../assets/3/3. materi - penyebab.png'   
 import imgGejala from '../../assets/3/3. materi - gejala.png'     
 import imgDampak from '../../assets/3/3. materi - dampak.png'     
-import imgPencegahan from '../../assets/3/3. materi - sumber makanan.png' 
+import imgPencegahan from '../../assets/3/3. materi - sumber makanan.webp' 
 
 function MateriSection({ onBack }) {
   // State materi aktif (null jika belum ada yang dipilih)

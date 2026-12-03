@@ -4,17 +4,17 @@ import { playSound } from '../../utils/audio'
 import ScoreRaceLeaderboardModal from './ScoreRaceLeaderboardModal'
 
 // IMPORT ASET BACKGROUND & SPRITE TRANSPARAN (DESA KABAYAN)
-import bgImg from '../../assets/17. day 2e/background.png'
-import avatarPakJokoImg from '../../assets/17. day 2e/ASET/avatar pak joko.png'
-import avatarTinaImg from '../../assets/17. day 2e/ASET/avatar tina.png'
-import avatarBuSekarImg from '../../assets/17. day 2e/ASET/avatar bu sekar.png'
-import imgPakJoko1 from '../../assets/17. day 2e/ASET/pak joko 1.png'
-import imgPakJoko2 from '../../assets/17. day 2e/ASET/pak joko 2.png'
-import imgPakJoko3 from '../../assets/17. day 2e/ASET/pak joko 3.png'
-import imgTina1 from '../../assets/17. day 2e/ASET/tina 1.png'
-import imgTina2 from '../../assets/17. day 2e/ASET/tina 2.png'
-import imgBuSekar1 from '../../assets/17. day 2e/ASET/bu sekar 1.png'
-import imgBuSekar2 from '../../assets/17. day 2e/ASET/bu sekar 2.png'
+import bgImg from '../../assets/17. day 2e/background.webp'
+import avatarPakJokoImg from '../../assets/17. day 2e/ASET/avatar pak joko.webp'
+import avatarTinaImg from '../../assets/17. day 2e/ASET/avatar tina.webp'
+import avatarBuSekarImg from '../../assets/17. day 2e/ASET/avatar bu sekar.webp'
+import imgPakJoko1 from '../../assets/17. day 2e/ASET/pak joko 1.webp'
+import imgPakJoko2 from '../../assets/17. day 2e/ASET/pak joko 2.webp'
+import imgPakJoko3 from '../../assets/17. day 2e/ASET/pak joko 3.webp'
+import imgTina1 from '../../assets/17. day 2e/ASET/tina 1.webp'
+import imgTina2 from '../../assets/17. day 2e/ASET/tina 2.webp'
+import imgBuSekar1 from '../../assets/17. day 2e/ASET/bu sekar 1.webp'
+import imgBuSekar2 from '../../assets/17. day 2e/ASET/bu sekar 2.webp'
 
 // KONFIGURASI 3 TOKOH & SOAL DI DESA KABAYAN
 const CHARACTERS_CONFIG = {

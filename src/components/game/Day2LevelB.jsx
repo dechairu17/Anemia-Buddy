@@ -3,53 +3,53 @@ import { supabase } from '../../lib/supabase'
 import { playSound } from '../../utils/audio'
 
 // BACKGROUND DAN ASET UTAMA DAY 2B
-import bgImg from '../../assets/14. day 2B/background.png'
-import piringImg from '../../assets/14. day 2B/aset/piring.png'
-import karakterImg from '../../assets/14. day 2B/aset/karakter.PNG'
+import bgImg from '../../assets/14. day 2B/background.webp'
+import piringImg from '../../assets/14. day 2B/aset/piring.webp'
+import karakterImg from '../../assets/14. day 2B/aset/karakter.webp'
 import aturanPoinImg from '../../assets/14. day 2B/aset/aturan poin.PNG'
 
 // ASET PAPAN & KARTU YANG SUDAH DI-CROP (PRESISI TANPA MARGIN TRANSPARAN KOSONG)
 import warningCrop from '../../assets/14. day 2B/aset/warning_crop.png'
 import startCrop from '../../assets/14. day 2B/aset/start_crop.png'
-import listZatBesiCrop from '../../assets/14. day 2B/aset/list_zat_besi_crop.png'
-import listVitCCrop from '../../assets/14. day 2B/aset/list_vit_c_crop.png'
-import listTaninCrop from '../../assets/14. day 2B/aset/list_tanin_crop.png'
+import listZatBesiCrop from '../../assets/14. day 2B/aset/list_zat_besi_crop.webp'
+import listVitCCrop from '../../assets/14. day 2B/aset/list_vit_c_crop.webp'
+import listTaninCrop from '../../assets/14. day 2B/aset/list_tanin_crop.webp'
 
 // PROFIL AVATAR
 import bgProfilPria from '../../assets/6/game home - profil pria_crop.png'
 import bgProfilWanita from '../../assets/6/game home - profil wanita_crop.png'
 
 // ASET BAHAN MAKANAN (+1: HEWANI / ZAT BESI HEME)
-import ayamImg from '../../assets/14. day 2B/aset/+1/ayam.png'
-import cumiImg from '../../assets/14. day 2B/aset/+1/cumi.png'
-import dagingImg from '../../assets/14. day 2B/aset/+1/daging.png'
+import ayamImg from '../../assets/14. day 2B/aset/+1/ayam.webp'
+import cumiImg from '../../assets/14. day 2B/aset/+1/cumi.webp'
+import dagingImg from '../../assets/14. day 2B/aset/+1/daging.webp'
 import hatiAyamImg from '../../assets/14. day 2B/aset/+1/hati ayam.png'
 import ikanImg from '../../assets/14. day 2B/aset/+1/ikan.png'
 import telurImg from '../../assets/14. day 2B/aset/+1/telur.png'
 
 // ASET BAHAN MAKANAN (+0,5: NABATI & VITAMIN C)
-import anggurImg from '../../assets/14. day 2B/aset/+0,5/anggur.png'
-import bayamImg from '../../assets/14. day 2B/aset/+0,5/bayam.png'
-import brokoliImg from '../../assets/14. day 2B/aset/+0,5/brokoli.png'
-import esJerukImg from '../../assets/14. day 2B/aset/+0,5/es jeruk.png'
-import jamurKupingImg from '../../assets/14. day 2B/aset/+0,5/jamur kuping.png'
-import jerukImg from '../../assets/14. day 2B/aset/+0,5/jeruk.png'
+import anggurImg from '../../assets/14. day 2B/aset/+0,5/anggur.webp'
+import bayamImg from '../../assets/14. day 2B/aset/+0,5/bayam.webp'
+import brokoliImg from '../../assets/14. day 2B/aset/+0,5/brokoli.webp'
+import esJerukImg from '../../assets/14. day 2B/aset/+0,5/es jeruk.webp'
+import jamurKupingImg from '../../assets/14. day 2B/aset/+0,5/jamur kuping.webp'
+import jerukImg from '../../assets/14. day 2B/aset/+0,5/jeruk.webp'
 import jusManggaImg from '../../assets/14. day 2B/aset/+0,5/jus mangga.png'
-import kacangMerahImg from '../../assets/14. day 2B/aset/+0,5/kacang merah.png'
-import kelorImg from '../../assets/14. day 2B/aset/+0,5/kelor.png'
-import lemonImg from '../../assets/14. day 2B/aset/+0,5/lemon.png'
-import pepayaImg from '../../assets/14. day 2B/aset/+0,5/pepaya.png'
+import kacangMerahImg from '../../assets/14. day 2B/aset/+0,5/kacang merah.webp'
+import kelorImg from '../../assets/14. day 2B/aset/+0,5/kelor.webp'
+import lemonImg from '../../assets/14. day 2B/aset/+0,5/lemon.webp'
+import pepayaImg from '../../assets/14. day 2B/aset/+0,5/pepaya.webp'
 import tahuImg from '../../assets/14. day 2B/aset/+0,5/tahu.png'
-import tempeImg from '../../assets/14. day 2B/aset/+0,5/tempe.png'
+import tempeImg from '../../assets/14. day 2B/aset/+0,5/tempe.webp'
 
 // ASET BAHAN MAKANAN (-1,5: PENCURI ZAT BESI / TANIN)
 import coklatImg from '../../assets/14. day 2B/aset/-1,5/coklat.png'
-import esTehImg from '../../assets/14. day 2B/aset/-1,5/es teh.png'
-import kopiImg from '../../assets/14. day 2B/aset/-1,5/kopi.png'
-import matchaImg from '../../assets/14. day 2B/aset/-1,5/matcha.png'
+import esTehImg from '../../assets/14. day 2B/aset/-1,5/es teh.webp'
+import kopiImg from '../../assets/14. day 2B/aset/-1,5/kopi.webp'
+import matchaImg from '../../assets/14. day 2B/aset/-1,5/matcha.webp'
 
 // ASET BAHAN MAKANAN (0: NETRAL / JUNK FOOD)
-import basoAciImg from '../../assets/14. day 2B/aset/0 (tidak memberi poin apapun)/baso aci.png'
+import basoAciImg from '../../assets/14. day 2B/aset/0 (tidak memberi poin apapun)/baso aci.webp'
 import cilokImg from '../../assets/14. day 2B/aset/0 (tidak memberi poin apapun)/cilok.png'
 import colaImg from '../../assets/14. day 2B/aset/0 (tidak memberi poin apapun)/cola.png'
 import donatImg from '../../assets/14. day 2B/aset/0 (tidak memberi poin apapun)/donat.png'
@@ -58,8 +58,8 @@ import mieImg from '../../assets/14. day 2B/aset/0 (tidak memberi poin apapun)/m
 import pudingImg from '../../assets/14. day 2B/aset/0 (tidak memberi poin apapun)/puding.png'
 import rotiImg from '../../assets/14. day 2B/aset/0 (tidak memberi poin apapun)/roti.png'
 import sosisImg from '../../assets/14. day 2B/aset/0 (tidak memberi poin apapun)/sosis.png'
-import ususImg from '../../assets/14. day 2B/aset/0 (tidak memberi poin apapun)/usus.png'
-import waffleImg from '../../assets/14. day 2B/aset/0 (tidak memberi poin apapun)/waffle.png'
+import ususImg from '../../assets/14. day 2B/aset/0 (tidak memberi poin apapun)/usus.webp'
+import waffleImg from '../../assets/14. day 2B/aset/0 (tidak memberi poin apapun)/waffle.webp'
 
 // MASTER DATA DAFTAR MAKANAN
 export const ALL_FOODS = [

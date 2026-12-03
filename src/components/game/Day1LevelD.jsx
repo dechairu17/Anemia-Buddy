@@ -2,11 +2,11 @@ import React, { useState, useEffect, useRef } from 'react'
 import { supabase } from '../../lib/supabase'
 
 // IMPORT ASET RESMI PROYEK
-import mascotSiswi from '../../assets/9. day 1 level B/karakter.png'
+import mascotSiswi from '../../assets/9. day 1 level B/karakter.webp'
 import bgProfilPria from '../../assets/6/game home - profil pria_crop.png'
 import bgProfilWanita from '../../assets/6/game home - profil wanita_crop.png'
-import imgDarahO2 from '../../assets/5/5. kuis - darah & o2.png'
-import imgSumberMakanan from '../../assets/3/3. materi - sumber makanan.png'
+import imgDarahO2 from '../../assets/5/5. kuis - darah & o2.webp'
+import imgSumberMakanan from '../../assets/3/3. materi - sumber makanan.webp'
 import imgPenyebab from '../../assets/3/3. materi - penyebab.png'
 
 // AUDIO SYNTHESIZER UNTUK SOUND EFFECT REAL-TIME

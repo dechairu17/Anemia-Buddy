@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { supabase } from '../../lib/supabase'
 
-import bgKuisSvg from '../../assets/5/5. kuis - background.png'
+import bgKuisSvg from '../../assets/5/5. kuis - background.webp'
 import imgTitleKuis from '../../assets/5/5. kuis - logo kuis.png'
 
 function Kuis({ onBack, onStartQuiz }) {

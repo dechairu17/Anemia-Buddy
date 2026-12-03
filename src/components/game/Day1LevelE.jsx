@@ -4,13 +4,13 @@ import { playSound } from '../../utils/audio'
 import ScoreRaceLeaderboardModal from './ScoreRaceLeaderboardModal'
 
 // ASSET BACKGROUND ASLI DARI FOLDER 12. day 1 game E/background
-import bgKelas from '../../assets/12. day 1 game E/background/12. background - kelas.png'
-import bgUks from '../../assets/12. day 1 game E/background/12. background - uks.png'
+import bgKelas from '../../assets/12. day 1 game E/background/12. background - kelas.webp'
+import bgUks from '../../assets/12. day 1 game E/background/12. background - uks.webp'
 
 // ASSET KARAKTER ASLI DARI FOLDER 12. day 1 game E/aset
-import miskahThinkingImg from '../../assets/12. day 1 game E/aset/116.png'
-import miskahHappyImg from '../../assets/12. day 1 game E/aset/117.png'
-import miskahWorriedImg from '../../assets/12. day 1 game E/aset/118.png'
+import miskahThinkingImg from '../../assets/12. day 1 game E/aset/116.webp'
+import miskahHappyImg from '../../assets/12. day 1 game E/aset/117.webp'
+import miskahWorriedImg from '../../assets/12. day 1 game E/aset/118.webp'
 import ibuGuruImg from '../../assets/12. day 1 game E/aset/119.png'
 
 // ASSET DIALOG ASLI DARI FOLDER 12. day 1 game E/aset

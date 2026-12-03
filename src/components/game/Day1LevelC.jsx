@@ -2,25 +2,25 @@ import React, { useState, useEffect, useRef } from 'react'
 import { supabase } from '../../lib/supabase'
 
 // IMPORT ASET GAMBAR MISI DETEKTIF GEJALA
-import bgTexture from '../../assets/9. day 1 level B/background 9.png'
+import bgTexture from '../../assets/9. day 1 level B/background 9.webp'
 import bgPapanUngu from '../../assets/9. day 1 level B/background papann ungu.png'
 import bannerMisiCrop from '../../assets/9. day 1 level B/misi_crop.png'
-import karakterSiswiCrop from '../../assets/9. day 1 level B/karakter_crop.png'
+import karakterSiswiCrop from '../../assets/9. day 1 level B/karakter_crop.webp'
 import berhasilTercatatCrop from '../../assets/9. day 1 level B/berhasil_tercatat_crop.png'
 import selanjutnyaCrop from '../../assets/9. day 1 level B/selanjutnya_crop.png'
 import tombolKlikImg from '../../assets/9. day 1 level B/tombol klik.png'
 
 // MODAL IMAGES (UNTUK POPUP DITEMUKAN)
-import mataModalImg from '../../assets/9. day 1 level B/mata pucat_modal.png'
-import bibirModalImg from '../../assets/9. day 1 level B/bibir pucat_modal.png'
-import kukuModalImg from '../../assets/9. day 1 level B/kuku pucat_modal.png'
-import lelahModalImg from '../../assets/9. day 1 level B/mudah lelah_modal.png'
+import mataModalImg from '../../assets/9. day 1 level B/mata pucat_modal.webp'
+import bibirModalImg from '../../assets/9. day 1 level B/bibir pucat_modal.webp'
+import kukuModalImg from '../../assets/9. day 1 level B/kuku pucat_modal.webp'
+import lelahModalImg from '../../assets/9. day 1 level B/mudah lelah_modal.webp'
 
 // CIRCLE IMAGES (UNTUK TAHAP 2 & TAHAP 3)
-import mataCircleImg from '../../assets/9. day 1 level B/mata_circle.png'
-import bibirCircleImg from '../../assets/9. day 1 level B/bibir_circle.png'
-import kukuCircleImg from '../../assets/9. day 1 level B/kuku_circle.png'
-import lelahCircleImg from '../../assets/9. day 1 level B/mudah_lelah_circle.png'
+import mataCircleImg from '../../assets/9. day 1 level B/mata_circle.webp'
+import bibirCircleImg from '../../assets/9. day 1 level B/bibir_circle.webp'
+import kukuCircleImg from '../../assets/9. day 1 level B/kuku_circle.webp'
+import lelahCircleImg from '../../assets/9. day 1 level B/mudah_lelah_circle.webp'
 
 // AUDIO SYNTHESIZER UNTUK SOUND EFFECT
 import { playSound } from '../../utils/audio'

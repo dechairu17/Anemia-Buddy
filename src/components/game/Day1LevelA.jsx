@@ -4,7 +4,7 @@ import { supabase } from '../../lib/supabase'
 // IMPORT ASET GAMBAR
 import bgDay1A from '../../assets/8. day 1 level A/8 BACKGROUND .png'
 import cardBackImg from '../../assets/8. day 1 level A/46.png'
-import mascotImg from '../../assets/9. day 1 level B/karakter.png'
+import mascotImg from '../../assets/9. day 1 level B/karakter.webp'
 import { playSound } from '../../utils/audio'
 
 // KOMPONEN LONCENG 3D NOTIFIKASI

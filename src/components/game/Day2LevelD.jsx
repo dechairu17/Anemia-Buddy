@@ -6,16 +6,16 @@ import { playSound } from '../../utils/audio'
 import bgImg from '../../assets/16 day 2 D/background.png'
 
 // ASET MONSTER DALAM BUBBLE (FASE 1: PECAHKAN MONSTER)
-import monster1Img from '../../assets/16 day 2 D/aset monster dan benteng/monster merah w_ bub.png'
-import monster2Img from '../../assets/16 day 2 D/aset monster dan benteng/monster biru w_bub .png'
-import monster3Img from '../../assets/16 day 2 D/aset monster dan benteng/monster merah ompong w_bub.png'
-import monster4Img from '../../assets/16 day 2 D/aset monster dan benteng/monster kuning w_ bub.png'
+import monster1Img from '../../assets/16 day 2 D/aset monster dan benteng/monster merah w_ bub.webp'
+import monster2Img from '../../assets/16 day 2 D/aset monster dan benteng/monster biru w_bub .webp'
+import monster3Img from '../../assets/16 day 2 D/aset monster dan benteng/monster merah ompong w_bub.webp'
+import monster4Img from '../../assets/16 day 2 D/aset monster dan benteng/monster kuning w_ bub.webp'
 
 // ASET BENTENG PERTAHANAN (FASE 2: BELI BENTENG)
-import bentengMerahImg from '../../assets/16 day 2 D/aset monster dan benteng/benteng merah .png'
-import bentengKuningImg from '../../assets/16 day 2 D/aset monster dan benteng/benteng kuning.png'
-import bentengBiruImg from '../../assets/16 day 2 D/aset monster dan benteng/benteng biru.png'
-import bentengUnguImg from '../../assets/16 day 2 D/aset monster dan benteng/benteng ungu.png'
+import bentengMerahImg from '../../assets/16 day 2 D/aset monster dan benteng/benteng merah .webp'
+import bentengKuningImg from '../../assets/16 day 2 D/aset monster dan benteng/benteng kuning.webp'
+import bentengBiruImg from '../../assets/16 day 2 D/aset monster dan benteng/benteng biru.webp'
+import bentengUnguImg from '../../assets/16 day 2 D/aset monster dan benteng/benteng ungu.webp'
 
 // ASET POPUP INFORMASI & AKHIR
 import popup263Img from '../../assets/16 day 2 D/pop up informasi/263.png'
