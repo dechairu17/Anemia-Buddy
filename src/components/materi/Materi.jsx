@@ -1,11 +1,5 @@
 import React, { useState } from 'react'
-
-// IMPORT ASET GAMBAR MATERI
-import imgPengertian from '../../assets/3/3. materi - pengertian.webp' 
-import imgPenyebab from '../../assets/3/3. materi - penyebab.png'   
-import imgGejala from '../../assets/3/3. materi - gejala.webp'     
-import imgDampak from '../../assets/3/3. materi - dampak.webp'     
-import imgPencegahan from '../../assets/3/3. materi - sumber makanan.webp' 
+import { DAFTAR_MATERI } from './materiData'
 
 function Materi({ onBack, onSelectMateri }) {
   // State animasi keluar halaman
@@ -13,13 +7,7 @@ function Materi({ onBack, onSelectMateri }) {
   const [selectedId, setSelectedId] = useState(null)
 
   // DAFTAR MATERI
-  const daftarMateri = [
-    { id: 'pengertian', judul: 'Pengertian Anemia Defisiensi Besi', img: imgPengertian },
-    { id: 'dampak', judul: 'Dampak Anemia', img: imgDampak },
-    { id: 'penyebab', judul: 'Penyebab Anemia', img: imgPenyebab },
-    { id: 'pencegahan', judul: 'Cara Pencegahan Anemia', img: imgPencegahan },
-    { id: 'gejala', judul: 'Gejala Anemia', img: imgGejala },
-  ]
+  const daftarMateri = DAFTAR_MATERI
 
   // Handler klik menu dengan transisi
   const handleSelect = (id) => {

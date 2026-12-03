@@ -1,79 +1,10 @@
 import React from 'react'
+import { DATA_MATERI } from './materiData'
+import MateriContentRenderer from './MateriContentRenderer'
 
 function IsiMateri({ materiId, onBack }) {
-
-  // DATABASE KONTEN MATERI
-  const dataMateri = {
-    pengertian: {
-      judul: 'Pengertian Anemia Defisiensi Zat Besi',
-      tipe: 'teks',
-      isi: 'Anemia defisiensi zat besi adalah kondisi ketika tubuh kekurangan zat besi yang dibutuhkan untuk menghasilkan hemoglobin. Hemoglobin adalah protein dalam sel darah merah yang bertugas membawa oksigen ke seluruh jaringan tubuh. Akibatnya, tubuh terasa cepat lelah, lemas, dan kurang bertenaga.'
-    },
-    dampak: {
-      judul: 'Dampak Anemia',
-      tipe: 'teks',
-      isi: 'Dampak anemia pada remaja meliputi penurunan konsentrasi belajar, daya tahan tubuh menurun sehingga mudah sakit, penurunan prestasi akademis, serta cepat merasa lelah dan lesu saat beraktivitas sehari-hari.'
-    },
-    penyebab: {
-      judul: 'Penyebab Anemia',
-      tipe: 'teks',
-      isi: 'Penyebab utama anemia antara lain kurangnya asupan makanan kaya zat besi, perdarahan saat menstruasi pada remaja putri, adanya gangguan penyerapan zat besi di saluran pencernaan, atau pola makan yang kurang gizi seimbang.'
-    },
-    
-    // ==========================================
-    // MATERI PENCEGAHAN (LENGKAP DENGAN 4 JURUS)
-    // ==========================================
-    pencegahan: {
-      judul: '4 Jurus Bebas Anemia',
-      tipe: 'jurus_pencegahan', // Tipe khusus untuk format terstruktur
-      jurusList: [
-        {
-          nomor: 1,
-          judulJurus: 'Konsumsi Makanan "Superfood Anti Anemia" yang Kaya Zat Besi',
-          deskripsi: 'Zat besi sering kali terdapat pada makanan sumber protein. Zat besi itu ibarat "bahan bakar" untuk membuat sel darah merah.',
-          poin: [
-            { label: 'Sumber protein hewani', detail: 'Daging sapi, daging ayam, ikan, telur ayam, udang, cumi-cumi.' },
-            { label: 'Sumber zat besi lainnya', detail: 'Bayam, daun kelor, tempe, tahu, dan kacang-kacangan.' }
-          ]
-        },
-        {
-          nomor: 2,
-          judulJurus: 'Duetkan Makanan dengan Vitamin C',
-          deskripsi: 'Vitamin C sangat membantu meningkatkan penyerapan zat besi di dalam tubuh.',
-          poin: [
-            { label: 'Sumber Vitamin C', detail: 'Jeruk, pepaya, mangga, jambu biji.' },
-            { 
-              label: 'Contoh Penerapan', 
-              detail: [
-                'Makan nasi + soto daging sapi + minum es jeruk',
-                'Makan nasi + ayam goreng + sayur bening bayam + buah pepaya'
-              ] 
-            }
-          ]
-        },
-        {
-          nomor: 3,
-          judulJurus: 'Hati-hati dengan "Pencuri Zat Besi"',
-          deskripsi: 'Ada zat yang bisa menghambat penyerapan zat besi, contohnya tanin. Tanin biasanya ada di dalam teh dan kopi.',
-          tips: 'Hindari minum teh dan kopi tepat saat/setelah makan makanan utama. Beri jeda minimal 1–2 jam.'
-        },
-        {
-          nomor: 4,
-          judulJurus: 'Rutin Minum Tablet Tambah Darah (TTD)',
-          deskripsi: 'Diminum secara teratur menggunakan air putih.'
-        }
-      ]
-    },
-
-    gejala: {
-      judul: 'Gejala Anemia',
-      tipe: 'teks',
-      isi: 'Gejala anemia yang sering dikenal dengan istilah 5L yaitu: Lesu, Letih, Lemah, Lelah, dan Keliyengan. Gejala lainnya termasuk wajah pucat, pusing, mata berkunang-kunang, dan kuku atau bibir tampak pucat.'
-    }
-  }
-
   // Mengambil data berdasarkan ID
-  const materiAktif = dataMateri[materiId] || dataMateri['pencegahan']
+  const materiAktif = DATA_MATERI[materiId] || DATA_MATERI['pencegahan']
 
   return (
     /* 
@@ -122,63 +53,7 @@ function IsiMateri({ materiId, onBack }) {
           </h1>
 
           {/* RENDERING KONTEN BERDASARKAN TIPE MATERI */}
-          {materiAktif.tipe === 'jurus_pencegahan' ? (
-            
-            /* TAMPILAN MATERI 4 JURUS PENCEGAHAN */
-            <div className="space-y-4 text-xs sm:text-sm">
-              {materiAktif.jurusList.map((jurus) => (
-                <div key={jurus.nomor} className="bg-slate-50 border-l-4 border-[#003049] p-3 rounded-r-xl shadow-sm">
-                  
-                  {/* JUDUL JURUS */}
-                  <h2 className="font-extrabold text-[#780000] text-xs sm:text-sm mb-1">
-                    Jurus {jurus.nomor}: {jurus.judulJurus}
-                  </h2>
-
-                  {/* DESKRIPSI */}
-                  <p className="text-slate-600 font-medium mb-2 leading-relaxed">
-                    {jurus.deskripsi}
-                  </p>
-
-                  {/* POIN-POIN MAKANAN / DETAIL */}
-                  {jurus.poin && (
-                    <ul className="space-y-1.5 pl-2">
-                      {jurus.poin.map((p, idx) => (
-                        <li key={idx} className="flex flex-col sm:flex-row gap-0.5 sm:gap-1 text-slate-700">
-                          <span className="font-bold text-[#003049] flex-shrink-0">• {p.label}:</span>
-                          {Array.isArray(p.detail) ? (
-                            <ul className="pl-4 space-y-0.5 list-disc text-slate-600">
-                              {p.detail.map((d, i) => (
-                                <li key={i}>{d}</li>
-                              ))}
-                            </ul>
-                          ) : (
-                            <span className="text-slate-600">{p.detail}</span>
-                          )}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-
-                  {/* TIPS HATI-HATI */}
-                  {jurus.tips && (
-                    <div className="mt-2 bg-amber-50 border border-amber-200 text-amber-900 p-2 rounded-lg text-[11px] sm:text-xs">
-                      <span className="font-bold">💡 Tips: </span>
-                      {jurus.tips}
-                    </div>
-                  )}
-
-                </div>
-              ))}
-            </div>
-
-          ) : (
-
-            /* TAMPILAN KONTEN TEKS STANDAR (Pengertian, Dampak, Gejala, dll) */
-            <div className="text-slate-700 text-xs sm:text-sm font-medium leading-relaxed text-justify space-y-3">
-              <p>{materiAktif.isi}</p>
-            </div>
-
-          )}
+          <MateriContentRenderer materi={materiAktif} />
 
         </div>
 

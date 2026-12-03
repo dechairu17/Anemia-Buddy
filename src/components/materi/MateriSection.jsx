@@ -1,91 +1,13 @@
 import React, { useState } from 'react'
-
-// IMPORT ASET GAMBAR MATERI
-import imgPengertian from '../../assets/3/3. materi - pengertian.webp' 
-import imgPenyebab from '../../assets/3/3. materi - penyebab.png'   
-import imgGejala from '../../assets/3/3. materi - gejala.webp'     
-import imgDampak from '../../assets/3/3. materi - dampak.webp'     
-import imgPencegahan from '../../assets/3/3. materi - sumber makanan.webp' 
+import { DAFTAR_MATERI, DATA_MATERI } from './materiData'
+import MateriContentRenderer from './MateriContentRenderer'
 
 function MateriSection({ onBack }) {
   // State materi aktif (null jika belum ada yang dipilih)
   const [selectedMateriId, setSelectedMateriId] = useState(null)
 
-  // DAFTAR MATERI
-  const daftarMateri = [
-    { id: 'pengertian', judul: 'Pengertian Anemia Defisiensi Besi', img: imgPengertian },
-    { id: 'dampak', judul: 'Dampak Anemia', img: imgDampak },
-    { id: 'penyebab', judul: 'Penyebab Anemia', img: imgPenyebab },
-    { id: 'pencegahan', judul: 'Cara Pencegahan Anemia', img: imgPencegahan },
-    { id: 'gejala', judul: 'Gejala Anemia', img: imgGejala },
-  ]
-
-  // DATABASE KONTEN MATERI
-  const dataMateri = {
-    pengertian: {
-      judul: 'Pengertian Anemia Defisiensi Zat Besi',
-      tipe: 'teks',
-      isi: 'Anemia defisiensi zat besi adalah kondisi ketika tubuh kekurangan zat besi yang dibutuhkan untuk menghasilkan hemoglobin. Hemoglobin adalah protein dalam sel darah merah yang bertugas membawa oksigen ke seluruh jaringan tubuh. Akibatnya, tubuh terasa cepat lelah, lemas, dan kurang bertenaga.'
-    },
-    dampak: {
-      judul: 'Dampak Anemia',
-      tipe: 'teks',
-      isi: 'Dampak anemia pada remaja meliputi penurunan konsentrasi belajar, daya tahan tubuh menurun sehingga mudah sakit, penurunan prestasi akademis, serta cepat merasa lelah dan lesu saat beraktivitas sehari-hari.'
-    },
-    penyebab: {
-      judul: 'Penyebab Anemia',
-      tipe: 'teks',
-      isi: 'Penyebab utama anemia antara lain kurangnya asupan makanan kaya zat besi, perdarahan saat menstruasi pada remaja putri, adanya gangguan penyerapan zat besi di saluran pencernaan, atau pola makan yang kurang gizi seimbang.'
-    },
-    pencegahan: {
-      judul: '4 Jurus Bebas Anemia',
-      tipe: 'jurus_pencegahan',
-      jurusList: [
-        {
-          nomor: 1,
-          judulJurus: 'Konsumsi Makanan "Superfood Anti Anemia" yang Kaya Zat Besi',
-          deskripsi: 'Zat besi sering kali terdapat pada makanan sumber protein. Zat besi itu ibarat "bahan bakar" untuk membuat sel darah merah.',
-          poin: [
-            { label: 'Sumber protein hewani', detail: 'Daging sapi, daging ayam, ikan, telur ayam, udang, cumi-cumi.' },
-            { label: 'Sumber zat besi lainnya', detail: 'Bayam, daun kelor, tempe, tahu, dan kacang-kacangan.' }
-          ]
-        },
-        {
-          nomor: 2,
-          judulJurus: 'Duetkan Makanan dengan Vitamin C',
-          deskripsi: 'Vitamin C sangat membantu meningkatkan penyerapan zat besi di dalam tubuh.',
-          poin: [
-            { label: 'Sumber Vitamin C', detail: 'Jeruk, pepaya, mangga, jambu biji.' },
-            { 
-              label: 'Contoh Penerapan', 
-              detail: [
-                'Makan nasi + soto daging sapi + minum es jeruk',
-                'Makan nasi + ayam goreng + sayur bening bayam + buah pepaya'
-              ] 
-            }
-          ]
-        },
-        {
-          nomor: 3,
-          judulJurus: 'Hati-hati dengan "Pencuri Zat Besi"',
-          deskripsi: 'Ada zat yang bisa menghambat penyerapan zat besi, contohnya tanin. Tanin biasanya ada di dalam teh dan kopi.',
-          tips: 'Hindari minum teh dan kopi tepat saat/setelah makan makanan utama. Beri jeda minimal 1–2 jam.'
-        },
-        {
-          nomor: 4,
-          judulJurus: 'Rutin Minum Tablet Tambah Darah (TTD)',
-          deskripsi: 'Diminum secara teratur menggunakan air putih.'
-        }
-      ]
-    },
-    gejala: {
-      judul: 'Gejala Anemia',
-      tipe: 'teks',
-      isi: 'Gejala anemia yang sering dikenal dengan istilah 5L yaitu: Lesu, Letih, Lemah, Lelah, dan Keliyengan. Gejala lainnya termasuk wajah pucat, pusing, mata berkunang-kunang, dan kuku atau bibir tampak pucat.'
-    }
-  }
-
-  const materiAktif = dataMateri[selectedMateriId]
+  const daftarMateri = DAFTAR_MATERI
+  const materiAktif = DATA_MATERI[selectedMateriId]
 
   return (
     <div className="h-dvh w-dvw bg-[#780000] flex items-center justify-center p-3 sm:p-5 font-sans relative overflow-hidden select-none touch-none">
@@ -139,7 +61,7 @@ function MateriSection({ onBack }) {
 
           {/* GRID MENU LIST */}
           <div className={`w-full grid gap-2.5 sm:gap-3.5 items-center justify-center transition-all duration-500 ${
-            selectedMateriId ? 'grid-cols-1 max-h-[65vh] overflow-y-auto pr-1' : 'grid-cols-2 sm:grid-cols-3 max-h-[70vh]'
+            selectedMateriId ? 'grid-cols-1 max-h-[65vh] overflow-y-auto touch-auto pr-1' : 'grid-cols-2 sm:grid-cols-3 max-h-[70vh]'
           }`}>
             {daftarMateri.map((item) => (
               <div
@@ -200,50 +122,7 @@ function MateriSection({ onBack }) {
                 </h1>
 
                 {/* RENDERING KONTEN */}
-                {materiAktif.tipe === 'jurus_pencegahan' ? (
-                  <div className="space-y-3 text-[11px] sm:text-xs">
-                    {materiAktif.jurusList.map((jurus) => (
-                      <div key={jurus.nomor} className="bg-slate-50 border-l-4 border-[#003049] p-2.5 rounded-r-xl shadow-sm">
-                        <h2 className="font-extrabold text-[#780000] text-xs sm:text-xs mb-1">
-                          Jurus {jurus.nomor}: {jurus.judulJurus}
-                        </h2>
-                        <p className="text-slate-600 font-medium mb-1.5 leading-relaxed">
-                          {jurus.deskripsi}
-                        </p>
-
-                        {jurus.poin && (
-                          <ul className="space-y-1 pl-1.5">
-                            {jurus.poin.map((p, idx) => (
-                              <li key={idx} className="flex flex-col sm:flex-row gap-0.5 text-slate-700">
-                                <span className="font-bold text-[#003049] flex-shrink-0">• {p.label}:</span>
-                                {Array.isArray(p.detail) ? (
-                                  <ul className="pl-3 space-y-0.5 list-disc text-slate-600">
-                                    {p.detail.map((d, i) => (
-                                      <li key={i}>{d}</li>
-                                    ))}
-                                  </ul>
-                                ) : (
-                                  <span className="text-slate-600">{p.detail}</span>
-                                )}
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-
-                        {jurus.tips && (
-                          <div className="mt-1.5 bg-amber-50 border border-amber-200 text-amber-900 p-1.5 rounded-lg text-[10px] sm:text-[11px]">
-                            <span className="font-bold">💡 Tips: </span>
-                            {jurus.tips}
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="text-slate-700 text-xs sm:text-sm font-medium leading-relaxed text-justify space-y-2">
-                    <p>{materiAktif.isi}</p>
-                  </div>
-                )}
+                <MateriContentRenderer materi={materiAktif} />
 
               </div>
 
