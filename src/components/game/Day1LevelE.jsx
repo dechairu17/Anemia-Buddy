@@ -11,19 +11,19 @@ import bgUks from '../../assets/12. day 1 game E/background/12. background - uks
 import miskahThinkingImg from '../../assets/12. day 1 game E/aset/116.webp'
 import miskahHappyImg from '../../assets/12. day 1 game E/aset/117.webp'
 import miskahWorriedImg from '../../assets/12. day 1 game E/aset/118.webp'
-import ibuGuruImg from '../../assets/12. day 1 game E/aset/119.png'
+import ibuGuruImg from '../../assets/12. day 1 game E/aset/119.webp'
 
 // ASSET DIALOG ASLI DARI FOLDER 12. day 1 game E/aset
-import dialog1Img from '../../assets/12. day 1 game E/aset/dialog 1.PNG'
-import dialog2Img from '../../assets/12. day 1 game E/aset/dialog 2.PNG'
-import dialog3Img from '../../assets/12. day 1 game E/aset/dialog 3.PNG'
-import dialog4Img from '../../assets/12. day 1 game E/aset/dialog 4.PNG'
-import dialog5Img from '../../assets/12. day 1 game E/aset/dialog 5.PNG'
-import dialog6Img from '../../assets/12. day 1 game E/aset/dialog 6.PNG'
+import dialog1Img from '../../assets/12. day 1 game E/aset/dialog 1.webp'
+import dialog2Img from '../../assets/12. day 1 game E/aset/dialog 2.webp'
+import dialog3Img from '../../assets/12. day 1 game E/aset/dialog 3.webp'
+import dialog4Img from '../../assets/12. day 1 game E/aset/dialog 4.webp'
+import dialog5Img from '../../assets/12. day 1 game E/aset/dialog 5.webp'
+import dialog6Img from '../../assets/12. day 1 game E/aset/dialog 6.webp'
 
 // ASSET PROFIL SISWA
-import bgProfilPria from '../../assets/6/game home - profil pria_crop.png'
-import bgProfilWanita from '../../assets/6/game home - profil wanita_crop.png'
+import bgProfilPria from '../../assets/6/game home - profil pria_crop.webp'
+import bgProfilWanita from '../../assets/6/game home - profil wanita_crop.webp'
 
 export default function Day1LevelE({ onBack, onComplete, misiId = 'misi_h1_e' }) {
   // ALUR LANGKAH 1 s/d 8

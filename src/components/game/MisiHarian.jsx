@@ -2,15 +2,15 @@ import React, { useState, useEffect } from 'react'
 import { supabase } from '../../lib/supabase'
 
 // IMPORT ASSET MISI HARIAN
-import cardA from '../../assets/7/7. misi harian - A.png'
-import cardB from '../../assets/7/7. misi harian - B.png'
+import cardA from '../../assets/7/7. misi harian - A.webp'
+import cardB from '../../assets/7/7. misi harian - B.webp'
 import cardC from '../../assets/7/7. misi harian - C.png'
 import cardD from '../../assets/7/7. misi harian - D.png'
 import cardE from '../../assets/7/7. misi harian - E.png'
 
 // IMPORT ASSET PROFIL PRIA & WANITA (CROPPED TANPA PADDING TRANSPARAN)
-import bgProfilPria from '../../assets/6/game home - profil pria_crop.png'
-import bgProfilWanita from '../../assets/6/game home - profil wanita_crop.png'
+import bgProfilPria from '../../assets/6/game home - profil pria_crop.webp'
+import bgProfilWanita from '../../assets/6/game home - profil wanita_crop.webp'
 import { playSound } from '../../utils/audio'
 
 const ALL_MISSION_IDS = [

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { supabase } from '../../lib/supabase'
 
 import bgKuisSvg from '../../assets/5/5. kuis - background.webp'
-import imgTitleKuis from '../../assets/5/5. kuis - logo kuis.png'
+import imgTitleKuis from '../../assets/5/5. kuis - logo kuis.webp'
 
 function Kuis({ onBack, onStartQuiz }) {
   // Navigation State: 'main' | 'h1' | 'h2' | 'h1_pre' | 'h1_post' | 'h2_pre' | 'h2_post'

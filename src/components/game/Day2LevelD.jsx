@@ -3,7 +3,7 @@ import { supabase } from '../../lib/supabase'
 import { playSound } from '../../utils/audio'
 
 // ASET BACKGROUND
-import bgImg from '../../assets/16 day 2 D/background.png'
+import bgImg from '../../assets/16 day 2 D/background.webp'
 
 // ASET MONSTER DALAM BUBBLE (FASE 1: PECAHKAN MONSTER)
 import monster1Img from '../../assets/16 day 2 D/aset monster dan benteng/monster merah w_ bub.webp'
@@ -18,12 +18,12 @@ import bentengBiruImg from '../../assets/16 day 2 D/aset monster dan benteng/ben
 import bentengUnguImg from '../../assets/16 day 2 D/aset monster dan benteng/benteng ungu.webp'
 
 // ASET POPUP INFORMASI & AKHIR
-import popup263Img from '../../assets/16 day 2 D/pop up informasi/263.png'
-import popup264Img from '../../assets/16 day 2 D/pop up informasi/264.png'
-import popup265Img from '../../assets/16 day 2 D/pop up informasi/265.png'
-import popup266Img from '../../assets/16 day 2 D/pop up informasi/266.png'
-import popupKoinKurangImg from '../../assets/16 day 2 D/pop up informasi/koin tidak cukup.png'
-import popupTuntasImg from '../../assets/16 day 2 D/pop up informasi/tuntas.png'
+import popup263Img from '../../assets/16 day 2 D/pop up informasi/263.webp'
+import popup264Img from '../../assets/16 day 2 D/pop up informasi/264.webp'
+import popup265Img from '../../assets/16 day 2 D/pop up informasi/265.webp'
+import popup266Img from '../../assets/16 day 2 D/pop up informasi/266.webp'
+import popupKoinKurangImg from '../../assets/16 day 2 D/pop up informasi/koin tidak cukup.webp'
+import popupTuntasImg from '../../assets/16 day 2 D/pop up informasi/tuntas.webp'
 
 // KONFIGURASI 4 TITIK PEMBULUH DARAH (MONSTER & BENTENG)
 const TRACK_SPOTS = [

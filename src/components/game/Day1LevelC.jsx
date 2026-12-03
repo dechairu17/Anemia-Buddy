@@ -6,9 +6,9 @@ import bgTexture from '../../assets/9. day 1 level B/background 9.webp'
 import bgPapanUngu from '../../assets/9. day 1 level B/background papann ungu.png'
 import bannerMisiCrop from '../../assets/9. day 1 level B/misi_crop.png'
 import karakterSiswiCrop from '../../assets/9. day 1 level B/karakter_crop.webp'
-import berhasilTercatatCrop from '../../assets/9. day 1 level B/berhasil_tercatat_crop.png'
+import berhasilTercatatCrop from '../../assets/9. day 1 level B/berhasil_tercatat_crop.webp'
 import selanjutnyaCrop from '../../assets/9. day 1 level B/selanjutnya_crop.png'
-import tombolKlikImg from '../../assets/9. day 1 level B/tombol klik.png'
+import tombolKlikImg from '../../assets/9. day 1 level B/tombol klik.webp'
 
 // MODAL IMAGES (UNTUK POPUP DITEMUKAN)
 import mataModalImg from '../../assets/9. day 1 level B/mata pucat_modal.webp'

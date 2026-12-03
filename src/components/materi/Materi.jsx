@@ -1,10 +1,10 @@
 import React, { useState } from 'react'
 
 // IMPORT ASET GAMBAR MATERI
-import imgPengertian from '../../assets/3/3. materi - pengertian.png' 
+import imgPengertian from '../../assets/3/3. materi - pengertian.webp' 
 import imgPenyebab from '../../assets/3/3. materi - penyebab.png'   
-import imgGejala from '../../assets/3/3. materi - gejala.png'     
-import imgDampak from '../../assets/3/3. materi - dampak.png'     
+import imgGejala from '../../assets/3/3. materi - gejala.webp'     
+import imgDampak from '../../assets/3/3. materi - dampak.webp'     
 import imgPencegahan from '../../assets/3/3. materi - sumber makanan.webp' 
 
 function Materi({ onBack, onSelectMateri }) {

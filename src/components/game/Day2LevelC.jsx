@@ -6,8 +6,8 @@ import { playSound } from '../../utils/audio'
 import bgImg from '../../assets/15 day 2C/background 2c.webp'
 import lemariImg from '../../assets/15 day 2C/aset/lemari_crop.png'
 import omprengImg from '../../assets/15 day 2C/aset/ompreng_crop.webp'
-import arahan1Img from '../../assets/15 day 2C/aset/arahan/arahan_1_crop.png'
-import arahan2Img from '../../assets/15 day 2C/aset/arahan/arahan_2_crop.png'
+import arahan1Img from '../../assets/15 day 2C/aset/arahan/arahan_1_crop.webp'
+import arahan2Img from '../../assets/15 day 2C/aset/arahan/arahan_2_crop.webp'
 
 // ASET MAKANAN LEMARI KIRI
 import nasiImg from '../../assets/15 day 2C/aset/nasi.webp'
@@ -16,26 +16,26 @@ import jagungImg from '../../assets/15 day 2C/aset/jagung.webp'
 import nuggetImg from '../../assets/15 day 2C/aset/nugget.webp'
 import ayamImg from '../../assets/15 day 2C/aset/ayam .webp'
 import ususImg from '../../assets/15 day 2C/aset/usus.webp'
-import telurImg from '../../assets/15 day 2C/aset/telur.png'
+import telurImg from '../../assets/15 day 2C/aset/telur.webp'
 import dagingImg from '../../assets/15 day 2C/aset/daging.webp'
 import pepayaImg from '../../assets/15 day 2C/aset/pepaya.webp'
-import cabaiImg from '../../assets/15 day 2C/aset/cabai.png'
+import cabaiImg from '../../assets/15 day 2C/aset/cabai.webp'
 
 // ASET MAKANAN LEMARI KANAN
 import kacangMerahImg from '../../assets/15 day 2C/aset/kacang merah.webp'
-import coklatImg from '../../assets/15 day 2C/aset/coklat.png'
+import coklatImg from '../../assets/15 day 2C/aset/coklat.webp'
 import tempeImg from '../../assets/15 day 2C/aset/tempe.webp'
-import tahuImg from '../../assets/15 day 2C/aset/tahu.png'
+import tahuImg from '../../assets/15 day 2C/aset/tahu.webp'
 import brokoliImg from '../../assets/15 day 2C/aset/brokoli.webp'
 import wortelImg from '../../assets/15 day 2C/aset/wortel.webp'
 import bayamImg from '../../assets/15 day 2C/aset/bayam.webp'
-import kerupukImg from '../../assets/15 day 2C/aset/kerupuk.png'
+import kerupukImg from '../../assets/15 day 2C/aset/kerupuk.webp'
 import anggurImg from '../../assets/15 day 2C/aset/anggur.webp'
 import jerukImg from '../../assets/15 day 2C/aset/jeruk.webp'
 
 // ASET PROFIL
-import bgProfilPria from '../../assets/6/game home - profil pria.png'
-import bgProfilWanita from '../../assets/6/game home - profil wanita.png'
+import bgProfilPria from '../../assets/6/game home - profil pria.webp'
+import bgProfilWanita from '../../assets/6/game home - profil wanita.webp'
 
 // DATABASE MAKANAN DAN KATEGORINYA
 const FOOD_DATABASE = [

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { supabase } from '../../lib/supabase'
 
-import imgTitleKuis from '../../assets/5/5. kuis - logo kuis.png'
+import imgTitleKuis from '../../assets/5/5. kuis - logo kuis.webp'
 
 export default function QuizRunner({ category = 'h1_pretest_pengetahuan', onBack }) {
   const [questions, setQuestions] = useState([])

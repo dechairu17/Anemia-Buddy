@@ -2,16 +2,16 @@ import React, { useState, useEffect } from 'react'
 import { supabase } from '../../lib/supabase'
 
 // IMPORT ASET GAMBAR
-import bgMerah from '../../assets/6/6. game home - background merah.png'
-import jalanLevel from '../../assets/6/6. game home - jalan level.png'
+import bgMerah from '../../assets/6/6. game home - background merah.webp'
+import jalanLevel from '../../assets/6/6. game home - jalan level.webp'
 import titleLevel from '../../assets/6/6. game home - level.webp'
 import btnLevel1 from '../../assets/6/6. game home - level 1.webp'
 import btnLevel2 from '../../assets/6/6. game home - level 2.webp'
 import imgGembok from '../../assets/6/6. game home - gembok.webp'
 
 // Asset Profile Frame Pria & Wanita
-import bgProfilPria from '../../assets/6/game home - profil pria.png'
-import bgProfilWanita from '../../assets/6/game home - profil wanita.png'
+import bgProfilPria from '../../assets/6/game home - profil pria.webp'
+import bgProfilWanita from '../../assets/6/game home - profil wanita.webp'
 
 const ALL_MISSION_IDS = [
   'misi_h1_a', 'misi_h1_b', 'misi_h1_c', 'misi_h1_d', 'misi_h1_e',

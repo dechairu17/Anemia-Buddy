@@ -2,8 +2,8 @@ import React, { useState, useEffect, useRef } from 'react'
 import { supabase } from '../../lib/supabase'
 
 // IMPORT ASET GAMBAR
-import bgDay1A from '../../assets/8. day 1 level A/8 BACKGROUND .png'
-import cardBackImg from '../../assets/8. day 1 level A/46.png'
+import bgDay1A from '../../assets/8. day 1 level A/8 BACKGROUND .webp'
+import cardBackImg from '../../assets/8. day 1 level A/46.webp'
 import mascotImg from '../../assets/9. day 1 level B/karakter.webp'
 import { playSound } from '../../utils/audio'
 
@@ -90,15 +90,15 @@ function NotificationBell() {
 
 // 6 GAMBAR KARTU ISI (47 s/d 52)
 import card47 from '../../assets/8. day 1 level A/card_47.png'
-import card48 from '../../assets/8. day 1 level A/card_48.png'
+import card48 from '../../assets/8. day 1 level A/card_48.webp'
 import card49 from '../../assets/8. day 1 level A/card_49.png'
 import card50 from '../../assets/8. day 1 level A/card_50.png'
 import card51 from '../../assets/8. day 1 level A/card_51.png'
 import card52 from '../../assets/8. day 1 level A/card_52.png'
 
 // Asset Profile Frame Pria & Wanita
-import bgProfilPria from '../../assets/6/game home - profil pria.png'
-import bgProfilWanita from '../../assets/6/game home - profil wanita.png'
+import bgProfilPria from '../../assets/6/game home - profil pria.webp'
+import bgProfilWanita from '../../assets/6/game home - profil wanita.webp'
 
 // DEFINISI 3 PASANG KARTU EDUKASI ANEMIA (6 KARTU TOTAL)
 // Pasangan 1: Pengertian Anemia (47) <-> Definisi Anemia (48)

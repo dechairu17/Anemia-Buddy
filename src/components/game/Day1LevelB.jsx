@@ -13,8 +13,8 @@ import scene95 from '../../assets/9. day 1 level b BARU/95.webp'
 import scenePujian from '../../assets/9. day 1 level b BARU/8. pujian akhir.webp'
 
 // IMPORT PROFIL
-import bgProfilPria from '../../assets/6/game home - profil pria_crop.png'
-import bgProfilWanita from '../../assets/6/game home - profil wanita_crop.png'
+import bgProfilPria from '../../assets/6/game home - profil pria_crop.webp'
+import bgProfilWanita from '../../assets/6/game home - profil wanita_crop.webp'
 
 export default function Day1LevelB({ onBack, onComplete, misiId = 'misi_h1_b' }) {
   // ALUR LANGKAH CERITA INTERAKTIF (SESUAI MOCKUP 89 s/d 95 & PUJIAN)

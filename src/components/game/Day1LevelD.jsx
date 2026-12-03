@@ -3,8 +3,8 @@ import { supabase } from '../../lib/supabase'
 
 // IMPORT ASET RESMI PROYEK
 import mascotSiswi from '../../assets/9. day 1 level B/karakter.webp'
-import bgProfilPria from '../../assets/6/game home - profil pria_crop.png'
-import bgProfilWanita from '../../assets/6/game home - profil wanita_crop.png'
+import bgProfilPria from '../../assets/6/game home - profil pria_crop.webp'
+import bgProfilWanita from '../../assets/6/game home - profil wanita_crop.webp'
 import imgDarahO2 from '../../assets/5/5. kuis - darah & o2.webp'
 import imgSumberMakanan from '../../assets/3/3. materi - sumber makanan.webp'
 import imgPenyebab from '../../assets/3/3. materi - penyebab.png'
@@ -13,8 +13,8 @@ import imgPenyebab from '../../assets/3/3. materi - penyebab.png'
 import { playSound } from '../../utils/audio'
 
 // IMPORT ASET TONG SAMPAH FAKTA & MITOS
-import tongFaktaImg from '../../assets/8. day 1 level C/tong fakta.png'
-import tongMitosImg from '../../assets/8. day 1 level C/tong mitos.png'
+import tongFaktaImg from '../../assets/8. day 1 level C/tong fakta.webp'
+import tongMitosImg from '../../assets/8. day 1 level C/tong mitos.webp'
 
 // DATA KARTU LEVEL 1: EVALUASI FAKTA VS MITOS TANDA GEJALA
 const CARDS_LEVEL_1 = [
