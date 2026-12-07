@@ -75,8 +75,9 @@ export default function QuizRunner({ category = 'h1_pretest_pengetahuan', onBack
     let earnedPoint = 0
 
     if (isSikapQuiz) {
+      const scaleMax = currentQ.options?.length || 4
       const isFavorable = currentQ.correct_answer === 'favorable'
-      earnedPoint = isFavorable ? (5 - optionIndex) : (optionIndex + 1)
+      earnedPoint = isFavorable ? (scaleMax - optionIndex) : (optionIndex + 1)
     } else {
       earnedPoint = option === currentQ.correct_answer ? 10 : 0
     }
@@ -101,8 +102,8 @@ export default function QuizRunner({ category = 'h1_pretest_pengetahuan', onBack
       } else {
         let finalCalculatedScore = newScore
         if (isSikapQuiz) {
-          const maxPossibleScore = questions.length * 5
-          finalCalculatedScore = Math.round((newScore / maxPossibleScore) * 100)
+          const maxPossibleScore = questions.reduce((acc, q) => acc + (q.options?.length || 4), 0)
+          finalCalculatedScore = maxPossibleScore > 0 ? Math.round((newScore / maxPossibleScore) * 100) : 0
         }
         finishQuiz(finalCalculatedScore, updatedHistory)
       }
@@ -164,7 +165,8 @@ export default function QuizRunner({ category = 'h1_pretest_pengetahuan', onBack
   if (isFinished) {
     let calculatedFinalScore = totalScore
     if (isSikapQuiz) {
-      calculatedFinalScore = Math.round((totalScore / (questions.length * 5)) * 100)
+      const maxPossibleScore = questions.reduce((acc, q) => acc + (q.options?.length || 4), 0)
+      calculatedFinalScore = maxPossibleScore > 0 ? Math.round((totalScore / maxPossibleScore) * 100) : 0
     }
 
     return (
@@ -238,8 +240,8 @@ export default function QuizRunner({ category = 'h1_pretest_pengetahuan', onBack
         </div>
 
         {/* KOTAK PERTANYAAN */}
-        <div className="w-full bg-[#003049] text-white rounded-2xl px-4 py-3 text-center shadow-md mb-3 flex items-center justify-center min-h-[70px]">
-          <h2 className="text-[11px] sm:text-xs font-bold leading-relaxed">
+        <div className="w-full bg-[#003049] text-white rounded-2xl px-4 py-3 text-center shadow-md mb-3 flex items-center justify-center min-h-[70px] max-h-[34vh] overflow-y-auto touch-auto">
+          <h2 className="text-[11px] sm:text-xs font-bold leading-relaxed whitespace-pre-line">
             {currentQ?.question}
           </h2>
         </div>
