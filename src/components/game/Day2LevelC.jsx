@@ -1267,7 +1267,7 @@ export default function Day2LevelC({ misiId = 'misi_h2_c', onBack, onComplete })
                         isWrong ? 'text-rose-400' : 'text-emerald-400'
                       }`}
                     >
-                      {isWrong ? '0 PTS (Tanpa Gizi)' : 'Bergizi ✓'}
+                      {isWrong ? '0 PTS (Kurang zat besi)' : 'Bergizi ✓'}
                     </span>
                   </div>
                 )
