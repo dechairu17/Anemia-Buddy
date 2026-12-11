@@ -1,5 +1,10 @@
 import React, { useState, useEffect } from 'react'
 import { supabase } from '../../lib/supabase'
+import {
+  startOrGetQuizTimer,
+  getRemainingSeconds,
+  formatCountdown,
+} from '../../utils/timers'
 
 import bgKuisSvg from '../../assets/5/5. kuis - background.webp'
 import imgTitleKuis from '../../assets/5/5. kuis - logo kuis.webp'
@@ -19,12 +24,25 @@ function Kuis({ onBack, onStartQuiz }) {
   // User Completion History dari Supabase
   const [completedQuizzes, setCompletedQuizzes] = useState([])
   const [alertMessage, setAlertMessage] = useState('')
+  const [sessionRemainingSec, setSessionRemainingSec] = useState(null)
 
   const username = localStorage.getItem('anemia_username') || 'Siswa'
 
   useEffect(() => {
     checkStatus()
   }, [])
+
+  useEffect(() => {
+    if (!['h1_pre', 'h1_post', 'h2_pre', 'h2_post'].includes(menuStep)) {
+      setSessionRemainingSec(null)
+      return
+    }
+    const deadline = startOrGetQuizTimer(menuStep)
+    const update = () => setSessionRemainingSec(getRemainingSeconds(deadline))
+    update()
+    const timer = setInterval(update, 1000)
+    return () => clearInterval(timer)
+  }, [menuStep])
 
   const checkStatus = async () => {
     try {
@@ -77,6 +95,15 @@ function Kuis({ onBack, onStartQuiz }) {
     if (isCompleted(dbCategory)) {
       setAlertMessage('Kamu sudah pernah menyelesaikan kuis bagian ini!')
       return
+    }
+
+    if (['h1_pre', 'h1_post', 'h2_pre', 'h2_post'].includes(menuStep)) {
+      const deadline = startOrGetQuizTimer(menuStep)
+      if (getRemainingSeconds(deadline) <= 0) {
+        const label = menuStep.includes('pre') ? 'Pre-Test' : 'Post-Test'
+        setAlertMessage(`⏰ Waktu sesi ${label} (10 menit) telah habis!`)
+        return
+      }
     }
 
     onStartQuiz && onStartQuiz(dbCategory)
@@ -170,19 +197,21 @@ function Kuis({ onBack, onStartQuiz }) {
             <button 
               onClick={() => {
                 if (!locks.h1_pretest) { setAlertMessage('Pre-Test H1 belum dibuka oleh Admin'); return }
+                startOrGetQuizTimer('h1_pre')
                 setAlertMessage(''); setMenuStep('h1_pre')
               }}
               className={`w-full font-extrabold py-2.5 sm:py-3 px-4 rounded-2xl text-xs sm:text-sm tracking-widest cursor-pointer border shadow-md flex justify-between items-center transition-all active:scale-95 ${
                 !locks.h1_pretest ? 'bg-slate-400 text-slate-100 border-slate-300' : 'bg-[#609AB8] hover:bg-[#4d83a0] text-white border-white/20'
               }`}
             >
-              <span>PRE-UJI</span>
+              <span>PRE-TEST</span>
               {!locks.h1_pretest && <span className="text-[10px] bg-amber-600 text-white px-2.5 py-0.5 rounded-full font-bold">Terkunci</span>}
             </button>
 
             <button 
               onClick={() => {
                 if (!locks.h1_posttest) { setAlertMessage('Post-Test H1 belum dibuka oleh Admin'); return }
+                startOrGetQuizTimer('h1_post')
                 setAlertMessage(''); setMenuStep('h1_post')
               }}
               className={`w-full font-extrabold py-2.5 sm:py-3 px-4 rounded-2xl text-xs sm:text-sm tracking-widest cursor-pointer border shadow-md flex justify-between items-center transition-all active:scale-95 ${
@@ -207,19 +236,21 @@ function Kuis({ onBack, onStartQuiz }) {
             <button 
               onClick={() => {
                 if (!locks.h2_pretest) { setAlertMessage('Pre-Test H2 belum dibuka oleh Admin'); return }
+                startOrGetQuizTimer('h2_pre')
                 setAlertMessage(''); setMenuStep('h2_pre')
               }}
               className={`w-full font-extrabold py-2.5 sm:py-3 px-4 rounded-2xl text-xs sm:text-sm tracking-widest cursor-pointer border shadow-md flex justify-between items-center transition-all active:scale-95 ${
                 !locks.h2_pretest ? 'bg-slate-400 text-slate-100 border-slate-300' : 'bg-[#609AB8] hover:bg-[#4d83a0] text-white border-white/20'
               }`}
             >
-              <span>PRE-UJI</span>
+              <span>PRE-TEST</span>
               {!locks.h2_pretest && <span className="text-[10px] bg-amber-600 text-white px-2.5 py-0.5 rounded-full font-bold">Terkunci</span>}
             </button>
 
             <button 
               onClick={() => {
                 if (!locks.h2_posttest) { setAlertMessage('Post-Test H2 belum dibuka oleh Admin'); return }
+                startOrGetQuizTimer('h2_post')
                 setAlertMessage(''); setMenuStep('h2_post')
               }}
               className={`w-full font-extrabold py-2.5 sm:py-3 px-4 rounded-2xl text-xs sm:text-sm tracking-widest cursor-pointer border shadow-md flex justify-between items-center transition-all active:scale-95 ${
@@ -235,10 +266,24 @@ function Kuis({ onBack, onStartQuiz }) {
         {/* ---------------- LEVEL 3: PILIH PENGETAHUAN / SIKAP ---------------- */}
         {['h1_pre', 'h1_post', 'h2_pre', 'h2_post'].includes(menuStep) && (
           <div className="w-full flex flex-col gap-3 items-center">
-            <div className="bg-[#003049]/10 border border-[#003049]/20 px-3.5 py-1 rounded-full mb-1">
-              <h2 className="text-[#003049] text-[11px] sm:text-xs font-black uppercase tracking-widest text-center">
-                {menuStep.replace('_', ' ').toUpperCase()} - SUB KUIS
-              </h2>
+            <div className="flex flex-wrap items-center justify-center gap-1.5 mb-1">
+              <div className="bg-[#003049]/10 border border-[#003049]/20 px-3.5 py-1 rounded-full">
+                <h2 className="text-[#003049] text-[11px] sm:text-xs font-black uppercase tracking-widest text-center">
+                  {menuStep.replace('_', ' ').toUpperCase()} - SUB KUIS
+                </h2>
+              </div>
+              {sessionRemainingSec !== null && !(checkSubCompleted('pengetahuan') && checkSubCompleted('sikap')) && (
+                <div
+                  className={`px-3 py-1 rounded-full text-[11px] font-black border shadow-xs flex items-center gap-1 ${
+                    sessionRemainingSec <= 60
+                      ? 'bg-rose-600 text-white border-rose-300 animate-pulse'
+                      : 'bg-[#003049] text-amber-300 border-amber-400/50'
+                  }`}
+                >
+                  <span>⏱️</span>
+                  <span className="font-mono">{formatCountdown(sessionRemainingSec)}</span>
+                </div>
+              )}
             </div>
             
             {/* OPSI PENGETAHUAN */}

@@ -1,5 +1,11 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { supabase } from '../../lib/supabase'
+import {
+  getQuizSessionKeyFromCategory,
+  startOrGetQuizTimer,
+  getRemainingSeconds,
+  formatCountdown,
+} from '../../utils/timers'
 
 import imgTitleKuis from '../../assets/5/5. kuis - logo kuis.webp'
 
@@ -15,13 +21,69 @@ export default function QuizRunner({ category = 'h1_pretest_pengetahuan', onBack
   const [loading, setLoading] = useState(true)
   const [isFinished, setIsFinished] = useState(false)
   const [alreadyCompleted, setAlreadyCompleted] = useState(false)
+  const [timedOut, setTimedOut] = useState(false)
+  const [remainingSec, setRemainingSec] = useState(() =>
+    getRemainingSeconds(startOrGetQuizTimer(getQuizSessionKeyFromCategory(category)))
+  )
+
+  const hasSubmittedRef = useRef(false)
+  const latestQuizRef = useRef({
+    totalScore: 0,
+    userAnswersHistory: [],
+    questions: [],
+    loading: true,
+    isFinished: false,
+    alreadyCompleted: false,
+  })
 
   const username = localStorage.getItem('anemia_username') || 'Siswa'
   const isSikapQuiz = category.includes('sikap')
+  const sessionKey = getQuizSessionKeyFromCategory(category)
 
   useEffect(() => {
+    latestQuizRef.current = {
+      totalScore,
+      userAnswersHistory,
+      questions,
+      loading,
+      isFinished,
+      alreadyCompleted,
+    }
+  }, [totalScore, userAnswersHistory, questions, loading, isFinished, alreadyCompleted])
+
+  useEffect(() => {
+    hasSubmittedRef.current = false
+    setTimedOut(false)
     checkAndFetchData()
   }, [category])
+
+  useEffect(() => {
+    const deadline = startOrGetQuizTimer(sessionKey)
+    const tick = () => {
+      const rem = getRemainingSeconds(deadline)
+      setRemainingSec(rem)
+
+      const st = latestQuizRef.current
+      if (
+        rem <= 0 &&
+        !st.loading &&
+        !st.alreadyCompleted &&
+        !st.isFinished &&
+        !hasSubmittedRef.current
+      ) {
+        let finalScore = st.totalScore
+        if (isSikapQuiz) {
+          const maxPossible = st.questions.reduce((acc, q) => acc + (q.options?.length || 4), 0)
+          finalScore = maxPossible > 0 ? Math.round((st.totalScore / maxPossible) * 100) : 0
+        }
+        setTimedOut(true)
+        finishQuiz(finalScore, st.userAnswersHistory)
+      }
+    }
+    tick()
+    const timer = setInterval(tick, 1000)
+    return () => clearInterval(timer)
+  }, [sessionKey, isSikapQuiz])
 
   const checkAndFetchData = async () => {
     setLoading(true)
@@ -111,6 +173,8 @@ export default function QuizRunner({ category = 'h1_pretest_pengetahuan', onBack
   }
 
   const finishQuiz = async (finalScore, finalHistory) => {
+    if (hasSubmittedRef.current) return
+    hasSubmittedRef.current = true
     try {
       await supabase.from('quiz_results').insert([
         {
@@ -172,9 +236,15 @@ export default function QuizRunner({ category = 'h1_pretest_pengetahuan', onBack
     return (
       <div className="h-dvh w-dvw bg-[#FCF7ED] flex flex-col items-center justify-center font-sans relative overflow-hidden select-none touch-none p-4">
         <div className="bg-white rounded-3xl p-5 sm:p-6 max-w-xs w-full text-center shadow-xl border border-slate-100 flex flex-col items-center">
-          <h2 className="text-lg sm:text-xl font-black text-[#003049] mb-4 uppercase tracking-wide">
-            Kuis Selesai!
+          <h2 className="text-lg sm:text-xl font-black text-[#003049] mb-1 uppercase tracking-wide">
+            {timedOut ? '⏰ Waktu Habis!' : 'Kuis Selesai!'}
           </h2>
+          {timedOut && (
+            <p className="text-[11px] text-rose-600 font-bold mb-3">
+              Waktu 10 menit telah berakhir. Jawaban kamu otomatis tersimpan.
+            </p>
+          )}
+          {!timedOut && <div className="mb-3" />}
 
           <div className="bg-[#FCF7ED] border-2 border-[#609AB8] rounded-2xl p-4 w-full mb-5">
             <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider block mb-0.5">
@@ -215,6 +285,18 @@ export default function QuizRunner({ category = 'h1_pretest_pengetahuan', onBack
           <path strokeLinecap="round" strokeLinejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
         </svg>
       </button>
+
+      {/* TIMER HITUNG MUNDUR (10 MENIT PER PRE-TEST / POST-TEST) */}
+      <div
+        className={`absolute top-2 right-3 sm:top-3 sm:right-4 z-30 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-xs font-black border shadow-md ${
+          remainingSec <= 60
+            ? 'bg-rose-600 text-white border-rose-300 animate-pulse'
+            : 'bg-[#003049] text-amber-300 border-amber-400/50'
+        }`}
+      >
+        <span>⏱️</span>
+        <span className="font-mono tracking-wider">{formatCountdown(remainingSec)}</span>
+      </div>
 
       {/* CONTAINER UTAMA SOAL & JAWABAN */}
       <div className="w-full max-w-lg sm:max-w-xl flex flex-col items-center px-3 z-10 my-auto">

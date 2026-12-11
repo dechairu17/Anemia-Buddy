@@ -329,28 +329,11 @@ export default function Day1LevelD({ onBack, onComplete, misiId = 'misi_h1_d' })
       setLevel1Mistakes(prev => prev + 1)
       setEarnedScore(prev => Math.max(50, prev - 5))
 
-      // PENELITIAN: Tidak menampilkan peringatan atau penjelasan kartu salah di tengah tes.
-      // Langsung melanjutkan ke kartu berikutnya untuk menguji pengetahuan responden secara objektif.
-      setActiveStamp({
-        text: chosenType === 'fakta' ? 'FAKTA' : 'MITOS',
-        type: chosenType
+      // Tampilkan pop-up informasi agar user mengetahui alasannya dan memilih kembali kartu yang sama
+      setFeedbackModal({
+        card,
+        chosenType
       })
-      playSound('stamp')
-
-      if (chosenType === 'fakta') setFaktaCount(prev => prev + 1)
-      else setMitosCount(prev => prev + 1)
-
-      setTimeLeft(15)
-
-      setTimeout(() => {
-        setActiveStamp(null)
-        if (currentCardIndex + 1 >= deck.length) {
-          playSound('cring')
-          setPhase('level1_complete')
-        } else {
-          setCurrentCardIndex(prev => prev + 1)
-        }
-      }, 450)
     }
   }
 
@@ -850,7 +833,7 @@ export default function Day1LevelD({ onBack, onComplete, misiId = 'misi_h1_d' })
             <div className="w-full bg-teal-50 rounded-xl p-2 border border-teal-200 flex items-center justify-around my-1 text-[11px] sm:text-xs font-bold text-teal-950 flex-shrink-0">
               <div className="flex items-center gap-1.5">
                 <span className="text-base">👆</span>
-                <span>Bisa di-Drag &amp; Drop</span>
+                <span>Drag &amp; Drop</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="text-base">🎯</span>
@@ -1306,6 +1289,41 @@ export default function Day1LevelD({ onBack, onComplete, misiId = 'misi_h1_d' })
                 className="w-full py-1.5 sm:py-2 px-4 rounded-xl bg-gradient-to-r from-teal-500 via-emerald-500 to-teal-600 hover:from-teal-400 hover:to-emerald-400 text-white font-black text-[11px] sm:text-xs shadow-md active:scale-95 transition-all cursor-pointer border border-teal-300 flex items-center justify-center gap-1.5"
               >
                 <span>🔍 Validasi Susunan Alur Anemia</span>
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* -----------------------------------------------------------------------
+            MODAL INFORMASI JIKA PILIHAN FAKTA/MITOS SALAH (TAHAP 1)
+           ----------------------------------------------------------------------- */}
+        {feedbackModal && (
+          <div className="fixed inset-0 z-[100] bg-black/75 backdrop-blur-xs flex items-center justify-center p-3 overflow-y-auto overscroll-contain">
+            <div className="bg-white rounded-2xl p-4 sm:p-5 max-w-sm w-full shadow-2xl border-4 border-rose-500 text-center animate-scaleUp my-auto max-h-[92dvh] overflow-y-auto custom-scrollbar">
+              <div className="w-11 h-11 rounded-full bg-rose-100 border-2 border-rose-400 flex items-center justify-center text-xl mx-auto mb-2 text-rose-600 font-bold">
+                ⚠️
+              </div>
+              <h3 className="text-rose-700 font-black text-sm sm:text-base mb-1">
+                Pilihan Kurang Tepat! (-5 PTS)
+              </h3>
+              <p className="text-slate-700 text-[11px] font-bold bg-slate-100 rounded-xl px-3 py-1.5 mb-2 leading-snug">
+                &ldquo;{feedbackModal.card?.text}&rdquo;
+              </p>
+              <div className="bg-amber-50 border border-amber-300 rounded-xl p-2.5 text-left text-[11px] sm:text-xs text-slate-700 leading-relaxed mb-3">
+                <span className="font-black text-amber-900 block mb-0.5">💡 Informasi:</span>
+                {feedbackModal.card?.explanation}
+              </div>
+              <p className="text-[11px] font-bold text-slate-600 mb-2">
+                Silakan pilih kembali ke kotak yang benar!
+              </p>
+              <button
+                onClick={() => {
+                  playSound('click')
+                  dismissFeedbackModal()
+                }}
+                className="w-full py-2.5 bg-[#003049] hover:bg-[#002233] text-white font-black text-xs rounded-xl shadow cursor-pointer active:scale-95 transition-all"
+              >
+                Pilih Kembali
               </button>
             </div>
           </div>

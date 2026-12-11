@@ -1,6 +1,8 @@
 import { useState, lazy, Suspense } from 'react'
 import Login from './components/auth/Login'
 import Home from './components/home/Home'
+import DayTimerHUD from './components/game/DayTimerHUD'
+import { startOrGetDayTimer } from './utils/timers'
 
 const MateriSection = lazy(() => import('./components/materi/MateriSection'))
 const Kuis = lazy(() => import('./components/kuis/Kuis'))
@@ -31,8 +33,31 @@ function App() {
   const [selectedGameLevel, setSelectedGameLevel] = useState(null)
   const [selectedMisiData, setSelectedMisiData] = useState(null)
 
+  const activeDayTimerLevel =
+    currentPage === 'game_level_1' || currentPage.startsWith('day1_level_') || currentPage === 'game_3' || currentPage === 'game_4'
+      ? 1
+      : currentPage === 'game_level_2' || currentPage.startsWith('day2_level_')
+        ? 2
+        : null
+
+  const activeMissionKey = currentPage.startsWith('day1_level_') || currentPage.startsWith('day2_level_')
+    ? currentPage.slice(-1)
+    : currentPage === 'game_3'
+      ? 'c'
+      : currentPage === 'game_4'
+        ? 'd'
+        : null
+
   return (
     <div className="w-dvw h-dvh overflow-hidden">
+      {activeDayTimerLevel && (
+        <DayTimerHUD
+          dayLevel={activeDayTimerLevel}
+          isPlayingGame={Boolean(activeMissionKey)}
+          currentMissionKey={activeMissionKey}
+          onExitToMenu={() => setCurrentPage(activeDayTimerLevel === 1 ? 'game_level_1' : 'game_level_2')}
+        />
+      )}
       <Suspense
         fallback={
           <div className="w-full h-full bg-[#1a0508] flex flex-col items-center justify-center text-amber-300 gap-2">
@@ -112,6 +137,7 @@ function App() {
         <GameHome 
           onBack={() => setCurrentPage('home')}
           onSelectLevel={(levelNum) => {
+            startOrGetDayTimer(levelNum)
             setSelectedGameLevel(levelNum)
             setCurrentPage(`game_level_${levelNum}`)
           }}
@@ -125,7 +151,10 @@ function App() {
         <MisiHarian 
           level={1}
           onBack={() => setCurrentPage('game')}
-          onGoToLevel2={() => setCurrentPage('game_level_2')}
+          onGoToLevel2={() => {
+            startOrGetDayTimer(2)
+            setCurrentPage('game_level_2')
+          }}
           onSelectMisi={(misiData) => {
             setSelectedMisiData(misiData)
             console.log('Misi terpilih Level 1:', misiData)

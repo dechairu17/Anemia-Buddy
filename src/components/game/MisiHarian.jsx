@@ -12,6 +12,11 @@ import cardE from '../../assets/7/7. misi harian - E.png'
 import bgProfilPria from '../../assets/6/game home - profil pria_crop.webp'
 import bgProfilWanita from '../../assets/6/game home - profil wanita_crop.webp'
 import { playSound } from '../../utils/audio'
+import {
+  startOrGetDayTimer,
+  getRemainingSeconds,
+  areAllDayMissionsCompleted,
+} from '../../utils/timers'
 
 const ALL_MISSION_IDS = [
   'misi_h1_a', 'misi_h1_b', 'misi_h1_c', 'misi_h1_d', 'misi_h1_e',
@@ -211,6 +216,13 @@ function MisiHarian({ level = 1, onBack, onSelectMisi, onGoToLevel2, onGoToLevel
         taskData: task,
         isReplay: true
       })
+      return
+    }
+
+    // Kasus 4: Misi terbuka -> cek batas waktu 15 menit per hari sebelum masuk game
+    if (!areAllDayMissionsCompleted(level) && getRemainingSeconds(startOrGetDayTimer(level)) <= 0) {
+      playSound('wrong')
+      showToast(`⏰ Waktu bermain Hari ${level} (15 menit) sudah habis!`)
       return
     }
 

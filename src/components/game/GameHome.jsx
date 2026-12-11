@@ -1,5 +1,12 @@
 import React, { useState, useEffect } from 'react'
 import { supabase } from '../../lib/supabase'
+import {
+  startOrGetDayTimer,
+  getDayTimerDeadline,
+  getRemainingSeconds,
+  formatCountdown,
+  areAllDayMissionsCompleted,
+} from '../../utils/timers'
 
 // IMPORT ASET GAMBAR
 import bgMerah from '../../assets/6/6. game home - background merah.webp'
@@ -38,9 +45,24 @@ function GameHome({ onBack, onSelectLevel }) {
     }, 0)
   })
   const [alertMessage, setAlertMessage] = useState('')
+  const [day1Sec, setDay1Sec] = useState(() => {
+    const dl = getDayTimerDeadline(1)
+    return dl ? getRemainingSeconds(dl) : null
+  })
+  const [day2Sec, setDay2Sec] = useState(() => {
+    const dl = getDayTimerDeadline(2)
+    return dl ? getRemainingSeconds(dl) : null
+  })
 
   useEffect(() => {
     loadGameHomeData()
+    const tick = setInterval(() => {
+      const dl1 = getDayTimerDeadline(1)
+      const dl2 = getDayTimerDeadline(2)
+      setDay1Sec(dl1 ? getRemainingSeconds(dl1) : null)
+      setDay2Sec(dl2 ? getRemainingSeconds(dl2) : null)
+    }, 1000)
+    return () => clearInterval(tick)
   }, [])
 
   const loadGameHomeData = async () => {
@@ -96,6 +118,7 @@ function GameHome({ onBack, onSelectLevel }) {
       setTimeout(() => setAlertMessage(''), 3000)
       return
     }
+    startOrGetDayTimer(levelNum)
     onSelectLevel && onSelectLevel(levelNum)
   }
 
@@ -167,7 +190,7 @@ function GameHome({ onBack, onSelectLevel }) {
         />
 
         {/* ================= LEVEL 1 (DI UJUNG JALAN KIRI) ================= */}
-        <div className="absolute left-[20%] sm:left-[24%] top-[23%] sm:top-[20%] z-20 -translate-x-1/2 -translate-y-1/2">
+        <div className="absolute left-[20%] sm:left-[24%] top-[23%] sm:top-[20%] z-20 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
           <button
             onClick={() => handleLevelSelect(1)}
             className="group relative cursor-pointer transition-transform hover:scale-110 active:scale-95 focus:outline-none"
@@ -178,10 +201,21 @@ function GameHome({ onBack, onSelectLevel }) {
               className="w-24 sm:w-32 md:w-36 object-contain pointer-events-none drop-shadow-xl"
             />
           </button>
+          {day1Sec !== null && (
+            <span className={`mt-1 px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-black shadow border ${
+              areAllDayMissionsCompleted(1)
+                ? 'bg-emerald-600 text-white border-emerald-300'
+                : day1Sec <= 0
+                  ? 'bg-rose-700 text-white border-rose-300'
+                  : 'bg-[#001E30]/90 text-amber-300 border-amber-400/70'
+            }`}>
+              ⏱️ {areAllDayMissionsCompleted(1) ? 'Tuntas' : day1Sec <= 0 ? 'Habis' : formatCountdown(day1Sec)}
+            </span>
+          )}
         </div>
 
         {/* ================= LEVEL 2 (DI UJUNG JALAN KANAN) ================= */}
-        <div className="absolute right-[20%] sm:right-[24%] top-[23%] sm:top-[20%] z-20 translate-x-1/2 -translate-y-1/2">
+        <div className="absolute right-[20%] sm:right-[24%] top-[23%] sm:top-[20%] z-20 translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
           <button
             onClick={() => handleLevelSelect(2)}
             className={`group relative transition-transform focus:outline-none ${
@@ -205,6 +239,17 @@ function GameHome({ onBack, onSelectLevel }) {
               </div>
             )}
           </button>
+          {isLevel2Unlocked && day2Sec !== null && (
+            <span className={`mt-1 px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-black shadow border ${
+              areAllDayMissionsCompleted(2)
+                ? 'bg-emerald-600 text-white border-emerald-300'
+                : day2Sec <= 0
+                  ? 'bg-rose-700 text-white border-rose-300'
+                  : 'bg-[#001E30]/90 text-amber-300 border-amber-400/70'
+            }`}>
+              ⏱️ {areAllDayMissionsCompleted(2) ? 'Tuntas' : day2Sec <= 0 ? 'Habis' : formatCountdown(day2Sec)}
+            </span>
+          )}
         </div>
 
       </div>
