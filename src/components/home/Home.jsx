@@ -4,6 +4,7 @@ import {
   getMateriTimerDeadline,
   getRemainingSeconds,
   formatCountdown,
+  syncTimerResetsFromSupabase,
 } from '../../utils/timers'
 
 // IMPORT ASET GAMBAR
@@ -19,16 +20,24 @@ function Home({ onNavigate, onLogout }) {
   const [alertMessage, setAlertMessage] = useState('')
 
   useEffect(() => {
-    const tick = setInterval(() => {
+    const refreshMateri = () => {
       const dl = getMateriTimerDeadline()
       setMateriSec(dl ? getRemainingSeconds(dl) : null)
-    }, 1000)
+    }
+    syncTimerResetsFromSupabase().then(refreshMateri)
+    const tick = setInterval(refreshMateri, 1000)
     return () => clearInterval(tick)
   }, [])
 
-  const handleOpenMateri = () => {
-    const deadline = startOrGetMateriTimer()
-    const rem = getRemainingSeconds(deadline)
+  const handleOpenMateri = async () => {
+    let deadline = startOrGetMateriTimer()
+    let rem = getRemainingSeconds(deadline)
+    if (rem <= 0) {
+      await syncTimerResetsFromSupabase()
+      deadline = startOrGetMateriTimer()
+      rem = getRemainingSeconds(deadline)
+      setMateriSec(rem)
+    }
     if (rem <= 0) {
       setAlertMessage('⏰ Waktu akses Materi (15 menit) telah habis!')
       setTimeout(() => setAlertMessage(''), 3000)

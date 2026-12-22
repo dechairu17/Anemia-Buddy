@@ -4,6 +4,7 @@ import {
   startOrGetQuizTimer,
   getRemainingSeconds,
   formatCountdown,
+  applyTimerResetsFromSetting,
 } from '../../utils/timers'
 
 import bgKuisSvg from '../../assets/5/5. kuis - background.webp'
@@ -46,7 +47,7 @@ function Kuis({ onBack, onStartQuiz }) {
 
   const checkStatus = async () => {
     try {
-      // 1. Ambil Sakelar Penguncian dari app_settings
+      // 1. Ambil Sakelar Penguncian & Timer Resets dari app_settings
       const { data: config } = await supabase.from('app_settings').select('key, value')
       if (config) {
         const lockObj = {}
@@ -54,6 +55,8 @@ function Kuis({ onBack, onStartQuiz }) {
           if (item.key.endsWith('_enabled')) {
             const cleanKey = item.key.replace('_enabled', '')
             lockObj[cleanKey] = item.value === true || item.value === 'true'
+          } else if (item.key === 'timer_resets') {
+            applyTimerResetsFromSetting(item.value)
           }
         })
         setLocks(prev => ({ ...prev, ...lockObj }))

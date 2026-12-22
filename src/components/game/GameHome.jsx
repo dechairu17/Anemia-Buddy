@@ -6,6 +6,7 @@ import {
   getRemainingSeconds,
   formatCountdown,
   areAllDayMissionsCompleted,
+  applyTimerResetsFromSetting,
 } from '../../utils/timers'
 
 // IMPORT ASET GAMBAR
@@ -68,16 +69,26 @@ function GameHome({ onBack, onSelectLevel }) {
   const loadGameHomeData = async () => {
     try {
       // JALANKAN SEMUA QUERY PARALEL AGAR TIDAK DELAY
-      const [{ data: config }, { data: userData }, { data: scoreData, error: scoreError }] = await Promise.all([
-        supabase.from('app_settings').select('value').eq('key', 'h2_game_enabled').maybeSingle(),
+      const [{ data: configRows }, { data: userData }, { data: scoreData, error: scoreError }] = await Promise.all([
+        supabase.from('app_settings').select('key, value').in('key', ['h2_game_enabled', 'timer_resets']),
         supabase.from('game_users').select('username, gender').ilike('username', username).maybeSingle(),
         supabase.from('game_scores').select('kategori_game, skor').ilike('username', username)
       ])
 
       localStorage.setItem('anemia_cache_owner', (userData?.username || username).trim().toLowerCase())
 
-      if (config) {
-        const unlocked = config.value === true || config.value === 'true'
+      const h2Row = configRows?.find(r => r.key === 'h2_game_enabled')
+      const resetRow = configRows?.find(r => r.key === 'timer_resets')
+      if (resetRow?.value) {
+        applyTimerResetsFromSetting(resetRow.value)
+        const dl1 = getDayTimerDeadline(1)
+        const dl2 = getDayTimerDeadline(2)
+        setDay1Sec(dl1 ? getRemainingSeconds(dl1) : null)
+        setDay2Sec(dl2 ? getRemainingSeconds(dl2) : null)
+      }
+
+      if (h2Row) {
+        const unlocked = h2Row.value === true || h2Row.value === 'true'
         setIsLevel2Unlocked(unlocked)
         localStorage.setItem('h2_game_enabled_cache', unlocked ? 'true' : 'false')
       }

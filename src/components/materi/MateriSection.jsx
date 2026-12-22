@@ -5,6 +5,7 @@ import {
   startOrGetMateriTimer,
   getRemainingSeconds,
   formatCountdown,
+  syncTimerResetsFromSupabase,
 } from '../../utils/timers'
 
 function MateriSection({ onBack }) {
@@ -15,9 +16,15 @@ function MateriSection({ onBack }) {
   )
 
   useEffect(() => {
-    const deadline = startOrGetMateriTimer()
-    const update = () => setRemainingSec(getRemainingSeconds(deadline))
+    let activeDeadline = startOrGetMateriTimer()
+    const update = () => setRemainingSec(getRemainingSeconds(activeDeadline))
     update()
+    syncTimerResetsFromSupabase().then((changed) => {
+      if (changed) {
+        activeDeadline = startOrGetMateriTimer()
+        update()
+      }
+    })
     const timer = setInterval(update, 1000)
     return () => clearInterval(timer)
   }, [])

@@ -5,6 +5,7 @@ import {
   startOrGetQuizTimer,
   getRemainingSeconds,
   formatCountdown,
+  syncTimerResetsFromSupabase,
 } from '../../utils/timers'
 
 import imgTitleKuis from '../../assets/5/5. kuis - logo kuis.webp'
@@ -58,7 +59,7 @@ export default function QuizRunner({ category = 'h1_pretest_pengetahuan', onBack
   }, [category])
 
   useEffect(() => {
-    const deadline = startOrGetQuizTimer(sessionKey)
+    let deadline = startOrGetQuizTimer(sessionKey)
     const tick = () => {
       const rem = getRemainingSeconds(deadline)
       setRemainingSec(rem)
@@ -69,6 +70,7 @@ export default function QuizRunner({ category = 'h1_pretest_pengetahuan', onBack
         !st.loading &&
         !st.alreadyCompleted &&
         !st.isFinished &&
+        st.questions.length > 0 &&
         !hasSubmittedRef.current
       ) {
         let finalScore = st.totalScore
@@ -81,6 +83,12 @@ export default function QuizRunner({ category = 'h1_pretest_pengetahuan', onBack
       }
     }
     tick()
+    syncTimerResetsFromSupabase().then((changed) => {
+      if (changed) {
+        deadline = startOrGetQuizTimer(sessionKey)
+        tick()
+      }
+    })
     const timer = setInterval(tick, 1000)
     return () => clearInterval(timer)
   }, [sessionKey, isSikapQuiz])
@@ -94,6 +102,8 @@ export default function QuizRunner({ category = 'h1_pretest_pengetahuan', onBack
     setIsFinished(false)
 
     try {
+      await syncTimerResetsFromSupabase()
+      startOrGetQuizTimer(sessionKey)
       const { data: existingResult, error: checkError } = await supabase
         .from('quiz_results')
         .select('id')

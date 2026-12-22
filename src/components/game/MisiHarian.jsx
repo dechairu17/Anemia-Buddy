@@ -16,6 +16,7 @@ import {
   startOrGetDayTimer,
   getRemainingSeconds,
   areAllDayMissionsCompleted,
+  applyTimerResetsFromSetting,
 } from '../../utils/timers'
 
 const ALL_MISSION_IDS = [
@@ -70,14 +71,20 @@ function MisiHarian({ level = 1, onBack, onSelectMisi, onGoToLevel2, onGoToLevel
   const loadUserData = async () => {
     try {
       // JALANKAN SEMUA QUERY SUPABASE SECARA PARALEL (CEPAT TANPA MENUNGGU BERURUTAN)
-      const [{ data: config }, { data: userData }, { data: scoreData, error: scoreError }] = await Promise.all([
-        supabase.from('app_settings').select('value').eq('key', 'h2_game_enabled').maybeSingle(),
+      const [{ data: configRows }, { data: userData }, { data: scoreData, error: scoreError }] = await Promise.all([
+        supabase.from('app_settings').select('key, value').in('key', ['h2_game_enabled', 'timer_resets']),
         supabase.from('game_users').select('username, gender').ilike('username', username).maybeSingle(),
         supabase.from('game_scores').select('kategori_game, skor').ilike('username', username)
       ])
 
-      const adminUnlocked = config ? (config.value === true || config.value === 'true') : false
-      if (config) {
+      const h2Row = configRows?.find(r => r.key === 'h2_game_enabled')
+      const resetRow = configRows?.find(r => r.key === 'timer_resets')
+      if (resetRow?.value) {
+        applyTimerResetsFromSetting(resetRow.value)
+      }
+
+      const adminUnlocked = h2Row ? (h2Row.value === true || h2Row.value === 'true') : false
+      if (h2Row) {
         setIsAdminLevel2Unlocked(adminUnlocked)
         localStorage.setItem('h2_game_enabled_cache', adminUnlocked ? 'true' : 'false')
       }

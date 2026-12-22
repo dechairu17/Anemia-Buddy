@@ -4,6 +4,7 @@ import {
   getRemainingSeconds,
   formatCountdown,
   areAllDayMissionsCompleted,
+  syncTimerResetsFromSupabase,
 } from '../../utils/timers'
 
 /**
@@ -18,12 +19,18 @@ export default function DayTimerHUD({ dayLevel, isPlayingGame, currentMissionKey
   const [allDone, setAllDone] = useState(() => areAllDayMissionsCompleted(dayLevel))
 
   useEffect(() => {
-    const deadline = startOrGetDayTimer(dayLevel)
+    let activeDeadline = startOrGetDayTimer(dayLevel)
     const update = () => {
-      setRemainingSec(getRemainingSeconds(deadline))
+      setRemainingSec(getRemainingSeconds(activeDeadline))
       setAllDone(areAllDayMissionsCompleted(dayLevel))
     }
     update()
+    syncTimerResetsFromSupabase().then((changed) => {
+      if (changed) {
+        activeDeadline = startOrGetDayTimer(dayLevel)
+        update()
+      }
+    })
     const timer = setInterval(update, 1000)
     return () => clearInterval(timer)
   }, [dayLevel])

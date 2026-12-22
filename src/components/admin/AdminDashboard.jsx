@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { supabase } from '../../lib/supabase'
+import { triggerRemoteTimerReset } from '../../utils/timers'
 
 function AdminDashboard({ onLogout }) {
   const [activeTab, setActiveTab] = useState('locks') // 'locks' | 'rekap_kuis' | 'rekap_game'
@@ -13,6 +14,10 @@ function AdminDashboard({ onLogout }) {
   
   const [quizResults, setQuizResults] = useState([])
   const [gameScores, setGameScores] = useState([])
+  const [studentList, setStudentList] = useState([])
+  const [resetTargetUser, setResetTargetUser] = useState('all')
+  const [resetStatusMsg, setResetStatusMsg] = useState('')
+  const [isResettingTimer, setIsResettingTimer] = useState(false)
   const [loading, setLoading] = useState(true)
 
   // Filter Kuis
@@ -51,6 +56,16 @@ function AdminDashboard({ onLogout }) {
         .order('created_at', { ascending: false })
       if (gameData) setGameScores(gameData)
 
+      // 4. Fetch Daftar Akun Siswa (untuk opsi reset per siswa / semua siswa)
+      const { data: usersData } = await supabase
+        .from('game_users')
+        .select('username, role')
+        .neq('role', 'admin')
+        .order('username', { ascending: true })
+      if (usersData) {
+        setStudentList(usersData.map(u => u.username).filter(Boolean))
+      }
+
     } catch (err) {
       console.error('Error fetching admin data:', err.message)
     } finally {
@@ -69,6 +84,22 @@ function AdminDashboard({ onLogout }) {
         .upsert({ key: key, value: JSON.stringify(newValue) })
     } catch (err) {
       console.error(`Gagal mengubah status ${key}:`, err.message)
+    }
+  }
+
+  // RESET TIMER (GLOBAL SEMUA SISWA ATAU PER SISWA)
+  const handleResetTimer = async (scope, label) => {
+    setIsResettingTimer(true)
+    setResetStatusMsg('')
+    try {
+      await triggerRemoteTimerReset(resetTargetUser, scope)
+      const targetLabel = resetTargetUser === 'all' ? 'SEMUA SISWA' : `siswa "${resetTargetUser}"`
+      setResetStatusMsg(`✅ ${label} berhasil direset untuk ${targetLabel}!`)
+    } catch (err) {
+      console.error('Gagal reset timer:', err.message)
+      setResetStatusMsg(`❌ Gagal mereset timer: ${err.message}`)
+    } finally {
+      setIsResettingTimer(false)
     }
   }
 
@@ -276,6 +307,79 @@ function AdminDashboard({ onLogout }) {
                   {locks.h2_game_enabled ? 'KUNCI' : 'BUKA'}
                 </button>
               </div>
+            </div>
+          </div>
+
+          {/* KONTROL RESET TIMER (UNTUK TESTING / RESET AKSES WAKTU) */}
+          <div className="md:col-span-3 bg-slate-800 border border-amber-500/40 p-5 rounded-2xl">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 mb-4 border-b border-slate-700">
+              <div>
+                <h2 className="font-extrabold text-base text-amber-400">
+                  ⏱️ RESET TIMER (MATERI, KUIS &amp; GAME)
+                </h2>
+                <p className="text-[11px] text-slate-400 mt-0.5">
+                  Bisa reset sekaligus untuk semua HP siswa atau pilih 1 siswa tertentu.
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <label className="text-xs font-bold text-slate-300">Target:</label>
+                <select
+                  value={resetTargetUser}
+                  onChange={(e) => setResetTargetUser(e.target.value)}
+                  className="bg-slate-700 text-white text-xs px-3 py-1.5 rounded-lg border border-slate-600 font-bold"
+                >
+                  <option value="all">🌐 Semua Siswa (Global)</option>
+                  {studentList.map((u) => (
+                    <option key={u} value={u}>
+                      👤 {u}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            {resetStatusMsg && (
+              <div className="mb-3 px-3 py-2 rounded-xl bg-slate-900/90 border border-amber-400/50 text-xs font-bold text-amber-300">
+                {resetStatusMsg}
+              </div>
+            )}
+
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+              <button
+                disabled={isResettingTimer}
+                onClick={() => handleResetTimer('all', 'Semua Timer')}
+                className="px-3 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white font-black text-xs shadow cursor-pointer transition active:scale-95"
+              >
+                🔄 Reset Semua
+              </button>
+              <button
+                disabled={isResettingTimer}
+                onClick={() => handleResetTimer('materi', 'Timer Materi (15m)')}
+                className="px-3 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 disabled:opacity-50 text-white font-bold text-xs shadow cursor-pointer transition active:scale-95"
+              >
+                📖 Materi (15m)
+              </button>
+              <button
+                disabled={isResettingTimer}
+                onClick={() => handleResetTimer('day1', 'Timer Game Hari 1 (15m)')}
+                className="px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-bold text-xs shadow cursor-pointer transition active:scale-95"
+              >
+                🎮 Game H1 (15m)
+              </button>
+              <button
+                disabled={isResettingTimer}
+                onClick={() => handleResetTimer('day2', 'Timer Game Hari 2 (15m)')}
+                className="px-3 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 disabled:opacity-50 text-white font-bold text-xs shadow cursor-pointer transition active:scale-95"
+              >
+                🎮 Game H2 (15m)
+              </button>
+              <button
+                disabled={isResettingTimer}
+                onClick={() => handleResetTimer('quiz', 'Timer Pre/Post-Test (10m)')}
+                className="px-3 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 disabled:opacity-50 text-white font-bold text-xs shadow cursor-pointer transition active:scale-95 col-span-2 sm:col-span-1"
+              >
+                📝 Kuis (10m)
+              </button>
             </div>
           </div>
 
