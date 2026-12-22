@@ -1,10 +1,29 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { DAFTAR_MATERI, DATA_MATERI } from './materiData'
 import MateriContentRenderer from './MateriContentRenderer'
+import {
+  startOrGetMateriTimer,
+  getRemainingSeconds,
+  formatCountdown,
+} from '../../utils/timers'
 
 function MateriSection({ onBack }) {
   // State materi aktif (null jika belum ada yang dipilih)
   const [selectedMateriId, setSelectedMateriId] = useState(null)
+  const [remainingSec, setRemainingSec] = useState(() =>
+    getRemainingSeconds(startOrGetMateriTimer())
+  )
+
+  useEffect(() => {
+    const deadline = startOrGetMateriTimer()
+    const update = () => setRemainingSec(getRemainingSeconds(deadline))
+    update()
+    const timer = setInterval(update, 1000)
+    return () => clearInterval(timer)
+  }, [])
+
+  const isExpired = remainingSec <= 0
+  const isLowTime = remainingSec > 0 && remainingSec <= 120
 
   const daftarMateri = DAFTAR_MATERI
   const materiAktif = DATA_MATERI[selectedMateriId]
@@ -28,6 +47,25 @@ function MateriSection({ onBack }) {
           <path strokeLinecap="round" strokeLinejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
         </svg>
       </button>
+
+      {/* TIMER AKSES MATERI (15 MENIT) */}
+      <div className="absolute top-3 right-4 sm:top-4 sm:right-5 z-30 select-none pointer-events-none">
+        <div
+          className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] sm:text-xs font-black border shadow-md backdrop-blur-md ${
+            isExpired
+              ? 'bg-rose-900 border-rose-300 text-white'
+              : isLowTime
+                ? 'bg-rose-600 border-rose-200 text-white animate-pulse'
+                : 'bg-[#003049]/90 border-amber-400/70 text-amber-200'
+          }`}
+        >
+          <span>⏱️</span>
+          <span>Materi:</span>
+          <span className="font-mono tracking-wider">
+            {isExpired ? '00:00' : formatCountdown(remainingSec)}
+          </span>
+        </div>
+      </div>
 
       {/* CONTAINER LAYOUT BERJALAN DENGAN TRANSISI EFEK SLIDE & ZOOM */}
       <div className="w-full max-w-6xl flex items-center justify-center gap-4 sm:gap-6 z-10 my-auto h-[85vh]">
@@ -131,6 +169,29 @@ function MateriSection({ onBack }) {
         )}
 
       </div>
+
+      {/* MODAL WAKTU AKSES MATERI HABIS */}
+      {isExpired && (
+        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl p-5 sm:p-6 max-w-sm w-full text-center shadow-2xl border-4 border-rose-500 flex flex-col items-center animate-scaleUp">
+            <div className="w-12 h-12 rounded-full bg-rose-100 border-2 border-rose-400 text-rose-600 flex items-center justify-center text-2xl mb-2">
+              ⏰
+            </div>
+            <h2 className="text-rose-700 font-black text-base sm:text-lg mb-1">
+              Waktu Akses Materi Habis!
+            </h2>
+            <p className="text-slate-600 text-xs mb-4 leading-relaxed">
+              Batas waktu <strong>15 menit</strong> untuk membaca materi pembelajaran telah berakhir.
+            </p>
+            <button
+              onClick={() => onBack && onBack()}
+              className="w-full py-2.5 px-5 rounded-full bg-[#003049] hover:bg-[#002233] text-white font-black text-xs uppercase tracking-wider shadow-lg active:scale-95 transition cursor-pointer"
+            >
+              Kembali ke Menu Utama
+            </button>
+          </div>
+        </div>
+      )}
 
     </div>
   )

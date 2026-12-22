@@ -1,5 +1,6 @@
 import imgPengertian from '../../assets/3/3. materi - pengertian.webp'
 import imgProses from '../../assets/5/5. kuis - darah & o2.webp'
+import imgProsesInfografis from '../../assets/3/3. materi - proses terjadinya anemia.webp'
 import imgPenyebab from '../../assets/3/3. materi - penyebab.png'
 import imgGejala from '../../assets/3/3. materi - gejala.webp'
 import imgDampak from '../../assets/3/3. materi - dampak.webp'
@@ -29,6 +30,7 @@ export const DATA_MATERI = {
   proses: {
     judul: 'Proses Terjadinya Anemia',
     tipe: 'proses',
+    gambar: imgProsesInfografis,
     langkahList: [
       {
         nomor: 1,

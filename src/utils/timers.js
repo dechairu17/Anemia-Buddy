@@ -1,5 +1,6 @@
 export const DAY_GAME_DURATION_MS = 15 * 60 * 1000 // 15 menit untuk 5 game per hari
 export const QUIZ_SESSION_DURATION_MS = 10 * 60 * 1000 // 10 menit per sesi Pre-Test / Post-Test
+export const MATERI_DURATION_MS = 15 * 60 * 1000 // 15 menit akses materi
 
 function getNormalizedUser() {
   return (localStorage.getItem('anemia_username') || 'Siswa').trim().toLowerCase()
@@ -19,6 +20,28 @@ export function getQuizSessionKeyFromCategory(category = '') {
 
 export function getQuizTimerKey(sessionKey) {
   return `anemia_quiz_timer_${getNormalizedUser()}_${sessionKey}_deadline`
+}
+
+export function getMateriTimerKey() {
+  return `anemia_materi_timer_${getNormalizedUser()}_deadline`
+}
+
+/** Mengambil atau memulai deadline timer 15 menit untuk akses materi. */
+export function startOrGetMateriTimer() {
+  const key = getMateriTimerKey()
+  const existing = Number(localStorage.getItem(key))
+  if (Number.isFinite(existing) && existing > 0) {
+    return existing
+  }
+  const deadline = Date.now() + MATERI_DURATION_MS
+  localStorage.setItem(key, String(deadline))
+  return deadline
+}
+
+/** Mengambil deadline timer materi tanpa membuatnya jika belum dimulai. */
+export function getMateriTimerDeadline() {
+  const val = Number(localStorage.getItem(getMateriTimerKey()))
+  return Number.isFinite(val) && val > 0 ? val : null
 }
 
 /** Mengambil atau memulai deadline timer 15 menit untuk Hari 1 atau Hari 2. */

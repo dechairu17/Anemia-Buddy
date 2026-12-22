@@ -1,7 +1,9 @@
-import React from 'react'
+import React, { useState } from 'react'
 
 /** Merender isi materi terstruktur di dalam panel kertas binder. */
 function MateriContentRenderer({ materi }) {
+  const [zoomedImg, setZoomedImg] = useState(null)
+
   if (!materi) return null
 
   if (materi.tipe === 'pengertian') {
@@ -20,6 +22,19 @@ function MateriContentRenderer({ materi }) {
   if (materi.tipe === 'proses') {
     return (
       <div className="space-y-2.5 text-[11px] sm:text-xs">
+        {materi.gambar && (
+          <div className="bg-amber-50/70 border border-amber-200 rounded-xl p-2 shadow-xs">
+            <img
+              src={materi.gambar}
+              alt="Ilustrasi Proses Terjadinya Anemia"
+              onClick={() => setZoomedImg(materi.gambar)}
+              className="w-full h-auto max-h-48 sm:max-h-60 object-contain rounded-lg cursor-zoom-in mx-auto shadow-2xs"
+            />
+            <p className="text-[10px] text-amber-800 font-bold text-center mt-1">
+              🔍 Ketuk gambar untuk memperbesar
+            </p>
+          </div>
+        )}
         {materi.langkahList.map((langkah) => (
           <div
             key={langkah.nomor}
@@ -33,6 +48,22 @@ function MateriContentRenderer({ materi }) {
             </p>
           </div>
         ))}
+
+        {zoomedImg && (
+          <div
+            onClick={() => setZoomedImg(null)}
+            className="fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex flex-col items-center justify-center p-3 cursor-zoom-out"
+          >
+            <img
+              src={zoomedImg}
+              alt="Perbesar Ilustrasi"
+              className="max-w-full max-h-[85dvh] object-contain rounded-xl shadow-2xl"
+            />
+            <span className="mt-2 text-xs text-white/90 font-bold bg-black/60 px-3 py-1 rounded-full">
+              Ketuk di mana saja untuk menutup ✕
+            </span>
+          </div>
+        )}
       </div>
     )
   }

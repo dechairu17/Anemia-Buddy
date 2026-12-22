@@ -1,4 +1,10 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
+import {
+  startOrGetMateriTimer,
+  getMateriTimerDeadline,
+  getRemainingSeconds,
+  formatCountdown,
+} from '../../utils/timers'
 
 // IMPORT ASET GAMBAR
 import bgHomeSvg from '../../assets/2/2. home - background.svg'
@@ -6,6 +12,30 @@ import imgHomeCard from '../../assets/2/2. home - anemia buddy menu.webp'
 import imgBukuTandaTanya from '../../assets/2/2. home - buku.webp'
 
 function Home({ onNavigate, onLogout }) {
+  const [materiSec, setMateriSec] = useState(() => {
+    const dl = getMateriTimerDeadline()
+    return dl ? getRemainingSeconds(dl) : null
+  })
+  const [alertMessage, setAlertMessage] = useState('')
+
+  useEffect(() => {
+    const tick = setInterval(() => {
+      const dl = getMateriTimerDeadline()
+      setMateriSec(dl ? getRemainingSeconds(dl) : null)
+    }, 1000)
+    return () => clearInterval(tick)
+  }, [])
+
+  const handleOpenMateri = () => {
+    const deadline = startOrGetMateriTimer()
+    const rem = getRemainingSeconds(deadline)
+    if (rem <= 0) {
+      setAlertMessage('⏰ Waktu akses Materi (15 menit) telah habis!')
+      setTimeout(() => setAlertMessage(''), 3000)
+      return
+    }
+    onNavigate && onNavigate('materi')
+  }
   
   // Fungsi Keluar / Logout
   const handleExit = () => {
@@ -73,6 +103,13 @@ function Home({ onNavigate, onLogout }) {
         <span>Logout</span>
       </button>
 
+      {/* NOTIFIKASI WAKTU MATERI HABIS */}
+      {alertMessage && (
+        <div className="absolute top-3 left-1/2 -translate-x-1/2 z-50 bg-amber-400 text-slate-950 font-black text-xs px-4 py-1.5 rounded-full shadow-xl border-2 border-white animate-bounce">
+          {alertMessage}
+        </div>
+      )}
+
       {/* =========================================================================
           CONTAINER UTAMA FRAME CARD PUTIH
           - h-[88vh]: Meninggikan kartu putih secara vertikal (persis Gambar 2).
@@ -94,10 +131,19 @@ function Home({ onNavigate, onLogout }) {
           
           {/* Tombol MATERI */}
           <button 
-            onClick={() => onNavigate && onNavigate('materi')}
-            className="w-full bg-[#D9D9D9] hover:bg-[#003049] hover:text-white text-[#003049] font-extrabold py-1.5 sm:py-2 rounded-full shadow-sm hover:shadow-md transition-all active:scale-95 text-[10px] sm:text-xs md:text-sm cursor-pointer tracking-wider"
+            onClick={handleOpenMateri}
+            className="w-full bg-[#D9D9D9] hover:bg-[#003049] hover:text-white text-[#003049] font-extrabold py-1.5 sm:py-2 rounded-full shadow-sm hover:shadow-md transition-all active:scale-95 text-[10px] sm:text-xs md:text-sm cursor-pointer tracking-wider flex items-center justify-center gap-1.5"
           >
-            MATERI
+            <span>MATERI</span>
+            {materiSec !== null && (
+              <span className={`px-1.5 py-0.5 rounded-full text-[9px] font-black ${
+                materiSec <= 0
+                  ? 'bg-rose-600 text-white'
+                  : 'bg-[#003049] text-amber-300'
+              }`}>
+                {materiSec <= 0 ? 'Habis' : formatCountdown(materiSec)}
+              </span>
+            )}
           </button>
 
           {/* Tombol KUIS */}
